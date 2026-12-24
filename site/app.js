@@ -299,11 +299,19 @@
       </tr>`).join("");
   }
 
-  fetch("./data/benchmarks.json")
-    .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-    .then(renderData)
-    .catch((err) => {
-      document.getElementById("hw-note").textContent =
-        "Open via GitHub Pages or a local HTTP server (python3 -m http.server -d site) to load site/data/benchmarks.json (" + err.message + ").";
-    });
+  if (window.location.protocol === "file:" && window.__SKALITH_BENCHMARKS__) {
+    renderData(window.__SKALITH_BENCHMARKS__);
+  } else {
+    fetch("./data/benchmarks.json")
+      .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+      .then(renderData)
+      .catch((err) => {
+        if (window.__SKALITH_BENCHMARKS__) {
+          renderData(window.__SKALITH_BENCHMARKS__);
+        } else {
+          document.getElementById("hw-note").textContent =
+            "Open via GitHub Pages or a local HTTP server (python3 -m http.server -d site) to load site/data/benchmarks.json (" + err.message + ").";
+        }
+      });
+  }
 })();

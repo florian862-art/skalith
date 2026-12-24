@@ -27,4 +27,4 @@ jobs:
         run: |
           python scripts/render_charts.py
           python -c "import xml.etree.ElementTree as ET; [ET.parse(p) for p in ('assets/skalith-banner.svg','assets/skalith-icon.svg','assets/kpi_overview.svg','assets/pair1_pipeline.svg','site/favicon.svg')]"
-          git diff --exit-code assets/
+          git diff --exit-code assets/ site/data/benchmarks.js
