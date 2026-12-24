@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/scoria-logo.svg" alt="Scoria — PAIR1 v8 Trellis Specification, Reference Dequantizer & Verifier" width="360">
+  <img src="assets/skalith-banner.svg" alt="Skalith — PAIR1 v8 Trellis Codec, Specification & Verifier" width="460">
 </p>
 
 <p align="center">
-  <a href="https://github.com/florian862-art/scoria/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/florian862-art/scoria/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/florian862-art/skalith/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/florian862-art/skalith/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
   <a href="LICENSE-APACHE"><img src="https://img.shields.io/badge/code-Apache--2.0%20OR%20MIT-blue?style=flat-square" alt="Code License: Apache-2.0 OR MIT"></a>
   <a href="LICENSE-CC-BY-4.0"><img src="https://img.shields.io/badge/spec%20%26%20vectors-CC%20BY%204.0-lightgrey?style=flat-square" alt="Spec License: CC BY 4.0"></a>
   <a href="FORMAT.md"><img src="https://img.shields.io/badge/PAIR1%20v8-36%20Types%20(W16%20%2B%20W18)-ff7a2f?style=flat-square" alt="PAIR1 v8 36 Types"></a>
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://florian862-art.github.io/scoria/"><strong>Interactive Docs &amp; Benchmark Explorer (GitHub Pages)</strong></a> ·
+  <a href="https://florian862-art.github.io/skalith/"><strong>Interactive Docs &amp; Benchmark Explorer (GitHub Pages)</strong></a> ·
   <a href="FORMAT.md">Normative <code>FORMAT.md</code></a> ·
   <a href="docs/HOW_PAIR1_WORKS.md">How <code>PAIR1 v8</code> Works</a> ·
   <a href="docs/BASALT_DECODER_AND_SUPPORT.md">Basalt Decoder &amp; Support</a> ·
@@ -25,17 +25,17 @@
 
 ---
 
-*Scoria* is lightweight, dark basaltic volcanic rock — fitting for sub-4-bit trellis compression built for high-speed native inference in **[jesdga95/basalt](https://github.com/jesdga95/basalt)** and **Basalt Desktop**.
+*Skalith* (*scale* + *lithos*) — precision sub-4-bit trellis compression engineered for high-speed native inference in **[jesdga95/basalt](https://github.com/jesdga95/basalt)** and **Basalt Desktop**.
 
-**Scoria** publishes the normative, clean-room specification and standalone CPU tooling for **`PAIR1 v8`** weight tensors across all **36 normative types** (`W16` standard `n = 24..64`, `Sub-24` `n = 16..22`, and `W18` `n = 44..64`) covering both **MoE routed experts** and **dense projections**.
+**Skalith** publishes the normative, clean-room specification and standalone CPU tooling for **`PAIR1 v8`** weight tensors across all **36 normative types** (`W16` standard `n = 24..64`, `Sub-24` `n = 16..22`, and `W18` `n = 44..64`) covering both **MoE routed experts** and **dense projections**.
 
 ## Core Benchmarks & Verified KPIs
 
 <p align="center">
-  <img src="assets/kpi_overview.svg" alt="Scoria PAIR1 v8 Core Benchmark KPIs" width="100%">
+  <img src="assets/kpi_overview.svg" alt="Skalith PAIR1 v8 Core Benchmark KPIs" width="100%">
 </p>
 
-> **Interactive Explorer:** Open `site/index.html` locally (`python3 -m http.server -d site`) or visit [GitHub Pages](https://florian862-art.github.io/scoria/) once public for interactive charts, an interactive 16×16 `PAIR1` tile inspector, OS-aware VRAM matrices, and independent community reports. All charts are generated from a single data source: [`site/data/benchmarks.json`](site/data/benchmarks.json).
+> **Interactive Explorer:** Open `site/index.html` locally (`python3 -m http.server -d site`) or visit [GitHub Pages](https://florian862-art.github.io/skalith/) once public for interactive charts, an interactive 16×16 `PAIR1` tile inspector, OS-aware VRAM matrices, and independent community reports. All charts are generated from a single data source: [`site/data/benchmarks.json`](site/data/benchmarks.json).
 
 ---
 
@@ -48,7 +48,7 @@
 - **Engine-Agnostic Tensor Standard ([`FORMAT.md`](FORMAT.md) Part I):** Defines `W = diag(svh) · H_128 · inner · H_128 · diag(suh)`, pair-major tiles `[OT/2, IT, 2, n]`, tail-biting W16/W18 codeword windows, the 25-row exact FP16 `PAIR1_ROWS` codebook, and `tensorCorePerm`. Separating tensor math from container packaging ([`FORMAT.md`](FORMAT.md) Part II: `.basalt` v2/v3 & `experts.layout` v8) enables clean cross-engine compatibility (`Basalt` CUDA/CPU and `Sushi` Metal) while keeping containers and runtimes autonomous.
 - **How Trellis Encoding Works ([`docs/HOW_PAIR1_WORKS.md`](docs/HOW_PAIR1_WORKS.md)):** Offline encoding applies channel scaling (`suh`/`svh`) and block-128 Hadamard rotation (`H_128`) to eliminate weight outliers, then runs Hessian-guided block-16 LDLQ + Viterbi trellis search across the 36 `PAIR1` rates with sensitivity-guided mixed-bitrate allocation.
 - **Clear Boundary — Open Standard vs. Curated Release Pipeline:**
-  - **Open in Scoria:** Normative `FORMAT.md`, bit-exact pure-Python/NumPy CPU reference decoder, `.basalt` v2/v3 reader, `scoria-verify` integrity & metadata hygiene CLI, QuantMark `dequant_ref_only` adapter, and synthetic conformance vectors.
+  - **Open in Skalith:** Normative `FORMAT.md`, bit-exact pure-Python/NumPy CPU reference decoder, `.basalt` v2/v3 reader, `skalith-verify` integrity & metadata hygiene CLI, QuantMark `dequant_ref_only` adapter, and synthetic conformance vectors.
   - **Independent Curated Releases (Private):** Multi-domain calibration curation, automated pack orchestration, and end-to-end release QA gates (417-conversation BF16 KL/Top-1, `16k <think>` greedy stability loops, and 5/5 multi-turn agentic tool-calling checks) stay outside this spec repository.
 
 ---
@@ -85,9 +85,9 @@
 | Component | Path | Purpose |
 | :--- | :--- | :--- |
 | **Normative Spec** | [`FORMAT.md`](FORMAT.md) | Core `PAIR1 v8` tensor encoding (Part I) + `.basalt` v2/v3 & `experts.layout` v8 mapping (Part II) |
-| **Codebook & Dequantizer** | [`scoria/constants.py`](scoria/constants.py) · [`scoria/dequant.py`](scoria/dequant.py) | All 36 type IDs (`192..227`), 25-row `PAIR1_ROWS`, bit-exact FP16 pair decode, `H_128`, dense & MoE blob dequant |
-| **`.basalt` Reader & Verifier** | [`scoria/basalt_reader.py`](scoria/basalt_reader.py) · [`scoria/verify_pack.py`](scoria/verify_pack.py) | Read-only `.basalt` v2/v3 + multi-part `pack_id`/SHA-256 + `scoria-verify` CLI (`--check-sha256`, `--check-release-meta`) |
-| **QuantMark Adapter** | [`scoria/quantmark_adapter.py`](scoria/quantmark_adapter.py) | `BasaltPair1Adapter` matching `kindlingai/quantmark` `QuantAdapter` (`dequant_ref_only`) |
+| **Codebook & Dequantizer** | [`skalith/constants.py`](skalith/constants.py) · [`skalith/dequant.py`](skalith/dequant.py) | All 36 type IDs (`192..227`), 25-row `PAIR1_ROWS`, bit-exact FP16 pair decode, `H_128`, dense & MoE blob dequant |
+| **`.basalt` Reader & Verifier** | [`skalith/basalt_reader.py`](skalith/basalt_reader.py) · [`skalith/verify_pack.py`](skalith/verify_pack.py) | Read-only `.basalt` v2/v3 + multi-part `pack_id`/SHA-256 + `skalith-verify` CLI (`--check-sha256`, `--check-release-meta`) |
+| **QuantMark Adapter** | [`skalith/quantmark_adapter.py`](skalith/quantmark_adapter.py) | `BasaltPair1Adapter` matching `kindlingai/quantmark` `QuantAdapter` (`dequant_ref_only`) |
 | **Interactive Docs & Charts** | [`site/`](site/) · [`assets/`](assets/) · [`scripts/render_charts.py`](scripts/render_charts.py) | Zero-build GitHub Pages HTML explorer & single-source-of-truth SVG generator |
 | **Conformance Vectors & Tests** | [`vectors/`](vectors/) · [`tests/`](tests/) | Deterministic synthetic vectors for all 36 types + 24 CPU `pytest` tests (~1.5 s) |
 
@@ -96,14 +96,14 @@ pip install -e ".[dev]"
 pytest -v
 
 # Fast structural, alignment, type-ID, layout & exhaustive suh/svh finiteness check:
-scoria-verify /path/to/model.basalt
+skalith-verify /path/to/model.basalt
 
 # Full pre-release verification (SHA-256 + release metadata hygiene):
-scoria-verify /path/to/model.basalt --check-sha256 --check-release-meta --json
+skalith-verify /path/to/model.basalt --check-sha256 --check-release-meta --json
 ```
 
 ```python
-from scoria import BasaltPackReader, dequant_matrix, pair1_type_info
+from skalith import BasaltPackReader, dequant_matrix, pair1_type_info
 
 info = pair1_type_info(204)  # W16, n=48 (3.000 bpw)
 W = dequant_matrix(trellis, suh, svh, type_id=204, n_out=256, n_in=256)

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-# Copyright (c) 2026 florian862-art and scoria contributors
+# Copyright (c) 2026 florian862-art and skalith contributors
 """QuantMark-compatible `dequant_ref_only` adapter draft for `.basalt` PAIR1 v8 packs.
 
 Matches the `QuantAdapter` contract in `kindlingai/quantmark` (`quant/kl_eval/loaders/base.py`).

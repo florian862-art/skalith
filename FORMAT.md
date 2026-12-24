@@ -3,7 +3,7 @@
 **Status:** Normative Reference Specification (`v1.0` — `PAIR1` W16, Sub-24 & W18, 36 Type IDs)  
 **Scope:** Part I defines the **engine-agnostic `PAIR1` weight tensor encoding** (valid for both MoE routed experts and dense matrices across runtimes). Part II defines the **`.basalt` container mapping** used by [`jesdga95/basalt`](https://github.com/jesdga95/basalt).
 
-**License:** Copyright (c) 2026 `florian862-art` and `scoria` contributors.  
+**License:** Copyright (c) 2026 `florian862-art` and `skalith` contributors.  
 The prose specification in `FORMAT.md` and synthetic conformance vectors under `vectors/` are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-CC-BY-4.0). All reference code (including embedded code snippets, Python/NumPy/Torch readers, dequantizers, and `verify_pack`) is dual-licensed under your choice of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT License](LICENSE-MIT) (`SPDX-License-Identifier: Apache-2.0 OR MIT`).
 
 ---

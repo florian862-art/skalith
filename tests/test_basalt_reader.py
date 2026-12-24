@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-# Copyright (c) 2026 florian862-art and scoria contributors
+# Copyright (c) 2026 florian862-art and skalith contributors
 """Tests for synthetic `.basalt` v2/v3 containers and `verify_pack` CLI (CPU-only)."""
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from scoria import (
+from skalith import (
     BASALT_HEADER_BYTES,
     BASALT_MAGIC,
     BASALT_SECTION_ALIGN,
@@ -21,12 +21,12 @@ from scoria import (
     dequant_expert_blob,
     pair1_dense_blob_bytes,
     pair1_expert_blob_bytes,
-    scoria_bytes,
+    pair1_trellis_bytes,
     pair1_type_info,
     parse_experts_layout_text,
     verify_basalt_pack,
 )
-from scoria.verify_pack import main as verify_main
+from skalith.verify_pack import main as verify_main
 
 
 def _align_up(val: int, align: int) -> int:
@@ -95,7 +95,7 @@ def build_synthetic_basalt(
 
 def make_dense_blob(rng: np.random.Generator, tid: int, n_out: int, n_in: int) -> bytes:
     info = pair1_type_info(tid)
-    trellis = rng.integers(0, 256, size=scoria_bytes(n_out, n_in, info.rate_n), dtype=np.uint8).tobytes()
+    trellis = rng.integers(0, 256, size=pair1_trellis_bytes(n_out, n_in, info.rate_n), dtype=np.uint8).tobytes()
     suh = rng.uniform(-1.0, 1.0, size=n_in).astype("<f2").tobytes()
     svh = rng.uniform(-1.0, 1.0, size=n_out).astype("<f2").tobytes()
     blob = trellis + suh + svh
@@ -106,9 +106,9 @@ def make_dense_blob(rng: np.random.Generator, tid: int, n_out: int, n_in: int) -
 def make_expert_blob(rng: np.random.Generator, gu_tid: int, d_tid: int, n_embd: int, n_ff: int) -> bytes:
     gu_n = pair1_type_info(gu_tid).rate_n
     d_n = pair1_type_info(d_tid).rate_n
-    g = rng.integers(0, 256, size=scoria_bytes(n_ff, n_embd, gu_n), dtype=np.uint8).tobytes()
-    u = rng.integers(0, 256, size=scoria_bytes(n_ff, n_embd, gu_n), dtype=np.uint8).tobytes()
-    d = rng.integers(0, 256, size=scoria_bytes(n_embd, n_ff, d_n), dtype=np.uint8).tobytes()
+    g = rng.integers(0, 256, size=pair1_trellis_bytes(n_ff, n_embd, gu_n), dtype=np.uint8).tobytes()
+    u = rng.integers(0, 256, size=pair1_trellis_bytes(n_ff, n_embd, gu_n), dtype=np.uint8).tobytes()
+    d = rng.integers(0, 256, size=pair1_trellis_bytes(n_embd, n_ff, d_n), dtype=np.uint8).tobytes()
     vecs = b"".join(
         rng.uniform(-1.0, 1.0, size=cnt).astype("<f2").tobytes()
         for cnt in (n_embd, n_ff, n_embd, n_ff, n_ff, n_embd)

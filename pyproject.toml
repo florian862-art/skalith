@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "scoria"
+name = "skalith"
 version = "0.1.0"
 description = "Open PAIR1 v8 trellis tensor specification, standalone CPU reference dequantizer, .basalt reader, and integrity verifier"
 readme = "README.md"
@@ -22,10 +22,10 @@ torch = ["torch>=2.1"]
 dev = ["pytest>=7.4"]
 
 [project.scripts]
-scoria-verify = "scoria.verify_pack:main"
+skalith-verify = "skalith.verify_pack:main"
 
 [tool.setuptools.packages.find]
-include = ["scoria*"]
+include = ["skalith*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

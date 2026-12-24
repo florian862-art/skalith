@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-# Copyright (c) 2026 florian862-art and scoria contributors
+# Copyright (c) 2026 florian862-art and skalith contributors
 """Minimal read-only `.basalt` v2/v3 container and PAIR1 v8 section reader."""
 from __future__ import annotations
 

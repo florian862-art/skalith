@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
-// Copyright (c) 2026 florian862-art and scoria contributors
+// Copyright (c) 2026 florian862-art and skalith contributors
 (function () {
   "use strict";
 
@@ -57,9 +57,9 @@
   function setTheme(theme) {
     root.setAttribute("data-theme", theme);
     toggleBtn.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
-    try { localStorage.setItem("scoria-theme", theme); } catch (_) {}
+    try { localStorage.setItem("skalith-theme", theme); } catch (_) {}
   }
-  const saved = (() => { try { return localStorage.getItem("scoria-theme"); } catch (_) { return null; } })();
+  const saved = (() => { try { return localStorage.getItem("skalith-theme"); } catch (_) { return null; } })();
   if (saved === "light" || saved === "dark") setTheme(saved);
   toggleBtn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
 
@@ -269,7 +269,7 @@
         <p><span class="badge badge-beta">Adapter Ready · Pending Verified Run</span></p>
         <p style="margin-top:10px;"><strong>Adapter:</strong> <code>${esc(qm.adapter)}</code></p>
         <p>${esc(qm.note)}</p>
-        <p>See <a href="https://github.com/florian862-art/scoria/blob/main/docs/QUANTMARK_PR_CHECKLIST.md" target="_blank" rel="noopener"><code>docs/QUANTMARK_PR_CHECKLIST.md</code></a> for exact integration patch points and verification gates.</p>
+        <p>See <a href="https://github.com/florian862-art/skalith/blob/main/docs/QUANTMARK_PR_CHECKLIST.md" target="_blank" rel="noopener"><code>docs/QUANTMARK_PR_CHECKLIST.md</code></a> for exact integration patch points and verification gates.</p>
       </div>`;
 
     // Community reports

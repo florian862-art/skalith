@@ -22,9 +22,9 @@ jobs:
       - name: Run CPU conformance and unit tests
         run: pytest -v
       - name: Verify zero-warning CLI entrypoint
-        run: python -W error -m scoria.verify_pack --help > /dev/null
+        run: python -W error -m skalith.verify_pack --help > /dev/null
       - name: Verify generated SVG charts are valid XML and up to date
         run: |
           python scripts/render_charts.py
-          python -c "import xml.etree.ElementTree as ET; [ET.parse(p) for p in ('assets/scoria-logo.svg','assets/kpi_overview.svg','assets/pair1_pipeline.svg')]"
+          python -c "import xml.etree.ElementTree as ET; [ET.parse(p) for p in ('assets/skalith-banner.svg','assets/skalith-icon.svg','assets/kpi_overview.svg','assets/pair1_pipeline.svg','site/favicon.svg')]"
           git diff --exit-code assets/

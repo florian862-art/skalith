@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-# Copyright (c) 2026 florian862-art and scoria contributors
+# Copyright (c) 2026 florian862-art and skalith contributors
 """Generate deterministic synthetic PAIR1 v8 conformance vectors (zero model weights)."""
 from __future__ import annotations
 
@@ -9,13 +9,13 @@ from pathlib import Path
 
 import numpy as np
 
-from scoria import (
+from skalith import (
     ALL_PAIR1_TYPE_IDS,
     decode_pair_u16,
     dequant_inner,
     dequant_matrix,
     pair1_row,
-    scoria_bytes,
+    pair1_trellis_bytes,
     pair1_type_info,
 )
 
@@ -43,7 +43,7 @@ def generate() -> dict:
         info = pair1_type_info(tid)
         n_out, n_in = 128, 128
         rng = np.random.default_rng(seed=10000 + tid)
-        trellis = rng.integers(0, 256, size=scoria_bytes(n_out, n_in, info.rate_n), dtype=np.uint8).tobytes()
+        trellis = rng.integers(0, 256, size=pair1_trellis_bytes(n_out, n_in, info.rate_n), dtype=np.uint8).tobytes()
         suh = rng.uniform(-1.5, 1.5, size=n_in).astype(np.float16)
         svh = rng.uniform(-1.5, 1.5, size=n_out).astype(np.float16)
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-# Copyright (c) 2026 florian862-art and scoria contributors
+# Copyright (c) 2026 florian862-art and skalith contributors
 """CPU-only unit & conformance tests for the PAIR1 v8 reference dequantizer."""
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from scoria import (
+from skalith import (
     ALL_PAIR1_TYPE_IDS,
     PAIR1_ROWS,
     decode_pair_u16,
@@ -26,12 +26,12 @@ from scoria import (
     pair1_dense_blob_bytes,
     pair1_expert_blob_bytes,
     pair1_row,
-    scoria_bytes,
+    pair1_trellis_bytes,
     pair1_type_id,
     pair1_type_info,
     rotl32,
 )
-from scoria.dequant import H128_F64
+from skalith.dequant import H128_F64
 
 VECTORS_PATH = Path(__file__).resolve().parent.parent / "vectors" / "pair1_v8_conformance.json"
 
@@ -143,7 +143,7 @@ def test_vectorized_matches_scalar_reference_across_groups(type_id: int) -> None
     info = pair1_type_info(type_id)
     n_out, n_in = 128, 256
     rng = np.random.default_rng(seed=500 + type_id)
-    trellis = rng.integers(0, 256, size=scoria_bytes(n_out, n_in, info.rate_n), dtype=np.uint8).tobytes()
+    trellis = rng.integers(0, 256, size=pair1_trellis_bytes(n_out, n_in, info.rate_n), dtype=np.uint8).tobytes()
 
     vec = dequant_inner(trellis, type_id, n_out, n_in)
     ref = _scalar_dequant_inner_reference(trellis, type_id, n_out, n_in)
@@ -156,7 +156,7 @@ def test_linear_operator_matches_basalt_inference_chain() -> None:
     n_in, n_out = 256, 128
     tid = 220  # W18 n=50
     info = pair1_type_info(tid)
-    trellis = rng.integers(0, 256, size=scoria_bytes(n_out, n_in, info.rate_n), dtype=np.uint8).tobytes()
+    trellis = rng.integers(0, 256, size=pair1_trellis_bytes(n_out, n_in, info.rate_n), dtype=np.uint8).tobytes()
     suh = rng.uniform(-2.0, 2.0, size=n_in).astype(np.float16)
     svh = rng.uniform(-2.0, 2.0, size=n_out).astype(np.float16)
 
@@ -178,9 +178,9 @@ def test_dequant_expert_blob_mixed_rates() -> None:
     rng = np.random.default_rng(seed=777)
     n_embd, n_ff = 128, 256
     gu_type, d_type = 214, 221  # Sub-24 n=18 for gate/up, W18 n=52 for down
-    g_t = rng.integers(0, 256, size=scoria_bytes(n_ff, n_embd, pair1_type_info(gu_type).rate_n), dtype=np.uint8).tobytes()
-    u_t = rng.integers(0, 256, size=scoria_bytes(n_ff, n_embd, pair1_type_info(gu_type).rate_n), dtype=np.uint8).tobytes()
-    d_t = rng.integers(0, 256, size=scoria_bytes(n_embd, n_ff, pair1_type_info(d_type).rate_n), dtype=np.uint8).tobytes()
+    g_t = rng.integers(0, 256, size=pair1_trellis_bytes(n_ff, n_embd, pair1_type_info(gu_type).rate_n), dtype=np.uint8).tobytes()
+    u_t = rng.integers(0, 256, size=pair1_trellis_bytes(n_ff, n_embd, pair1_type_info(gu_type).rate_n), dtype=np.uint8).tobytes()
+    d_t = rng.integers(0, 256, size=pair1_trellis_bytes(n_embd, n_ff, pair1_type_info(d_type).rate_n), dtype=np.uint8).tobytes()
     vecs = [
         rng.uniform(-1, 1, size=n_embd).astype("<f2"),
         rng.uniform(-1, 1, size=n_ff).astype("<f2"),
@@ -249,7 +249,7 @@ def test_w18_exhaustive_262144_codewords() -> None:
 def test_dequant_inner_accepts_bytes_memoryview_and_ndarray() -> None:
     rng = np.random.default_rng(999)
     tid = 204
-    raw = rng.integers(0, 256, size=scoria_bytes(128, 128, 48), dtype=np.uint8)
+    raw = rng.integers(0, 256, size=pair1_trellis_bytes(128, 128, 48), dtype=np.uint8)
     b = raw.tobytes()
     a_bytes = dequant_inner(b, tid, 128, 128)
     a_mv = dequant_inner(memoryview(b), tid, 128, 128)

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="256" height="256" role="img" aria-label="Skalith Icon">
+  <defs>
+    <linearGradient id="skIconEmber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFB36B"/>
+      <stop offset="48%" stop-color="#FF7A2F"/>
+      <stop offset="100%" stop-color="#E63E26"/>
+    </linearGradient>
+    <linearGradient id="skIconCyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="52%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="skIconTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#64748B"/>
+      <stop offset="100%" stop-color="#FF8A47"/>
+    </linearGradient>
+    <linearGradient id="skIconBot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#64748B"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="100" height="100" rx="20" fill="#0E1219"/>
+  <g transform="translate(6, 16)">
+    <rect x="4" y="8" width="10" height="10" rx="2.4" fill="#64748B" opacity="0.65"/>
+    <rect x="4" y="22" width="10" height="10" rx="2.4" fill="#94A3B8" opacity="0.95"/>
+    <rect x="4" y="36" width="10" height="10" rx="2.4" fill="#94A3B8" opacity="0.95"/>
+    <rect x="4" y="50" width="10" height="10" rx="2.4" fill="#64748B" opacity="0.65"/>
+    <line x1="18" y1="13" x2="52" y2="23.5" stroke="url(#skIconTop)" stroke-width="2.5" stroke-linecap="round" opacity="0.88"/>
+    <line x1="18" y1="55" x2="52" y2="44.5" stroke="url(#skIconBot)" stroke-width="2.5" stroke-linecap="round" opacity="0.88"/>
+    <line x1="18" y1="27" x2="52" y2="41" stroke="#38BDF8" stroke-width="2.8" stroke-linecap="round" opacity="0.92"/>
+    <line x1="18" y1="41" x2="52" y2="27" stroke="#FF7A2F" stroke-width="2.9" stroke-linecap="round"/>
+    <rect x="56" y="19.5" width="28" height="13" rx="3.8" fill="url(#skIconEmber)"/>
+    <rect x="56" y="35.5" width="28" height="13" rx="3.8" fill="url(#skIconCyan)"/>
+    <circle cx="64" cy="26" r="2.35" fill="#0E1219"/>
+    <circle cx="76" cy="26" r="2.35" fill="#0E1219"/>
+    <circle cx="64" cy="42" r="2.35" fill="#0E1219"/>
+    <circle cx="76" cy="42" r="2.35" fill="#0E1219"/>
+  </g>
+</svg>

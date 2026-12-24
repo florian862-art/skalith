@@ -1,7 +1,7 @@
-scoria — Open PAIR1 v8 Format Specification, Reference Dequantizer & Verifier
-Copyright 2026 florian862-art and scoria contributors
+skalith — Open PAIR1 v8 Format Specification, Reference Dequantizer & Verifier
+Copyright 2026 florian862-art and skalith contributors
 
-Reference code in this repository (scoria/, scripts/, tests/) is
+Reference code in this repository (skalith/, scripts/, tests/) is
 dual-licensed under the Apache License, Version 2.0 (LICENSE-APACHE) or the
 MIT License (LICENSE-MIT), at your option (SPDX: Apache-2.0 OR MIT).
 The prose specification (FORMAT.md) and synthetic conformance vectors

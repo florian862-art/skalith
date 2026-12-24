@@ -1,13 +1,13 @@
 # QuantMark Integration Checklist (`dequant_ref_only` & `Verified`)
 
-This checklist documents how to wire `scoria` (`BasaltPair1Adapter`) into [`kindlingai/quantmark`](https://github.com/kindlingai/quantmark) so `.basalt` `PAIR1 v8` packs (dense and MoE) can be independently reproduced under QuantMark's **`dequant_ref_only`** backend and audited for **`Verified` (`benchmax: OK`)** badges.
+This checklist documents how to wire `skalith` (`BasaltPair1Adapter`) into [`kindlingai/quantmark`](https://github.com/kindlingai/quantmark) so `.basalt` `PAIR1 v8` packs (dense and MoE) can be independently reproduced under QuantMark's **`dequant_ref_only`** backend and audited for **`Verified` (`benchmax: OK`)** badges.
 
 ---
 
 ## 1. Compatibility & Licensing Check
 
-- [x] **License compatibility:** All code in `scoria/` is dual-licensed `Apache-2.0 OR MIT`. `kindlingai/quantmark` is `Apache-2.0`, so the reference decoder and adapter can be imported as a dependency or vendored directly under Apache-2.0 with zero license friction.
-- [x] **Clean-room & zero-GPU dequant reference:** `scoria.dequant` uses pure Python + NumPy (exact binary16 codebook + FP64/FP32 `H_128`), requiring no CUDA build or external binary runtime.
+- [x] **License compatibility:** All code in `skalith/` is dual-licensed `Apache-2.0 OR MIT`. `kindlingai/quantmark` is `Apache-2.0`, so the reference decoder and adapter can be imported as a dependency or vendored directly under Apache-2.0 with zero license friction.
+- [x] **Clean-room & zero-GPU dequant reference:** `skalith.dequant` uses pure Python + NumPy (exact binary16 codebook + FP64/FP32 `H_128`), requiring no CUDA build or external binary runtime.
 - [x] **Weight-quantization isolation (`W*A16`, BF16 acts):** `PAIR1 v8` is a weight-only trellis format; `BasaltPair1Adapter` dequantizes weights into BF16 (`eval_backend = "dequant_ref_only"`), matching QuantMark `SPEC.md § 4`.
 
 ---
@@ -25,7 +25,7 @@ This checklist documents how to wire `scoria` (`BasaltPair1Adapter`) into [`kind
      - `recommended_eval_backend = EVAL_BACKEND_DEQUANT_REF`
 
 2. **`quant/kl_eval/loaders/basalt_pair1_adapter.py`:**
-   - Subclass `quant.kl_eval.loaders.base.QuantAdapter` wrapping `scoria.quantmark_adapter.BasaltPair1Adapter`.
+   - Subclass `quant.kl_eval.loaders.base.QuantAdapter` wrapping `skalith.quantmark_adapter.BasaltPair1Adapter`.
    - Expose:
      - `format_name = "pair1_v8"` (or `"basalt_pair1"`)
      - `eval_backend = EVAL_BACKEND_DEQUANT_REF`
@@ -40,15 +40,15 @@ This checklist documents how to wire `scoria` (`BasaltPair1Adapter`) into [`kind
 4. **Non-PAIR1 Auxiliary Tensors inside `.basalt` (`gguf` / `engram` sections):**
    - Dense `PAIR1` packs (e.g. `Muse-Glimmer-1.5-30B`) store embeddings, norms, and `lm_head` in `gguf` (MXFP8 / BF16 / NVFP4).
    - MoE `PAIR1` packs (e.g. `Qwen4-35B-A3B`, `DeepSeek-V4.1-Flash`) store attention/trunk/PLE/norms in `gguf` and routed experts in `experts` (`experts.layout` v8).
-   - Delegate non-PAIR1 `gguf` section tensors to QuantMark's existing GGUF/BF16/MXFP8 dequantizers while routing all `type_id in 192..227` tensors to `scoria.dequant`.
+   - Delegate non-PAIR1 `gguf` section tensors to QuantMark's existing GGUF/BF16/MXFP8 dequantizers while routing all `type_id in 192..227` tensors to `skalith.dequant`.
 
 ---
 
 ## 3. Pre-PR Verification Gates
 
-- [ ] **Conformance vectors pass:** `pytest -v` in `scoria` passes on all 36 `PAIR1 v8` types (`192..227`).
-- [ ] **Numerical parity against native Basalt CPU reference:** Verify `max_abs_err <= 1e-6` (FP32) between `scoria.dequant_matrix` and `jesdga95/basalt`'s `stq_dequant_inner` + `H_128` on real dense and MoE tensors.
-- [ ] **Pack integrity check:** `scoria-verify <pack>.basalt --check-sha256` passes with zero errors and zero non-finite `suh`/`svh` values.
+- [ ] **Conformance vectors pass:** `pytest -v` in `skalith` passes on all 36 `PAIR1 v8` types (`192..227`).
+- [ ] **Numerical parity against native Basalt CPU reference:** Verify `max_abs_err <= 1e-6` (FP32) between `skalith.dequant_matrix` and `jesdga95/basalt`'s `stq_dequant_inner` + `H_128` on real dense and MoE tensors.
+- [ ] **Pack integrity check:** `skalith-verify <pack>.basalt --check-sha256` passes with zero errors and zero non-finite `suh`/`svh` values.
 - [ ] **Footprint audit (`SPEC.md § 4`):** Confirm `autopsy()` reports exact byte-measured `disk_bytes` (including all multi-part `.basalt` files), `active_weight_bytes`, `effective_bpw`, and `ple_mode` (e.g., `iq4_nl` vs `bf16`).
 - [ ] **Submission validation:**
   ```bash

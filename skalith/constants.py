@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-# Copyright (c) 2026 florian862-art and scoria contributors
+# Copyright (c) 2026 florian862-art and skalith contributors
 """Normative PAIR1 v8 constants, 36 type IDs, PAIR1_ROWS codebook table, and geometry helpers."""
 from __future__ import annotations
 
@@ -147,7 +147,7 @@ def validate_geometry(n_out: int, n_in: int) -> None:
         )
 
 
-def scoria_bytes(n_out: int, n_in: int, rate_n: int) -> int:
+def pair1_trellis_bytes(n_out: int, n_in: int, rate_n: int) -> int:
     """Exact byte length of a pair-major trellis payload: (n_out * n_in * rate_n) // 128."""
     validate_geometry(n_out, n_in)
     pair1_row(rate_n)
@@ -156,7 +156,7 @@ def scoria_bytes(n_out: int, n_in: int, rate_n: int) -> int:
 
 def pair1_dense_blob_bytes(n_out: int, n_in: int, rate_n: int) -> int:
     """Exact byte length of a dense PAIR1 blob: [trellis | suh[n_in] f16 | svh[n_out] f16]."""
-    return scoria_bytes(n_out, n_in, rate_n) + 2 * (int(n_in) + int(n_out))
+    return pair1_trellis_bytes(n_out, n_in, rate_n) + 2 * (int(n_in) + int(n_out))
 
 
 def pair1_expert_blob_bytes(n_embd: int, n_ff: int, gu_type: int, d_type: int, up_type: int | None = None) -> int:
@@ -165,8 +165,8 @@ def pair1_expert_blob_bytes(n_embd: int, n_ff: int, gu_type: int, d_type: int, u
     gu_info = pair1_type_info(gu_type)
     up_info = pair1_type_info(gu_type if up_type is None else up_type)
     d_info = pair1_type_info(d_type)
-    gate_bytes = scoria_bytes(n_ff, n_embd, gu_info.rate_n)
-    up_bytes = scoria_bytes(n_ff, n_embd, up_info.rate_n)
-    down_bytes = scoria_bytes(n_embd, n_ff, d_info.rate_n)
+    gate_bytes = pair1_trellis_bytes(n_ff, n_embd, gu_info.rate_n)
+    up_bytes = pair1_trellis_bytes(n_ff, n_embd, up_info.rate_n)
+    down_bytes = pair1_trellis_bytes(n_embd, n_ff, d_info.rate_n)
     vec_bytes = 6 * (int(n_embd) + int(n_ff))
     return gate_bytes + up_bytes + down_bytes + vec_bytes

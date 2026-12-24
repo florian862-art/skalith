@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-# Copyright (c) 2026 florian862-art and scoria contributors
+# Copyright (c) 2026 florian862-art and skalith contributors
 """Standalone CPU reference dequantizer for PAIR1 v8 trellis tensors (NumPy only)."""
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from .constants import (
     pair1_dense_blob_bytes,
     pair1_expert_blob_bytes,
     pair1_row,
-    scoria_bytes,
+    pair1_trellis_bytes,
     pair1_type_info,
     validate_geometry,
 )
@@ -114,7 +114,7 @@ def dequant_inner(
 ) -> np.ndarray:
     """Decode pair-major PAIR1 trellis bytes to inner matrix `[n_out, n_in]` (float32, exact FP16 values)."""
     info = pair1_type_info(type_id)
-    expected = scoria_bytes(n_out, n_in, info.rate_n)
+    expected = pair1_trellis_bytes(n_out, n_in, info.rate_n)
     raw = np.frombuffer(trellis, dtype=np.uint8) if not isinstance(trellis, np.ndarray) else trellis.view(np.uint8).ravel()
     if raw.size != expected:
         raise ValueError(f"Trellis byte size mismatch: got {raw.size}, expected {expected} for type_id={type_id} shape=({n_out}, {n_in})")
@@ -179,7 +179,7 @@ def dequant_dense_blob(
     mv = memoryview(blob)
     if len(mv) != expected:
         raise ValueError(f"Dense PAIR1 blob size mismatch: got {len(mv)}, expected {expected}")
-    t_bytes = scoria_bytes(n_out, n_in, info.rate_n)
+    t_bytes = pair1_trellis_bytes(n_out, n_in, info.rate_n)
     suh_end = t_bytes + 2 * n_in
     suh = np.frombuffer(mv[t_bytes:suh_end], dtype="<f2")
     svh = np.frombuffer(mv[suh_end:], dtype="<f2")
@@ -203,9 +203,9 @@ def dequant_expert_blob(
     if len(mv) != expected:
         raise ValueError(f"Expert PAIR1 blob size mismatch: got {len(mv)}, expected {expected}")
 
-    g_bytes = scoria_bytes(n_ff, n_embd, pair1_type_info(gu_type).rate_n)
-    u_bytes = scoria_bytes(n_ff, n_embd, pair1_type_info(u_type).rate_n)
-    d_bytes = scoria_bytes(n_embd, n_ff, pair1_type_info(d_type).rate_n)
+    g_bytes = pair1_trellis_bytes(n_ff, n_embd, pair1_type_info(gu_type).rate_n)
+    u_bytes = pair1_trellis_bytes(n_ff, n_embd, pair1_type_info(u_type).rate_n)
+    d_bytes = pair1_trellis_bytes(n_embd, n_ff, pair1_type_info(d_type).rate_n)
 
     p0 = 0
     p1 = p0 + g_bytes

@@ -4,19 +4,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Scoria — PAIR1 v8 Trellis Specification, Benchmarks &amp; Basalt Decoder Guide</title>
-  <meta name="description" content="Scoria: open PAIR1 v8 trellis tensor specification, CPU reference dequantizer, .basalt pack verifier, verified benchmarks, and Basalt hardware decoder documentation.">
+  <title>Skalith — PAIR1 v8 Trellis Specification, Benchmarks &amp; Basalt Decoder Guide</title>
+  <meta name="description" content="Skalith: open PAIR1 v8 trellis tensor specification, CPU reference dequantizer, .basalt pack verifier, verified benchmarks, and Basalt hardware decoder documentation.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="#top">
-        <svg width="26" height="26" viewBox="0 0 76 78" aria-hidden="true">
-          <polygon points="38,2 71,21 71,57 38,76 5,57 5,21" fill="#141A24" stroke="#FF7A2F" stroke-width="4"/>
-          <polyline points="20,54 26,39 38,22 50,39 56,24" fill="none" stroke="#FF7A2F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg width="32" height="25" viewBox="0 0 88 68" aria-hidden="true">
+          <rect x="4" y="8" width="10" height="10" rx="2.4" fill="#64748B" opacity="0.65"/>
+          <rect x="4" y="22" width="10" height="10" rx="2.4" fill="#94A3B8"/>
+          <rect x="4" y="36" width="10" height="10" rx="2.4" fill="#94A3B8"/>
+          <rect x="4" y="50" width="10" height="10" rx="2.4" fill="#64748B" opacity="0.65"/>
+          <line x1="18" y1="13" x2="52" y2="23.5" stroke="#FF8A47" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+          <line x1="18" y1="55" x2="52" y2="44.5" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+          <line x1="18" y1="27" x2="52" y2="41" stroke="#38BDF8" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="18" y1="41" x2="52" y2="27" stroke="#FF7A2F" stroke-width="3" stroke-linecap="round"/>
+          <rect x="56" y="19.5" width="28" height="13" rx="3.8" fill="#FF7A2F"/>
+          <rect x="56" y="35.5" width="28" height="13" rx="3.8" fill="#38BDF8"/>
+          <circle cx="64" cy="26" r="2.35" fill="#0E1219"/>
+          <circle cx="76" cy="26" r="2.35" fill="#0E1219"/>
+          <circle cx="64" cy="42" r="2.35" fill="#0E1219"/>
+          <circle cx="76" cy="42" r="2.35" fill="#0E1219"/>
         </svg>
-        <span>SCORIA</span>
+        <span>SKALITH</span>
         <span class="brand-pill">PAIR1 v8</span>
       </a>
       <nav class="nav" aria-label="Primary">
@@ -26,7 +39,7 @@
         <a href="#basalt">Basalt Decoder</a>
         <a href="#tradeoffs">Trade-offs</a>
         <a href="#quickstart">Verify</a>
-        <a href="https://github.com/florian862-art/scoria" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/florian862-art/skalith" target="_blank" rel="noopener">GitHub</a>
         <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Light Mode</button>
       </nav>
     </div>
@@ -39,7 +52,7 @@
         <div class="hero-kicker">Open Spec (CC BY 4.0) · Reference Code (Apache-2.0 OR MIT) · 36 Normative Types</div>
         <h1>Lightweight <span>PAIR1 v8</span> Trellis Spec &amp; Verifier for Basalt</h1>
         <p class="hero-lead">
-          <em>Scoria</em> is lightweight basaltic volcanic rock — fitting for sub-4-bit trellis compression engineered for
+          <em>Skalith</em> (<em>scale</em> + <em>lithos</em>) brings precision sub-4-bit trellis compression to
           <a href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener"><strong>jesdga95/basalt</strong></a> &amp; <strong>Basalt Desktop</strong>.
           This repository delivers the clean-room <code>PAIR1 v8</code> tensor specification, zero-GPU Python reference dequantizer,
           <code>.basalt</code> integrity verifier, and QuantMark <code>dequant_ref_only</code> adapter.
@@ -47,7 +60,7 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="#benchmarks">Explore Verified Benchmarks</a>
           <a class="btn" href="#format">Interactive PAIR1 Explorer</a>
-          <a class="btn" href="https://github.com/florian862-art/scoria/blob/main/FORMAT.md" target="_blank" rel="noopener">Read FORMAT.md</a>
+          <a class="btn" href="https://github.com/florian862-art/skalith/blob/main/FORMAT.md" target="_blank" rel="noopener">Read FORMAT.md</a>
         </div>
         <div id="hero-kpis" class="kpi-grid" aria-live="polite"></div>
       </div>
@@ -170,12 +183,12 @@
 
         <div class="boundary-box">
           <div class="card boundary-open">
-            <h3>Open in Scoria (Public Standard &amp; Verification)</h3>
+            <h3>Open in Skalith (Public Standard &amp; Verification)</h3>
             <p>Everything needed to inspect, verify, decode, and independently benchmark <code>PAIR1 v8</code> packs:</p>
             <ul class="clean-list">
               <li>Normative <code>FORMAT.md</code> (36 W16 / Sub-24 / W18 types + <code>.basalt</code> container mapping)</li>
-              <li>Bit-exact pure-Python + NumPy CPU reference dequantizer (<code>scoria.dequant</code>)</li>
-              <li>Read-only <code>.basalt</code> v2/v3 &amp; <code>experts.layout</code> v8 reader + <code>scoria-verify</code> CLI</li>
+              <li>Bit-exact pure-Python + NumPy CPU reference dequantizer (<code>skalith.dequant</code>)</li>
+              <li>Read-only <code>.basalt</code> v2/v3 &amp; <code>experts.layout</code> v8 reader + <code>skalith-verify</code> CLI</li>
               <li>QuantMark <code>dequant_ref_only</code> adapter &amp; synthetic conformance test vectors</li>
             </ul>
           </div>
@@ -186,7 +199,7 @@
               <li>Curated multi-domain calibration recipes &amp; automated pack orchestration remain private</li>
               <li>Every release clears full 417-conversation BF16 multi-domain KL/Top-1 evaluation</li>
               <li><code>16k &lt;think&gt;</code> greedy stability loops (<code>T=0</code>, loop breaker off) &amp; 5/5 multi-turn agentic tool-calling gates</li>
-              <li>Release metadata hygiene checks (<code>scoria-verify --check-sha256 --check-release-meta</code>)</li>
+              <li>Release metadata hygiene checks (<code>skalith-verify --check-sha256 --check-release-meta</code>)</li>
             </ul>
           </div>
         </div>
@@ -296,7 +309,7 @@
             <div class="tradeoff-con">Trade-off 4 · Windows WDDM Overhead &amp; Low-Core CPU Spill</div>
             <p>Windows 11 WDDM reserves ~1.5–2.0 GiB extra VRAM and more host RAM; under heavy 30+ GiB SSD spill on 8-core CPUs, CPU trellis decode competes with NVMe I/O.</p>
             <div class="tradeoff-pro">Why Advantages Win</div>
-            <p>Right-sizing the tier via our OS-aware matrix (e.g., <code>2.50bpw</code> on 16 GB Windows or Linux headless) keeps expert residency at 95–100%, where <code>PAIR1</code> stays memory-bandwidth-bound and outperforms GGUF by <strong>15–34%</strong> with far less RAM — and <code>scoria-verify</code> lets anyone audit pack integrity before running.</p>
+            <p>Right-sizing the tier via our OS-aware matrix (e.g., <code>2.50bpw</code> on 16 GB Windows or Linux headless) keeps expert residency at 95–100%, where <code>PAIR1</code> stays memory-bandwidth-bound and outperforms GGUF by <strong>15–34%</strong> with far less RAM — and <code>skalith-verify</code> lets anyone audit pack integrity before running.</p>
           </div>
         </div>
       </div>
@@ -314,21 +327,21 @@
         <div class="grid-2">
           <div class="card">
             <h3>Install &amp; Verify a <code>.basalt</code> Pack</h3>
-            <pre><code>git clone https://github.com/florian862-art/scoria.git
-cd scoria
+            <pre><code>git clone https://github.com/florian862-art/skalith.git
+cd skalith
 pip install -e ".[dev]"
 pytest -v
 
 # Fast structural, alignment, type-ID, layout &amp; exhaustive suh/svh check:
-scoria-verify /path/to/model.basalt
+skalith-verify /path/to/model.basalt
 
 # Full pre-release verification (SHA-256 + release metadata hygiene):
-scoria-verify /path/to/model.basalt --check-sha256 --check-release-meta --json</code></pre>
+skalith-verify /path/to/model.basalt --check-sha256 --check-release-meta --json</code></pre>
           </div>
 
           <div class="card">
             <h3>Reference CPU Dequantization</h3>
-            <pre><code>from scoria import BasaltPackReader, dequant_matrix, pair1_type_info
+            <pre><code>from skalith import BasaltPackReader, dequant_matrix, pair1_type_info
 
 info = pair1_type_info(204)  # W16, n=48 (3.000 bpw)
 W = dequant_matrix(trellis, suh, svh, type_id=204, n_out=256, n_in=256)
@@ -346,7 +359,7 @@ expert0 = reader.dequant_expert(layer=0, expert=0)  # {'gate','up','down'}</code
   <footer>
     <div class="wrap footer-grid">
       <div>
-        <strong>Scoria</strong> · Maintained by <a href="https://github.com/florian862-art" target="_blank" rel="noopener"><code>florian862-art</code></a>
+        <strong>Skalith</strong> · Maintained by <a href="https://github.com/florian862-art" target="_blank" rel="noopener"><code>florian862-art</code></a>
         (<a href="https://huggingface.co/florian862-art" target="_blank" rel="noopener">HuggingFace</a>)
         <br>Code: <code>Apache-2.0 OR MIT</code> · Specification &amp; Synthetic Vectors: <code>CC BY 4.0</code>
       </div>

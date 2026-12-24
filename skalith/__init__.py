@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-# Copyright (c) 2026 florian862-art and scoria contributors
+# Copyright (c) 2026 florian862-art and skalith contributors
 """Open PAIR1 v8 trellis format reference dequantizer, .basalt reader, and integrity verifier."""
 from .basalt_reader import (
     BasaltPackReader,
@@ -25,7 +25,7 @@ from .constants import (
     pair1_dense_blob_bytes,
     pair1_expert_blob_bytes,
     pair1_row,
-    scoria_bytes,
+    pair1_trellis_bytes,
     pair1_type_id,
     pair1_type_info,
     validate_geometry,
@@ -85,7 +85,7 @@ __all__ = [
     "pair1_dense_blob_bytes",
     "pair1_expert_blob_bytes",
     "pair1_row",
-    "scoria_bytes",
+    "pair1_trellis_bytes",
     "pair1_type_id",
     "pair1_type_info",
     "parse_experts_layout_text",

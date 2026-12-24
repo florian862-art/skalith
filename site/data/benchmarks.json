@@ -133,7 +133,7 @@
   },
   "quantmark": {
     "status": "pending_verified_run",
-    "adapter": "scoria.BasaltPair1Adapter (dequant_ref_only, W*A16 BF16 ref)",
+    "adapter": "skalith.BasaltPair1Adapter (dequant_ref_only, W*A16 BF16 ref)",
     "note": "Reference CPU/Torch dequantizer and QuantMark adapter are ready. Verified exact FP64 full-vocab KL and Benchmax audit receipts will populate this panel once the independent run completes."
   },
   "community_reports": [

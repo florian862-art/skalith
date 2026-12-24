@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-# Copyright (c) 2026 florian862-art and scoria contributors
+# Copyright (c) 2026 florian862-art and skalith contributors
 """Render publication-grade static SVG charts for README.md from site/data/benchmarks.json."""
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ def render_kpi_overview(data: dict) -> str:
     def bar_w(val: float, vmax: float, span: float = 250.0) -> float:
         return max(4.0, (val / vmax) * span)
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-label="Scoria PAIR1 v8 Core Benchmark KPIs">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-label="Skalith PAIR1 v8 Core Benchmark KPIs">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0E1219"/>
@@ -70,7 +70,7 @@ def render_kpi_overview(data: dict) -> str:
   <rect width="960" height="470" rx="14" fill="url(#bg)" stroke="#242E3F" stroke-width="1.5"/>
 
   <!-- Header -->
-  <text x="28" y="36" class="t-title">Scoria · PAIR1 v8 on Basalt — Verified Core KPIs</text>
+  <text x="28" y="36" class="t-title">Skalith · PAIR1 v8 on Basalt — Verified Core KPIs</text>
   <text x="28" y="55" class="t-sub">Hardware-verified dense &amp; MoE benchmarks on Blackwell (1x RTX 5070 Ti 16 GB, ABBA) · 100% PAIR1 v8 compatible</text>
   <rect x="780" y="20" width="152" height="24" rx="12" fill="#1C2432" stroke="#2F3B4F"/>
   <text x="856" y="36" text-anchor="middle" class="t-val" fill="#FFB36B">36 Types · W16 + W18</text>
@@ -173,7 +173,7 @@ def render_pair1_pipeline() -> str:
 
   <rect width="960" height="280" rx="14" fill="url(#pbg)" stroke="#242E3F" stroke-width="1.5"/>
   <text x="26" y="34" class="h1">How PAIR1 v8 Connects Offline Trellis Encoding to Native Basalt Hardware Decoders</text>
-  <text x="26" y="52" class="p">Engine-agnostic tensor encoding (Part I of FORMAT.md) · 100% bit-exact across CPU, CUDA, and Scoria Python reference</text>
+  <text x="26" y="52" class="p">Engine-agnostic tensor encoding (Part I of FORMAT.md) · 100% bit-exact across CPU, CUDA, and Skalith Python reference</text>
 
   <!-- Box 1: Offline Encoder (Conceptual) -->
   <g transform="translate(24, 72)">
@@ -194,13 +194,13 @@ def render_pair1_pipeline() -> str:
   <g transform="translate(340, 72)">
     <rect width="280" height="176" rx="10" fill="#171E2B" stroke="url(#pember)" stroke-width="1.8"/>
     <rect width="280" height="28" rx="10" fill="#271D1A"/>
-    <text x="14" y="19" class="h2">2. Open PAIR1 v8 Tensor (Scoria Spec)</text>
+    <text x="14" y="19" class="h2">2. Open PAIR1 v8 Tensor (Skalith Spec)</text>
     <text x="14" y="48" class="m">W = diag(svh)·H_128·inner·H_128·diag(suh)</text>
     <text x="14" y="72" class="p">• Pair-major tiles: [OT/2, IT, 2, n]</text>
     <text x="14" y="92" class="p">• 36 normative types (1.000–4.000 bpw):</text>
     <text x="24" y="110" class="mb">W16: 192..212 · Sub-24: 213..216 · W18: 217..227</text>
     <text x="14" y="132" class="p">• Exact FP16 pair codebook (scale 4096)</text>
-    <text x="14" y="156" class="m">Verified by scoria-verify &amp; QuantMark ref</text>
+    <text x="14" y="156" class="m">Verified by skalith-verify &amp; QuantMark ref</text>
   </g>
 
   <line x1="622" y1="160" x2="662" y2="160" stroke="#FF8A47" stroke-width="2.2" marker-end="url(#arr)"/>

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-# Copyright (c) 2026 florian862-art and scoria contributors
+# Copyright (c) 2026 florian862-art and skalith contributors
 """Tests for the QuantMark-compatible `BasaltPair1Adapter` draft (CPU-only)."""
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from scoria import (
+from skalith import (
     BASALT_MAGIC,
     BasaltPair1Adapter,
     dequant_dense_blob,

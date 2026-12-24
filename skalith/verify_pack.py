@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-# Copyright (c) 2026 florian862-art and scoria contributors
+# Copyright (c) 2026 florian862-art and skalith contributors
 """CLI and library verifier for `.basalt` PAIR1 v8 model packs."""
 from __future__ import annotations
 
