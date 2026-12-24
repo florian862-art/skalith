@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scoria"
+version = "0.1.0"
+description = "Open PAIR1 v8 trellis tensor specification, standalone CPU reference dequantizer, .basalt reader, and integrity verifier"
+readme = "README.md"
+license = { text = "Apache-2.0 OR MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "florian862-art" },
+]
+keywords = ["quantization", "trellis", "pair1", "basalt", "llm", "dequantizer"]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.1"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+scoria-verify = "scoria.verify_pack:main"
+
+[tool.setuptools.packages.find]
+include = ["scoria*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

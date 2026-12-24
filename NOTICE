@@ -1,0 +1,49 @@
+scoria — Open PAIR1 v8 Format Specification, Reference Dequantizer & Verifier
+Copyright 2026 florian862-art and scoria contributors
+
+Reference code in this repository (scoria/, scripts/, tests/) is
+dual-licensed under the Apache License, Version 2.0 (LICENSE-APACHE) or the
+MIT License (LICENSE-MIT), at your option (SPDX: Apache-2.0 OR MIT).
+The prose specification (FORMAT.md) and synthetic conformance vectors
+(vectors/) are licensed under Creative Commons Attribution 4.0 International
+(LICENSE-CC-BY-4.0).
+
+Clean-Room Declaration
+----------------------
+This repository is an independent clean-room specification, reference reader,
+dequantizer, and integrity verifier. It contains zero lines of GPL/AGPL/LGPL
+code (including Cornell-RelaxML/qtip) and zero redistributed model weights.
+
+Upstream Format & Ecosystem Attributions
+----------------------------------------
+See THIRD_PARTY_LICENSES for full upstream license texts.
+
+1. beamivalice/sushi (MIT License)
+   https://github.com/beamivalice/sushi
+   Copyright (c) 2026 Theinruj Toranavikrai
+   Copyright (c) 2026 David Dalcu
+   Origin of the PAIR1 weight encoding, PAIR1_ROWS codebook constants,
+   pair-major tile layout [OT/2, IT, 2, n], and tensor-core tile permutation.
+
+2. turboderp-org/exllamav3 (MIT License)
+   https://github.com/turboderp-org/exllamav3
+   Copyright (c) 2025 Turboderp
+   Origin of the EXL3 16x16 trellis framing, Hadamard-128 incoherence
+   processing, and suh/svh scaling conventions on which PAIR1 builds.
+
+3. jesdga95/basalt (MIT License)
+   https://github.com/jesdga95/basalt
+   Home C++/CUDA/CPU inference engine defining the `.basalt` v2/v3 container,
+   `experts.layout` v8 per-expert layout, dense `stq` section conventions, and
+   extended PAIR1 type coverage:
+   - W16 standard rates n = 24..64 (type IDs 192..212)
+   - W16 Sub-24 rates n = 16..22 (type IDs 213..216)
+   - W18 18-bit codeword window rates n = 44..64 (type IDs 217..227,
+     contributed by itsmikeybee in basalt PR #4168).
+
+Trademarks & Non-Affiliation
+----------------------------
+This repository is an independent community project. "Basalt", "Basalt Desktop",
+"Sushi", "QuantMark", "Qwen", "Meta", "Muse Glimmer", "DeepSeek", and "NVIDIA"
+are names or trademarks of their respective owners; references are strictly for
+descriptive compatibility purposes and do not imply endorsement or affiliation.
