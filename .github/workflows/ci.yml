@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package and dev dependencies
+        run: pip install -e ".[dev]"
+      - name: Run CPU conformance and unit tests
+        run: pytest -v
+      - name: Verify zero-warning CLI entrypoint
+        run: python -W error -m scoria.verify_pack --help > /dev/null
+      - name: Verify generated SVG charts are valid XML and up to date
+        run: |
+          python scripts/render_charts.py
+          python -c "import xml.etree.ElementTree as ET; [ET.parse(p) for p in ('assets/scoria-logo.svg','assets/kpi_overview.svg','assets/pair1_pipeline.svg')]"
+          git diff --exit-code assets/
