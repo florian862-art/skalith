@@ -194,12 +194,6 @@
       "ref": "PR #4468, PR #4462"
     },
     {
-      "model": "DeepSeek-V4.1 PAIR1 -> MXFP8 Prefill",
-      "status": "Beta / Upcoming PR",
-      "scope": "Halves VRAM dequant ring buffer (1 B vs. 2 B) and accelerates Blackwell prefill on resident & peer experts",
-      "ref": "Next upstream PR"
-    },
-    {
       "model": "ERNIE-5.5-Flash-Preview (MoE)",
       "status": "Watchlist",
       "scope": "Experimental STQ preview branch; requires rebase onto current upstream main",

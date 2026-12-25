@@ -166,18 +166,18 @@
           </div>
           <div class="step-card">
             <div class="step-num">3</div>
-            <h3>Hessian Block-LDLQ</h3>
-            <p>Curvature-aware error feedback propagates quantization error across 16-column blocks using calibration Hessians.</p>
+            <h3>Curvature Weighting</h3>
+            <p>Second-order calibration curvature guides error distribution across weight blocks instead of uniform rounding.</p>
           </div>
           <div class="step-card">
             <div class="step-num">4</div>
-            <h3>Viterbi Trellis Search</h3>
-            <p>Dynamic programming selects optimal overlapping 16- or 18-bit codeword paths against the exact FP16 <code>PAIR1_ROWS</code> codebook.</p>
+            <h3>Trellis Path Search</h3>
+            <p>Dynamic programming selects overlapping 16- or 18-bit codeword paths against the exact FP16 <code>PAIR1_ROWS</code> codebook.</p>
           </div>
           <div class="step-card">
             <div class="step-num">5</div>
             <h3>Mixed-Rate Packing</h3>
-            <p>Sensitivity-guided bit allocation assigns higher bitrates to critical matrices/experts and writes pair-major <code>[OT/2, IT, 2, n]</code> tiles.</p>
+            <p>Target bitrates across the 36 normative types pack directly into pair-major <code>[OT/2, IT, 2, n]</code> tiles.</p>
           </div>
         </div>
 
@@ -193,10 +193,10 @@
             </ul>
           </div>
           <div class="card boundary-curated">
-            <h3>Independent Curated Releases (Private Calibration &amp; QA)</h3>
-            <p>Published HuggingFace model packs undergo independent multi-stage curation and end-to-end verification before release:</p>
+            <h3>Independent Curated Releases (Private Encoder &amp; QA)</h3>
+            <p>Published HuggingFace model packs undergo independent encoding, curation, and end-to-end verification outside this repo:</p>
             <ul class="clean-list">
-              <li>Curated multi-domain calibration recipes &amp; automated pack orchestration remain private</li>
+              <li>Encoder implementation, multi-domain calibration recipes &amp; automated orchestration remain private</li>
               <li>Every release clears full 417-conversation BF16 multi-domain KL/Top-1 evaluation</li>
               <li><code>16k &lt;think&gt;</code> greedy stability loops (<code>T=0</code>, loop breaker off) &amp; 5/5 multi-turn agentic tool-calling gates</li>
               <li>Release metadata hygiene checks (<code>skalith-verify --check-sha256 --check-release-meta</code>)</li>
@@ -361,6 +361,7 @@ expert0 = reader.dequant_expert(layer=0, expert=0)  # {'gate','up','down'}</code
       <div>
         <strong>Skalith</strong> · Maintained by <a href="https://github.com/florian862-art" target="_blank" rel="noopener"><code>florian862-art</code></a>
         (<a href="https://huggingface.co/florian862-art" target="_blank" rel="noopener">HuggingFace</a>)
+        · Technical collaborations &amp; hardware benchmarking inquiries welcome via GitHub
         <br>Code: <code>Apache-2.0 OR MIT</code> · Specification &amp; Synthetic Vectors: <code>CC BY 4.0</code>
       </div>
       <div>

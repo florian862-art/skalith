@@ -177,12 +177,12 @@ def render_pair1_pipeline() -> str:
   <g transform="translate(20, 74)">
     <rect width="282" height="198" rx="10" fill="#131923" stroke="#2A3548" stroke-width="1.2"/>
     <path d="M 10 0 H 272 A 10 10 0 0 1 282 10 V 32 H 0 V 10 A 10 10 0 0 1 10 0 Z" fill="#1D2635"/>
-    <text x="14" y="21" font-family="{FONT_SANS}" font-size="12.5" font-weight="700" fill="#F3F6FA">1. Offline Encoder (Conceptual)</text>
+    <text x="14" y="21" font-family="{FONT_SANS}" font-size="12.5" font-weight="700" fill="#F3F6FA">1. Offline Encoding (Conceptual)</text>
     <text x="14" y="54" font-family="{FONT_SANS}" font-size="11" font-weight="500" fill="#CBD5E1">• Channel scaling (suh / svh)</text>
     <text x="14" y="76" font-family="{FONT_SANS}" font-size="11" font-weight="500" fill="#CBD5E1">• Block-128 Hadamard rotation (H_128)</text>
-    <text x="14" y="98" font-family="{FONT_SANS}" font-size="11" font-weight="500" fill="#CBD5E1">• Hessian-guided Block-16 LDLQ</text>
-    <text x="14" y="120" font-family="{FONT_SANS}" font-size="11" font-weight="500" fill="#CBD5E1">• Viterbi trellis search on PAIR1_ROWS</text>
-    <text x="14" y="142" font-family="{FONT_SANS}" font-size="11" font-weight="500" fill="#CBD5E1">• Sensitivity-based per-expert rates</text>
+    <text x="14" y="98" font-family="{FONT_SANS}" font-size="11" font-weight="500" fill="#CBD5E1">• Curvature-aware trellis search</text>
+    <text x="14" y="120" font-family="{FONT_SANS}" font-size="11" font-weight="500" fill="#CBD5E1">• Mixed bitrates across 36 PAIR1 types</text>
+    <text x="14" y="142" font-family="{FONT_SANS}" font-size="11" font-weight="500" fill="#CBD5E1">• Independent encoder &amp; release QA</text>
     <line x1="14" y1="160" x2="268" y2="160" stroke="#242E3F" stroke-width="1"/>
     <text x="14" y="180" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" fill="#FFB36B">Paid once offline · 0 runtime tax</text>
   </g>

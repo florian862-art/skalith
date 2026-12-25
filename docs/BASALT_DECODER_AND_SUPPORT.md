@@ -30,7 +30,6 @@
 | **Qwen4-35B-A3B (MoE)** | 🟢 **Production** | All 36 `PAIR1` types, `IQ4_NL` PLE, 3-tier VRAM/RAM/NVMe cache, `DFlash-2` / `MTP` | `jesdga95/basalt:main` |
 | **Muse-Glimmer-1.5-30B (Dense)** | 🟢 **Production** | Dense `PAIR1` (`#3637`) + `PAIR1 -> MXFP8` prefill (`#4461`), `FP16->FP16` Block-MMA, `DFlash-2` | `jesdga95/basalt:main` |
 | **Qwen4 `PAIR1 -> MXFP8` & Slot Sizing** | 🟡 **Beta / In Review** | `+20.2–28.3%` prefill across all 36 types + `−26.8%` expert cache VRAM waste | `PR #4468`, `PR #4462` |
-| **DeepSeek-V4.1 `PAIR1 -> MXFP8` Prefill** | 🟡 **Beta / Upcoming PR** | Halves VRAM dequant ring (`1 B` vs `2 B`) & speeds up Blackwell prefill | Next upstream PR |
 | **ERNIE-5.5-Flash-Preview (MoE)** | 🔵 **Watchlist** | Experimental STQ preview; requires rebase onto current upstream `main` | Draft `PR #2335` |
 | **Hy4-flash (MoE)** | 🔵 **Watchlist** | Experimental STQ preview; requires rebase onto current upstream `main` | Draft `PR #2593` |
 

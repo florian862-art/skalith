@@ -29,17 +29,16 @@ All 36 types share the exact same 25-row `PAIR1_ROWS` codebook table and produce
 
 ---
 
-## 3. Conceptual Offline Encoding Pipeline
+## 3. Conceptual Offline Encoding Flow
 
 ```text
 BF16 Weight W
   ├─► 1. Estimate channel scales (suh, svh) & rotate via H_128
-  ├─► 2. Compute calibration curvature (Hessian) & sensitivity per matrix / expert
-  ├─► 3. Allocate mixed bitrates across the 36 PAIR1 types under the VRAM budget
-  ├─► 4. Run Hessian-guided Block-16 LDLQ + Viterbi trellis search on PAIR1_ROWS
-  └─► 5. Pack pair-major tiles [OT/2, IT, 2, n] + FP16 suh/svh into .basalt
+  ├─► 2. Select target bitrates across the 36 normative PAIR1 types
+  ├─► 3. Run curvature-aware trellis search against PAIR1_ROWS
+  └─► 4. Pack pair-major tiles [OT/2, IT, 2, n] + FP16 suh/svh into .basalt
 ```
 
 ### Clean Boundary: Open Spec vs. Curated Release Pipeline
 - **Skalith (this repo, open):** Publishes the normative specification, bit-exact CPU reference dequantizer, `.basalt` reader, `skalith-verify` integrity CLI, QuantMark `dequant_ref_only` adapter, and synthetic conformance vectors so any engine or benchmark harness can verify `PAIR1 v8` packs independently.
-- **Curated HuggingFace Releases (independent):** Calibration corpus curation, automated multi-stage pack orchestration, and full release QA suites (`417`-conversation BF16 KL/Top-1, `16k <think>` greedy loop tests, and `5/5` multi-turn agentic tool-calling gates) remain separate from this specification repository.
+- **Curated HuggingFace Releases (independent / private):** Encoder implementation, calibration corpus curation, automated multi-stage pack orchestration, and full release QA suites (`417`-conversation BF16 KL/Top-1, `16k <think>` greedy loop tests, and `5/5` multi-turn agentic tool-calling gates) remain outside this specification repository.

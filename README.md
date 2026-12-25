@@ -46,10 +46,10 @@
 </p>
 
 - **Engine-Agnostic Tensor Standard ([`FORMAT.md`](FORMAT.md) Part I):** Defines `W = diag(svh) · H_128 · inner · H_128 · diag(suh)`, pair-major tiles `[OT/2, IT, 2, n]`, tail-biting W16/W18 codeword windows, the 25-row exact FP16 `PAIR1_ROWS` codebook, and `tensorCorePerm`. Separating tensor math from container packaging ([`FORMAT.md`](FORMAT.md) Part II: `.basalt` v2/v3 & `experts.layout` v8) enables clean cross-engine compatibility (`Basalt` CUDA/CPU and `Sushi` Metal) while keeping containers and runtimes autonomous.
-- **How Trellis Encoding Works ([`docs/HOW_PAIR1_WORKS.md`](docs/HOW_PAIR1_WORKS.md)):** Offline encoding applies channel scaling (`suh`/`svh`) and block-128 Hadamard rotation (`H_128`) to eliminate weight outliers, then runs Hessian-guided block-16 LDLQ + Viterbi trellis search across the 36 `PAIR1` rates with sensitivity-guided mixed-bitrate allocation.
+- **How Trellis Encoding Works ([`docs/HOW_PAIR1_WORKS.md`](docs/HOW_PAIR1_WORKS.md)):** Offline encoding combines standard block-128 Hadamard incoherence processing (`H_128`), channel scaling (`suh`/`svh`), and curvature-aware trellis search across the 36 normative `PAIR1` bitrates so inference runs at 1.5–3.5 bpw with zero runtime dequantization tax.
 - **Clear Boundary — Open Standard vs. Curated Release Pipeline:**
-  - **Open in Skalith:** Normative `FORMAT.md`, bit-exact pure-Python/NumPy CPU reference decoder, `.basalt` v2/v3 reader, `skalith-verify` integrity & metadata hygiene CLI, QuantMark `dequant_ref_only` adapter, and synthetic conformance vectors.
-  - **Independent Curated Releases (Private):** Multi-domain calibration curation, automated pack orchestration, and end-to-end release QA gates (417-conversation BF16 KL/Top-1, `16k <think>` greedy stability loops, and 5/5 multi-turn agentic tool-calling checks) stay outside this spec repository.
+  - **Open in Skalith (this repository):** Normative `FORMAT.md`, bit-exact pure-Python/NumPy CPU reference decoder, `.basalt` v2/v3 reader, `skalith-verify` integrity & metadata hygiene CLI, QuantMark `dequant_ref_only` adapter, and synthetic conformance vectors.
+  - **Independent Curated Releases (Out of Scope / Private):** The encoder implementation, calibration corpus curation, automated pack orchestration, and end-to-end release QA gates (417-conversation BF16 KL/Top-1, `16k <think>` greedy stability loops, and 5/5 multi-turn agentic tool-calling checks) remain outside this specification repository.
 
 ---
 
@@ -63,7 +63,6 @@
 | **Qwen4-35B-A3B (MoE)** | 🟢 **Production** | All 36 `PAIR1` types, `10.73 GiB IQ4_NL` PLE (32 GB PC friendly), 3-tier VRAM/RAM/NVMe cache, `DFlash-2` / `MTP` | `jesdga95/basalt:main` |
 | **Muse-Glimmer-1.5-30B (Dense)** | 🟢 **Production** | Dense `PAIR1` (`PR #3637`) + `PAIR1 -> MXFP8` prefill (`PR #4461`), overflow-safe `FP16->FP16` Block-MMA (`STACK:0 LOCAL:0`), `DFlash-2` `--spec 16` | `jesdga95/basalt:main` |
 | **Qwen4 `PAIR1 -> MXFP8` Prefill & Slot Sizing** | 🟡 **Beta / In Review** | `+20.2–28.3%` Blackwell prefill (`13,564 t/s` @ `pp16384`, all 36 types) + `−26.8%` per-expert VRAM cache waste | `PR #4468`, `PR #4462` |
-| **DeepSeek-V4.1 `PAIR1 -> MXFP8` Prefill** | 🟡 **Beta / Upcoming PR** | Halves VRAM dequant ring (`1 B` vs `2 B`) and speeds up resident & peer Blackwell prefill | Next upstream PR |
 | **ERNIE-5.5-Flash-Preview (MoE)** | 🔵 **Watchlist** | Experimental STQ preview branch; requires rebase onto current upstream `main` | Draft `PR #2335` |
 | **Hy4-flash (MoE)** | 🔵 **Watchlist** | Experimental STQ preview branch; requires rebase onto current upstream `main` | Draft `PR #2593` |
 
@@ -122,4 +121,5 @@ expert = reader.dequant_expert(layer=0, expert=0)  # {'gate', 'up', 'down'}
 - **Trellis & Hadamard Foundation:** [`turboderp-org/exllamav3`](https://github.com/turboderp-org/exllamav3) (`turboderp`, MIT) — 16×16 trellis framing, `H_128`, `suh`/`svh`
 - **`W18` Extension (`type_id 217..227`):** `itsmikeybee` in `jesdga95/basalt` PR `#4168` (MIT)
 - **Model Packs:** [`huggingface.co/florian862-art`](https://huggingface.co/florian862-art)
+- **Collaborations & Inquiries:** Technical collaborations, hardware benchmarking, or format interop — open a discussion/issue or reach out via [`@florian862-art`](https://github.com/florian862-art).
 - **Code License:** Dual-licensed **[Apache-2.0](LICENSE-APACHE) OR [MIT](LICENSE-MIT)** (`SPDX-License-Identifier: Apache-2.0 OR MIT`) · **Spec & Vectors:** **[CC BY 4.0](LICENSE-CC-BY-4.0)** · See [`NOTICE`](NOTICE) & [`THIRD_PARTY_LICENSES`](THIRD_PARTY_LICENSES).
