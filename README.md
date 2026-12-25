@@ -56,6 +56,7 @@
 
 **How every published Skalith pack guards against this:**
 - **Strictly Full-Precision Source Weights — Or No Release:** Every pack is quantized directly from unmodified full-precision (**BF16 / FP16**) master weights — **never** downquanted from FP8, NVFP4, or pre-quantized checkpoints. If clean full-precision weights are unavailable, we prefer not to publish a pack at all.
+- **Unmodified Base Behavior Only (Use LoRAs for Customization):** We do not release abliterated models or packs with modified reasoning behavior — our focus is maximum fidelity to the official base model. For custom behavior or domain adaptation, inference engines often support loading **LoRA adapters** cleanly at runtime without degrading the base weights.
 - **Workload-Matched Calibration:** Full multi-domain calibration (chat, code, math, reasoning, structured output, tool calling) for general-purpose packs — plus dedicated workload focus where tailored (such as English & coding calibration for DGX Spark developer packs).
 - **Multi-Domain BF16 Quality Gates:** Evaluated against unmodified official **BF16** logits across broad suites (including the official Basalt 417-conversation `jesdga/basalt-quality-v2` suite) — never relying on narrow WikiText perplexity alone.
 - **Long-Context Anti-Loop Stress Tests:** Verified with **`16k <think>` greedy stability loops (`T = 0`, loop-breaker disabled)** to catch silent degeneration before release.

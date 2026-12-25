@@ -97,8 +97,8 @@
 
         <div class="grid-2">
           <div class="card">
-            <h3>1. Strictly Full-Precision Source — Or No Release</h3>
-            <p>Every pack is quantized directly from unmodified full-precision (<strong>BF16 / FP16</strong>) master weights — <strong>never</strong> downquanted from FP8, NVFP4, or pre-quantized checkpoints. If clean full-precision weights are unavailable, we do not release a pack.</p>
+            <h3>1. Strictly Full-Precision, Unmodified Base Weights</h3>
+            <p>Every pack is quantized directly from unmodified full-precision (<strong>BF16 / FP16</strong>) master weights — <strong>never</strong> downquanted from FP8/NVFP4, and <strong>never</strong> abliterated or reasoning-modified. If clean full-precision weights are unavailable, we do not release a pack. For custom behavior, engines often support loading <strong>LoRA adapters</strong> cleanly at runtime.</p>
           </div>
           <div class="card">
             <h3>2. Workload-Matched Calibration</h3>
