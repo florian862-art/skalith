@@ -18,7 +18,7 @@
 
   <!-- Header -->
   <text x="28" y="36" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'DejaVu Sans', sans-serif" font-size="18" font-weight="700" fill="#F3F6FA">Skalith · PAIR1 v8 on Basalt — Verified Core KPIs</text>
-  <text x="28" y="55" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="500" fill="#8E9BB0">Hardware-verified dense &amp; MoE benchmarks on Blackwell (1x RTX 5070 Ti 16 GB, ABBA) · 100% PAIR1 v8 compatible</text>
+  <text x="28" y="55" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="500" fill="#8E9BB0">Official BF16 KLD (jesdga/basalt-quality-v2, 417 conv) &amp; ABBA runs (1x RTX 5070 Ti, native basalt C++/CUDA)</text>
   <rect x="768" y="19" width="164" height="26" rx="13" fill="#1C2432" stroke="#2F3B4F"/>
   <text x="850" y="36" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#FFB36B">36 Types · W16 + W18</text>
 

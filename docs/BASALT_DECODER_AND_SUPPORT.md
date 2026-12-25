@@ -1,6 +1,6 @@
-# Basalt Hardware Decoder Optimizations & Engine Support
+# Native Hardware Decoders in `jesdga95/basalt` & Engine Support
 
-`PAIR1 v8` is co-designed with **[`jesdga95/basalt`](https://github.com/jesdga95/basalt)** and **Basalt Desktop** so sub-4-bit trellis weights run near hardware Speed-of-Light (SOL) on consumer NVIDIA GPUs and x86/Arm64 CPUs without Python wrappers.
+All 36 normative `PAIR1 v8` types are natively decoded in **[`jesdga95/basalt`](https://github.com/jesdga95/basalt)** (see the official [Basalt README](https://github.com/jesdga95/basalt#readme) and model documentation), running near hardware Speed-of-Light (SOL) on consumer NVIDIA GPUs and x86/Arm64 CPUs without Python wrappers.
 
 ---
 

@@ -214,7 +214,7 @@ window.__SKALITH_BENCHMARKS__ = {
   "community_reports": [
     {
       "user": "@anttip",
-      "hardware": "1x RTX 4090 24 GB (Basalt-Ada)",
+      "hardware": "1x RTX 4090 24 GB",
       "model": "DeepSeek-V4.1-Flash-1214 1.75bpw",
       "result": "105.5 tok/s generation on a single 24 GB GPU"
     },

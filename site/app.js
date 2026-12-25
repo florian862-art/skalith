@@ -261,17 +261,6 @@
         </div>
       </div>`;
 
-    // Tab 4: QuantMark
-    const qm = data.quantmark;
-    document.getElementById("tab-quantmark").innerHTML = `
-      <div class="card">
-        <h3>QuantMark <code>Verified</code> Integration (<code>dequant_ref_only</code>)</h3>
-        <p><span class="badge badge-beta">Adapter Ready · Pending Verified Run</span></p>
-        <p style="margin-top:10px;"><strong>Adapter:</strong> <code>${esc(qm.adapter)}</code></p>
-        <p>${esc(qm.note)}</p>
-        <p>See <a href="https://github.com/florian862-art/skalith/blob/main/docs/QUANTMARK_PR_CHECKLIST.md" target="_blank" rel="noopener"><code>docs/QUANTMARK_PR_CHECKLIST.md</code></a> for exact integration patch points and verification gates.</p>
-      </div>`;
-
     // Community reports
     document.getElementById("community-reports").innerHTML = data.community_reports.map((c) => `
       <div class="card">

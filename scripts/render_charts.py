@@ -72,7 +72,7 @@ def render_kpi_overview(data: dict) -> str:
 
   <!-- Header -->
   <text x="28" y="36" font-family="{FONT_SANS}" font-size="18" font-weight="700" fill="#F3F6FA">Skalith · PAIR1 v8 on Basalt — Verified Core KPIs</text>
-  <text x="28" y="55" font-family="{FONT_SANS}" font-size="11.5" font-weight="500" fill="#8E9BB0">Hardware-verified dense &amp; MoE benchmarks on Blackwell (1x RTX 5070 Ti 16 GB, ABBA) · 100% PAIR1 v8 compatible</text>
+  <text x="28" y="55" font-family="{FONT_SANS}" font-size="11.5" font-weight="500" fill="#8E9BB0">Official BF16 KLD (jesdga/basalt-quality-v2, 417 conv) &amp; ABBA runs (1x RTX 5070 Ti, native basalt C++/CUDA)</text>
   <rect x="768" y="19" width="164" height="26" rx="13" fill="#1C2432" stroke="#2F3B4F"/>
   <text x="850" y="36" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="#FFB36B">36 Types · W16 + W18</text>
 
@@ -170,8 +170,8 @@ def render_pair1_pipeline() -> str:
   </defs>
 
   <rect width="960" height="296" rx="14" fill="url(#pbg)" stroke="#242E3F" stroke-width="1.5"/>
-  <text x="24" y="34" font-family="{FONT_SANS}" font-size="16" font-weight="700" fill="#F3F6FA">How PAIR1 v8 Connects Offline Trellis Encoding to Native Basalt Hardware Decoders</text>
-  <text x="24" y="53" font-family="{FONT_SANS}" font-size="11.5" font-weight="500" fill="#8E9BB0">Engine-agnostic tensor encoding (Part I of FORMAT.md) · 100% bit-exact across CPU, CUDA, and Skalith Python reference</text>
+  <text x="24" y="34" font-family="{FONT_SANS}" font-size="16" font-weight="700" fill="#F3F6FA">How PAIR1 v8 Connects Offline Trellis Encoding to Native Hardware Decoders</text>
+  <text x="24" y="53" font-family="{FONT_SANS}" font-size="11.5" font-weight="500" fill="#8E9BB0">Engine-agnostic tensor encoding (Part I of FORMAT.md) · Natively decoded in jesdga95/basalt &amp; Skalith CPU ref</text>
 
   <!-- Box 1: Offline Encoder (Conceptual) -->
   <g transform="translate(20, 74)">
@@ -200,7 +200,7 @@ def render_pair1_pipeline() -> str:
     <text x="14" y="119" font-family="{FONT_MONO}" font-size="9" font-weight="600" fill="#7DD3FC">W16 192..212 · Sub-24 213..216 · W18 217..227</text>
     <text x="14" y="142" font-family="{FONT_SANS}" font-size="11" font-weight="500" fill="#CBD5E1">• Exact FP16 pair codebook (scale 4096)</text>
     <line x1="14" y1="160" x2="282" y2="160" stroke="#362825" stroke-width="1"/>
-    <text x="14" y="180" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" fill="#FFB36B">skalith-verify &amp; QuantMark CPU ref</text>
+    <text x="14" y="180" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" fill="#FFB36B">skalith-verify &amp; bit-exact CPU ref</text>
   </g>
 
   <line x1="631" y1="173" x2="651" y2="173" stroke="#FF8A47" stroke-width="2.4" marker-end="url(#arr)"/>
