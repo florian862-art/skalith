@@ -52,8 +52,10 @@
 - **Subtle code regressions:** Output stays syntactically clean, yet edge-case bugs, hallucinated API arguments, or broken multi-file edits creep in.
 - **Partial domain & cold-expert degradation:** Narrow calibration preserves surface chat fluency while quietly eroding math, non-English languages, niche technical facts, or rarely routed MoE experts that only trigger on specific topics.
 - **Multi-turn tool-calling & schema drift:** Single prompts pass, but automated 3–5+ turn agentic workflows fail on subtle JSON/parameter errors.
+- **Silent double-quantization ("downquanting"):** Re-quantizing from an already compressed checkpoint (e.g. FP8, NVFP4, or 4-bit) instead of clean full-precision weights compounds error across every layer — completely invisible from the filename or a short test.
 
 **How every published Skalith pack guards against this:**
+- **Strictly Full-Precision Source Weights — Or No Release:** Every pack is quantized directly from unmodified full-precision (**BF16 / FP16**) master weights — **never** downquanted from FP8, NVFP4, or pre-quantized checkpoints. If clean full-precision weights are unavailable, we prefer not to publish a pack at all.
 - **Workload-Matched Calibration:** Full multi-domain calibration (chat, code, math, reasoning, structured output, tool calling) for general-purpose packs — plus dedicated workload focus where tailored (such as English & coding calibration for DGX Spark developer packs).
 - **Multi-Domain BF16 Quality Gates:** Evaluated against unmodified official **BF16** logits across broad suites (including the official Basalt 417-conversation `jesdga/basalt-quality-v2` suite) — never relying on narrow WikiText perplexity alone.
 - **Long-Context Anti-Loop Stress Tests:** Verified with **`16k <think>` greedy stability loops (`T = 0`, loop-breaker disabled)** to catch silent degeneration before release.

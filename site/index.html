@@ -84,6 +84,7 @@
           <h3>What Breaks Silently (Invisible in Short Smoke Tests)</h3>
           <div class="grid-2" style="margin-top:12px;">
             <ul class="clean-list">
+              <li><strong>Silent double-quantization ("downquanting"):</strong> Re-quantizing from pre-compressed FP8, NVFP4, or 4-bit weights compounds quantization error silently — invisible from filenames or quick tests.</li>
               <li><strong>Long-context <code>&lt;think&gt;</code> loops:</strong> Short chats look fine, but reasoning falls into repetition spirals past 8k–16k tokens.</li>
               <li><strong>Subtle code regressions:</strong> Code looks syntactically clean while edge-case bugs, wrong API arguments, or broken diffs creep in.</li>
             </ul>
@@ -96,20 +97,20 @@
 
         <div class="grid-2">
           <div class="card">
-            <h3>1. Workload-Matched Calibration</h3>
+            <h3>1. Strictly Full-Precision Source — Or No Release</h3>
+            <p>Every pack is quantized directly from unmodified full-precision (<strong>BF16 / FP16</strong>) master weights — <strong>never</strong> downquanted from FP8, NVFP4, or pre-quantized checkpoints. If clean full-precision weights are unavailable, we do not release a pack.</p>
+          </div>
+          <div class="card">
+            <h3>2. Workload-Matched Calibration</h3>
             <p>Full multi-domain calibration (chat, code, math, reasoning, structured output, tool calling) for general-purpose packs — plus dedicated workload focus where tailored (such as English &amp; coding calibration for DGX Spark developer packs).</p>
           </div>
           <div class="card">
-            <h3>2. Multi-Domain BF16 Quality Gates</h3>
+            <h3>3. Multi-Domain BF16 Quality Gates</h3>
             <p>Verified against unmodified official <strong>BF16</strong> logits across broad multi-domain suites (including the official Basalt 417-conversation <code>jesdga/basalt-quality-v2</code> suite) — never relying on narrow WikiText perplexity alone.</p>
           </div>
           <div class="card">
-            <h3>3. Long-Context Anti-Loop Stress Tests</h3>
-            <p>Stress-tested with <code>16k &lt;think&gt;</code> greedy stability loops (<code>T = 0</code>, loop-breaker disabled) to catch silent degeneration and endless repetition loops before release.</p>
-          </div>
-          <div class="card">
-            <h3>4. Agentic Tool-Calling &amp; Pack Integrity</h3>
-            <p>Checked with multi-turn agentic tool-calling and structured-output gates, plus deterministic structural, finiteness, and hash/metadata audits via <code>skalith-verify</code>.</p>
+            <h3>4. Anti-Loop, Tool-Calling &amp; Integrity Audits</h3>
+            <p>Stress-tested with <code>16k &lt;think&gt;</code> greedy stability loops (<code>T = 0</code>, loop-breaker off), multi-turn agentic tool-calling gates, and deterministic structural/finiteness/SHA-256 audits via <code>skalith-verify</code>.</p>
           </div>
         </div>
       </div>
