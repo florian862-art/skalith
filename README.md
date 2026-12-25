@@ -67,9 +67,10 @@
 ## What We Provide vs. What You Can Do Yourself
 
 ### Ready-to-Run Packs (Provided by Us)
-- **Pre-verified `.basalt` (`STQ` / `PAIR1 v8`) packs** on [`huggingface.co/florian862-art`](https://huggingface.co/florian862-art) for consumer PCs, DGX Spark appliances, and SOHO/team AI servers.
-- **Full quality bar already cleared:** strictly from unmodified BF16/FP16 master weights, workload-matched calibration, multi-domain BF16 KL/Top-1 gates, `16k <think>` anti-loop stress tests, agentic tool-calling checks, and `skalith-verify` audits.
-- **Drop-in deployment:** Download a pack, optionally verify it locally with `skalith-verify`, and run it directly in [`jesdga95/basalt`](https://github.com/jesdga95/basalt#readme) (or **Basalt Desktop**).
+- **Built for the best balance of quality, VRAM savings, and speed:** Pre-verified `.basalt` (`STQ` / `PAIR1 v8`) packs on [`huggingface.co/florian862-art`](https://huggingface.co/florian862-art) for consumer PCs, DGX Spark appliances, and SOHO/team AI servers — engineered to push accuracy, memory footprint, and real-world throughput together.
+- **Strict minimum quality floor:** We do not publish tiers that drop below our quality and stability bar. Packs pushed noticeably smaller than our lowest published tier for a given model should be viewed critically for silent degradation.
+- **Continuous upgrades on active models:** We continuously refine our quantization methods and revisit **current model generations** (rather than maintaining legacy checkpoints) — releasing updated versions (such as iterative `v2` packs across `Qwen4` and `DeepSeek-1214`) whenever measurable quality or efficiency gains justify an upgrade.
+- **Drop-in, pre-verified deployment:** Quantized strictly from unmodified BF16/FP16 weights with multi-domain BF16, `16k <think>` anti-loop, tool-calling, and `skalith-verify` checks already cleared — ready to run directly in [`jesdga95/basalt`](https://github.com/jesdga95/basalt#readme) (or **Basalt Desktop**).
 
 ### What You Can Do Yourself (Tools Here & Guardrails So Nothing Breaks)
 - **Audit any `.basalt` `PAIR1 v8` pack on CPU (no GPU needed):** Run `skalith-verify model.basalt --check-sha256 --check-release-meta` to check container structure, 36-type IDs, finite `suh`/`svh` scales, SHA-256 digests, and metadata before deploying.
