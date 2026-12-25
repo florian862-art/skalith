@@ -191,16 +191,16 @@ window.__SKALITH_BENCHMARKS__ = {
       {
         "tier": "1.750 bpw",
         "active_gib": 122.1,
-        "wiki_kld100": 0.1875,
-        "domains10_kld": 0.0765,
-        "domains10_top1": 93.1
+        "wiki_kld": 0.1875,
+        "multi_domain_kld": 0.0765,
+        "multi_domain_top1": 93.1
       },
       {
         "tier": "2.250 bpw",
         "active_gib": 154.0,
-        "wiki_kld100": 0.0912,
-        "domains10_kld": 0.0356,
-        "domains10_top1": 95.35
+        "wiki_kld": 0.0912,
+        "multi_domain_kld": 0.0356,
+        "multi_domain_top1": 95.35
       }
     ],
     "engram_ram_gib": 0.0,

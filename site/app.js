@@ -244,9 +244,9 @@
           <p><code>Q6_K</code> Engram (${ds.engram_disk_gib} GiB) streams via Direct-I/O at <strong>${ds.engram_ram_gib.toFixed(1)} GiB RAM</strong>:</p>
           <div class="table-wrap" style="margin-top:8px;">
             <table>
-              <thead><tr><th>Tier</th><th>Active RAM+VRAM</th><th>Wiki KLD-100</th><th>10-Domain KLD / Top-1</th></tr></thead>
+              <thead><tr><th>Tier</th><th>Active RAM+VRAM</th><th>Wiki KLD</th><th>Multi-Domain KLD / Top-1</th></tr></thead>
               <tbody>
-                ${ds.tiers_1214.map((t) => `<tr><td class="mono"><strong>${esc(t.tier)}</strong></td><td class="mono">${t.active_gib} GiB</td><td class="mono">${t.wiki_kld100}</td><td class="mono">${t.domains10_kld} / ${t.domains10_top1}%</td></tr>`).join("")}
+                ${ds.tiers_1214.map((t) => `<tr><td class="mono"><strong>${esc(t.tier)}</strong></td><td class="mono">${t.active_gib} GiB</td><td class="mono">${t.wiki_kld}</td><td class="mono">${t.multi_domain_kld} / ${t.multi_domain_top1}%</td></tr>`).join("")}
               </tbody>
             </table>
           </div>

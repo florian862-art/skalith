@@ -88,15 +88,15 @@ All published `.basalt` packs are built and tested for upstream **`jesdga95/basa
 
 ---
 
-## Evaluation Methodology
+## Evaluation Methodology & Pack Trustworthiness
 
-KL-divergence (KLD) and speed numbers only mean something when the protocol is explicit. Every measurement below follows these fixed rules:
+KL-divergence (KLD) and speed numbers only mean something when the evaluation protocol is transparent — and users need to know a sub-4-bit pack is safe to adopt without hidden regressions or model tampering. Every published pack and benchmark follows five fixed rules:
 
-- **Reference Teacher:** Unmodified official **BF16** base-model logits (never fine-tuned or abliterated teachers).
-- **Dense Quality (`Muse-Glimmer-1.5-30B`):** Official Basalt 417-conversation suite (**`jesdga/basalt-quality-v2`**, `205,459` assistant tokens, 6 domains: chat, code, math, reasoning, structured, tools). Lower KLD and higher Top-1 agreement are better.
-- **MoE Quality (`DeepSeek-V4.1` / `Qwen4`):** Byte-matched comparisons against BF16 logits (`full96`, `domains10`, `wiki_kld100`), greedy `T = 0`, loop-breaker off.
-- **Speed & Footprint (`ABBA`):** Interleaved **`A → B → B → A`** runs on identical hardware (**`1× RTX 5070 Ti 16 GB`**, warm cache, native `jesdga95/basalt` C++/CUDA binaries). Footprint always counts full disk size (weights + host tables such as PLE/Engram).
-- **Third-Party Reports:** Public community measurements are always listed separately with user handle and hardware spec.
+- **Unmodified Official Base Models (Zero Tampering):** Packs are quantized directly from unmodified official **BF16** base checkpoints — no fine-tuning, no abliteration, no hidden behavioral edits, and full upstream model licenses preserved verbatim.
+- **Public BF16 Quality Reference:** Dense quality (`Muse-Glimmer-1.5-30B`) is measured against official BF16 logits on the public Basalt 417-conversation suite (**`jesdga/basalt-quality-v2`**, `205,459` assistant tokens across 6 domains). MoE packs (`DeepSeek-V4.1`, `Qwen4`) use byte-matched multi-domain comparisons against BF16 logits with greedy decoding (`T = 0`, loop-breaker off).
+- **Controlled End-to-End Hardware Runs (`ABBA`):** Speed and memory are measured interleaved (**`A → B → B → A`**) on identical hardware (**`1× RTX 5070 Ti 16 GB`**, warm cache, native `jesdga95/basalt` C++/CUDA binaries) — always counting full disk footprint (weights + host tables such as PLE/Engram).
+- **Independent CPU Verification (`skalith-verify`):** Anyone can audit pack structure, type IDs, finite `suh`/`svh` scales, SHA-256 digests, and release metadata locally without a GPU.
+- **Third-Party Reports Separated:** Public community measurements are always listed separately from controlled ABBA runs with user handle and hardware spec.
 
 ---
 

@@ -139,29 +139,33 @@
       </div>
     </section>
 
-    <!-- Evaluation Methodology (Always Before Numbers) -->
+    <!-- Evaluation Methodology & Pack Trustworthiness -->
     <section id="methodology">
       <div class="wrap">
         <div class="sec-head">
-          <div class="sec-eyebrow">Read Before Interpreting Numbers</div>
-          <h2>Evaluation Methodology</h2>
+          <div class="sec-eyebrow">Transparent Verification · Zero Tampering</div>
+          <h2>Evaluation Methodology &amp; Pack Trustworthiness</h2>
           <p>
-            KL-divergence (KLD) and throughput numbers are only comparable when the exact evaluation protocol is disclosed.
-            Every measurement below follows these fixed rules:
+            Sub-4-bit numbers only matter when the protocol is clear and users can adopt packs with confidence.
+            Every published pack and measurement follows four fixed rules:
           </p>
         </div>
-        <div class="grid-3">
+        <div class="grid-2">
           <div class="card">
-            <h3>1. Official BF16 Teacher &amp; Dense Suite</h3>
-            <p>All KLD and Top-1 scores compare against unmodified official <strong>BF16</strong> base-model logits. Dense <code>Muse-Glimmer-1.5-30B</code> uses the official Basalt 417-conversation multi-domain suite (<code>jesdga/basalt-quality-v2</code>, 205,459 assistant tokens across 6 domains).</p>
+            <h3>1. Unmodified Official Base Models</h3>
+            <p>Quantized directly from unmodified official <strong>BF16</strong> checkpoints — no fine-tuning, no abliteration, no hidden behavioral edits, and full upstream model licenses preserved verbatim.</p>
           </div>
           <div class="card">
-            <h3>2. Controlled ABBA Hardware Runs</h3>
-            <p>Throughput and MoE comparisons run interleaved <strong><code>A → B → B → A</code></strong> on identical hardware (<code>1× RTX 5070 Ti 16 GB</code>, Blackwell <code>sm_120</code>, greedy <code>T=0</code>, loop-breaker off) in native <code>jesdga95/basalt</code> C++/CUDA binaries — reporting exact on-disk GiB (weights + PLE/Engram) and resident VRAM.</p>
+            <h3>2. Multi-Domain BF16 Reference Suites</h3>
+            <p>Dense packs use the public Basalt 417-conversation suite (<code>jesdga/basalt-quality-v2</code>, 205,459 tokens across 6 domains); MoE packs use byte-matched multi-domain BF16 logit comparisons at deterministic greedy <code>T = 0</code> (loop-breaker off).</p>
           </div>
           <div class="card">
-            <h3>3. Separate Third-Party Reports</h3>
-            <p>Community measurements shared publicly by HuggingFace users on their own GPUs are kept strictly separate from controlled ABBA runs and attributed by handle and hardware configuration.</p>
+            <h3>3. Controlled ABBA Hardware Runs</h3>
+            <p>Throughput and footprint run interleaved <strong><code>A → B → B → A</code></strong> on identical hardware (<code>1× RTX 5070 Ti 16 GB</code>, native <code>jesdga95/basalt</code> C++/CUDA binaries) — always counting full disk size (weights + PLE/Engram).</p>
+          </div>
+          <div class="card">
+            <h3>4. Independent Audit &amp; Separated Reports</h3>
+            <p>Every pack can be audited locally on CPU with <code>skalith-verify</code> (structure, finite <code>suh</code>/<code>svh</code> scales, SHA-256, metadata). Community reports are always shown separately with handle and hardware spec.</p>
           </div>
         </div>
       </div>
