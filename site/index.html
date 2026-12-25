@@ -55,8 +55,8 @@
         <p class="hero-lead">
           Frontier AI models usually need datacenter GPUs, while typical 2–3-bit quants break down on coding, tool calls, and long reasoning loops.
           <strong>Skalith</strong> (<em>scale</em> + <em>lithos</em>) delivers rigorously verified sub-4-bit <code>PAIR1 v8</code> model packs
-          (<code>1.000–4.000 bpw</code>) — scaling from consumer PCs to small/medium team AI servers — alongside the open specification,
-          bit-exact CPU reference decoder, and pack verifier.
+          (<code>1.000–4.000 bpw</code>, published under the <code>STQ</code> naming on HuggingFace) — scaling from consumer PCs to small/medium team AI servers —
+          alongside the open specification, bit-exact CPU reference decoder, and pack verifier.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#packs">Available Model Packs</a>
@@ -113,6 +113,24 @@
             <p>Stress-tested with <code>16k &lt;think&gt;</code> greedy stability loops (<code>T = 0</code>, loop-breaker off), multi-turn agentic tool-calling gates, and deterministic structural/finiteness/SHA-256 audits via <code>skalith-verify</code>.</p>
           </div>
         </div>
+        <div class="grid-2" style="margin-top:20px;">
+          <div class="card">
+            <h3>What We Provide (Ready-to-Run Packs)</h3>
+            <ul class="clean-list">
+              <li>Pre-verified <code>.basalt</code> (<code>STQ</code> / <code>PAIR1 v8</code>) packs for Consumer PCs, DGX Spark, and SOHO/team AI servers</li>
+              <li>Strictly quantized from unmodified BF16/FP16 master weights with full multi-domain, anti-loop, and tool-calling QA already cleared</li>
+              <li>Drop-in deployment on <code>jesdga95/basalt</code> (or <strong>Basalt Desktop</strong>), independently verifiable via <code>skalith-verify</code></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>What You Can Do Yourself (Tools &amp; Safe Guardrails)</h3>
+            <ul class="clean-list">
+              <li>Audit any <code>PAIR1 v8</code> pack on CPU (<code>skalith-verify --check-sha256 --check-release-meta</code>) or decode reference weights via <code>skalith.dequant</code></li>
+              <li><strong>Avoid silent defects:</strong> never downquant from FP8/NVFP4/4-bit, never rely on WikiText or short smoke tests alone, and test <code>8k–16k</code> greedy runs (<code>T=0</code>, loop-breaker off)</li>
+              <li>Size for real OS VRAM overhead (Windows WDDM vs. Linux) and use runtime <strong>LoRA adapters</strong> instead of abliterated weights</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -132,7 +150,7 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Model</th><th>Status</th><th>Target Segment</th><th>Available Variants / Tiers</th><th>Engine</th><th>Pack</th></tr>
+              <tr><th>Model</th><th>Base License</th><th>Status</th><th>Target Segment</th><th>Available Variants / Tiers</th><th>Engine</th><th>Pack</th></tr>
             </thead>
             <tbody id="available-packs-body"></tbody>
           </table>

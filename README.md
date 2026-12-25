@@ -31,7 +31,7 @@
 
 **The problem:** Frontier AI models usually demand expensive datacenter GPUs. Typical 2–3-bit quants shrink them onto local hardware, but quality breaks down — causing coding errors, broken tool calls, and endless repetition loops.
 
-**The solution:** **Skalith** (*scale* + *lithos*) is a high-quality sub-4-bit trellis quantization initiative built around the open **`PAIR1 v8`** format (`1.000–4.000 bpw`, 36 normative types). It scales 30B–763B models cleanly from **consumer PCs** to **SOHO and small/medium team AI servers**, while this repository provides the normative format specification, bit-exact CPU reference decoder, and `.basalt` pack verifier.
+**The solution:** **Skalith** (*scale* + *lithos*) is a high-quality sub-4-bit trellis quantization initiative built around the open **`PAIR1 v8`** format (`1.000–4.000 bpw`, 36 normative types; published packs on HuggingFace use the **`STQ`** naming convention for `PAIR1 v8`). It scales 30B–763B models cleanly from **consumer PCs** to **SOHO and small/medium team AI servers**, while this repository provides the normative format specification, bit-exact CPU reference decoder, and `.basalt` pack verifier.
 
 ### What You Get
 - **Clean scaling from Consumer PC to Team Server:** Runs 30B–35B models on **consumer PCs** (6–16 GB GPUs with consumer RAM footprint), scales up through **24 GB GPUs & DGX Spark**, and powers **SOHO & small/medium team AI servers** (e.g. RTX PRO servers running 763B DeepSeek for shared team workloads).
@@ -64,18 +64,36 @@
 
 ---
 
+## What We Provide vs. What You Can Do Yourself
+
+### Ready-to-Run Packs (Provided by Us)
+- **Pre-verified `.basalt` (`STQ` / `PAIR1 v8`) packs** on [`huggingface.co/florian862-art`](https://huggingface.co/florian862-art) for consumer PCs, DGX Spark appliances, and SOHO/team AI servers.
+- **Full quality bar already cleared:** strictly from unmodified BF16/FP16 master weights, workload-matched calibration, multi-domain BF16 KL/Top-1 gates, `16k <think>` anti-loop stress tests, agentic tool-calling checks, and `skalith-verify` audits.
+- **Drop-in deployment:** Download a pack, optionally verify it locally with `skalith-verify`, and run it directly in [`jesdga95/basalt`](https://github.com/jesdga95/basalt#readme) (or **Basalt Desktop**).
+
+### What You Can Do Yourself (Tools Here & Guardrails So Nothing Breaks)
+- **Audit any `.basalt` `PAIR1 v8` pack on CPU (no GPU needed):** Run `skalith-verify model.basalt --check-sha256 --check-release-meta` to check container structure, 36-type IDs, finite `suh`/`svh` scales, SHA-256 digests, and metadata before deploying.
+- **Decode & build custom tooling against the open spec:** Use [`FORMAT.md`](FORMAT.md), `skalith.dequant`, and `BasaltPackReader` (pure Python + NumPy) to reconstruct exact reference weights, write decoder parity tests, or integrate evaluation harnesses.
+- **Practical guardrails when deploying or creating your own sub-4-bit packs:**
+  1. **Start strictly from clean BF16/FP16 weights** — never downquant from FP8, NVFP4, or 4-bit checkpoints.
+  2. **Do not trust short smoke tests or WikiText perplexity alone** — test real coding, structured JSON, multi-turn tool calls, and long-context `8k–16k` greedy (`T = 0`, loop-breaker off) runs.
+  3. **Size for real OS VRAM headroom** — check the [OS VRAM matrix](docs/BASALT_DECODER_AND_SUPPORT.md#3-os-aware-vram--context-matrix) (especially Windows WDDM's `~1.5–2.0 GiB` overhead) to avoid heavy SSD spill.
+  4. **Customize behavior with runtime LoRAs** — keep base weights unmodified instead of using abliterated or reasoning-patched checkpoints.
+
+---
+
 ## Available Model Packs
 
-Published `PAIR1 v8` (`.basalt`) packs on **[`huggingface.co/florian862-art`](https://huggingface.co/florian862-art)**, grouped by hardware scaling segment:
+Published `PAIR1 v8` (`STQ` `.basalt`) packs on **[`huggingface.co/florian862-art`](https://huggingface.co/florian862-art)**, grouped by hardware scaling segment:
 
-| Model | Target Segment | Available Variants / Tiers | Primary Engine | HuggingFace |
-| :--- | :--- | :--- | :---: | :--- |
-| **Qwen4-35B-A3B** *(MoE, 256 experts)* | **Consumer PC** *(6–16 GB GPU, consumer RAM)* → **24 GB Prosumer** | `2.000bpw-6GB-8GB` · `2.500bpw-8GB` · `2.750bpw-12GB` · `3.000bpw-16GB` · `4.000bpw-24GB` *(10.73 GiB IQ4_NL PLE)* | **`Basalt`** | [Qwen4-35B-A3B-STQ-Basalt](https://huggingface.co/florian862-art/Qwen4-35B-A3B-STQ-Basalt) |
-| **Muse-Glimmer-1.5-30B** *(Dense)* | **Consumer PC** *(12–16 GB GPU)* → **24 GB+ Dev / Workstation** | `2.00bpw-Attn2.50` · `2.50bpw-Attn3.00` · `3.00bpw-Attn3.50` · `3.50bpw-Attn4.00` | **`Basalt`** | [Muse-Glimmer-1.5-30B-STQ-Basalt](https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt) |
-| **DeepSeek-V4.1-Flash-1214 · DGX Spark** | **Compact AI Dev Appliance** *(DGX Spark `sm_121`, English & Coding focus)* | **DGX Spark Unified-Memory** experimental pack (`exp-test`) | **`Basalt`** *(DGX Spark)* | [DGX-Spark-DeepSeek-V4.1-1214-STQ-Exp](https://huggingface.co/florian862-art/DGX-Spark-DeepSeek-V4.1-1214-STQ-Exp) |
-| **DeepSeek-V4.1-Flash-1214** *(763B MoE)* | **SOHO & Small/Medium Team AI Servers** *(e.g. RTX PRO / Multi-GPU + high RAM)* | `1.750bpw-v2` · `2.250bpw` · `2.750bpw` · `3.250bpw` *(0 GiB RAM Direct-I/O Engram)* | **`Basalt`** | [DeepSeek-V4.1-Flash-1214-STQ-Basalt](https://huggingface.co/florian862-art/DeepSeek-V4.1-Flash-1214-STQ-Basalt) |
-| **ERNIE-5.5-Flash-Preview** *(MoE, Preview)* | **Workstation / Team Server** *(Preview)* | `2.750bpw-v2` | **`Basalt`** *(Draft `PR #2335`)* | [ERNIE-5.5-Flash-Preview-STQ-Basalt](https://huggingface.co/florian862-art/ERNIE-5.5-Flash-Preview-STQ-Basalt) |
-| **Hy4-flash** *(MoE, Preview)* | **Workstation / Team Server** *(Preview)* | `4.000bpw-v2` | **`Basalt`** *(Draft `PR #2593`)* | [Hy4-flash-STQ-Basalt](https://huggingface.co/florian862-art/Hy4-flash-STQ-Basalt) |
+| Model | Base License | Target Segment | Available Variants / Tiers | Primary Engine | HuggingFace |
+| :--- | :---: | :--- | :--- | :---: | :--- |
+| **Qwen4-35B-A3B** *(MoE, 256 experts)* | `Apache-2.0` | **Consumer PC** *(6–16 GB GPU, consumer RAM)* → **24 GB Prosumer** | `2.000bpw-6GB-8GB` · `2.500bpw-8GB` · `2.750bpw-12GB` · `3.000bpw-16GB` · `4.000bpw-24GB` *(10.73 GiB IQ4_NL PLE)* | **`Basalt`** | [Qwen4-35B-A3B-STQ-Basalt](https://huggingface.co/florian862-art/Qwen4-35B-A3B-STQ-Basalt) |
+| **Muse-Glimmer-1.5-30B** *(Dense)* | `Apache-2.0` *(+ Usage Policy)* | **Consumer PC** *(12–16 GB GPU)* → **24 GB+ Dev / Workstation** | `2.00bpw-Attn2.50` · `2.50bpw-Attn3.00` · `3.00bpw-Attn3.50` · `3.50bpw-Attn4.00` | **`Basalt`** | [Muse-Glimmer-1.5-30B-STQ-Basalt](https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt) |
+| **DeepSeek-V4.1-Flash-1214 · DGX Spark** | `MIT` | **Compact AI Dev Appliance** *(DGX Spark `sm_121`, English & Coding focus)* | **DGX Spark Unified-Memory** experimental pack (`exp-test`) | **`Basalt`** *(DGX Spark)* | [DGX-Spark-DeepSeek-V4.1-1214-STQ-Exp](https://huggingface.co/florian862-art/DGX-Spark-DeepSeek-V4.1-1214-STQ-Exp) |
+| **DeepSeek-V4.1-Flash-1214** *(763B MoE)* | `MIT` | **SOHO & Small/Medium Team AI Servers** *(e.g. RTX PRO / Multi-GPU + high RAM)* | `1.750bpw-v2` · `2.250bpw` · `2.750bpw` · `3.250bpw` *(0 GiB RAM Direct-I/O Engram)* | **`Basalt`** | [DeepSeek-V4.1-Flash-1214-STQ-Basalt](https://huggingface.co/florian862-art/DeepSeek-V4.1-Flash-1214-STQ-Basalt) |
+| **ERNIE-5.5-Flash-Preview** *(MoE, Preview)* | `Apache-2.0` | **Workstation / Team Server** *(Preview)* | `2.750bpw-v2` | **`Basalt`** *(Draft `PR #2335`)* | [ERNIE-5.5-Flash-Preview-STQ-Basalt](https://huggingface.co/florian862-art/ERNIE-5.5-Flash-Preview-STQ-Basalt) |
+| **Hy4-flash** *(MoE, Preview)* | *Upstream Custom* | **Workstation / Team Server** *(Preview)* | `4.000bpw-v2` | **`Basalt`** *(Draft `PR #2593`)* | [Hy4-flash-STQ-Basalt](https://huggingface.co/florian862-art/Hy4-flash-STQ-Basalt) |
 
 ---
 

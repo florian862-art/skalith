@@ -274,6 +274,7 @@
       const cls = p.status === "Available" ? "badge-prod" : p.status === "Experimental" ? "badge-beta" : "badge-watch";
       return `<tr>
         <td><strong>${esc(p.model)}</strong></td>
+        <td class="mono" style="font-size:0.8rem;">${esc(p.license)}</td>
         <td><span class="badge ${cls}">${esc(p.status)}</span></td>
         <td>${esc(p.segment)}</td>
         <td class="mono" style="font-size:0.8rem;">${esc(p.variants)}</td>
