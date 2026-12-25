@@ -47,12 +47,17 @@
 
 ## Release Quality Standards
 
-Sub-4-bit quantization is easy to publish quickly — and just as easy to break silently in real-world use. Every published pack passes a strict multi-stage release bar before upload:
+**Why sub-4-bit verification matters:** At 1.5–3.5 bits per weight — especially on 256–384-expert MoE models — quantization is far more sensitive than standard 4-bit or 8-bit formats. **The core risk is that weak sub-4-bit packs look completely normal during initial setup and short smoke tests**, while silent regressions only appear later in real workloads:
+- **Long-context `<think>` loops:** Short replies look fine, but reasoning spirals into endless repetition or fails to close cleanly past 8k–16k tokens.
+- **Subtle code regressions:** Output stays syntactically clean, yet edge-case bugs, hallucinated API arguments, or broken multi-file edits creep in.
+- **Partial domain & cold-expert degradation:** Narrow calibration preserves surface chat fluency while quietly eroding math, non-English languages, niche technical facts, or rarely routed MoE experts that only trigger on specific topics.
+- **Multi-turn tool-calling & schema drift:** Single prompts pass, but automated 3–5+ turn agentic workflows fail on subtle JSON/parameter errors.
 
+**How every published Skalith pack guards against this:**
 - **Workload-Matched Calibration:** Full multi-domain calibration (chat, code, math, reasoning, structured output, tool calling) for general-purpose packs — plus dedicated workload focus where tailored (such as English & coding calibration for DGX Spark developer packs).
 - **Multi-Domain BF16 Quality Gates:** Evaluated against unmodified official **BF16** logits across broad suites (including the official Basalt 417-conversation `jesdga/basalt-quality-v2` suite) — never relying on narrow WikiText perplexity alone.
-- **Long-Context Anti-Loop Stress Tests:** Verified with **`16k <think>` greedy stability loops (`T = 0`, loop-breaker disabled)** to catch silent degeneration and endless repetition loops that short benchmarks miss.
-- **Agentic Tool-Calling & Pack Integrity:** Multi-turn tool-calling & structured-output verification, followed by deterministic structural, finiteness, and hash/metadata checks via `skalith-verify`.
+- **Long-Context Anti-Loop Stress Tests:** Verified with **`16k <think>` greedy stability loops (`T = 0`, loop-breaker disabled)** to catch silent degeneration before release.
+- **Agentic Tool-Calling & Pack Integrity:** Multi-turn tool-calling & structured-output verification, followed by deterministic structural, finiteness, and hash/metadata audits via `skalith-verify`.
 
 ---
 

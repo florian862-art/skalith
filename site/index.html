@@ -72,12 +72,28 @@
     <section id="quality">
       <div class="wrap">
         <div class="sec-head">
-          <div class="sec-eyebrow">Why These Packs Hold Up in Real Use</div>
-          <h2>Release Quality Standards</h2>
+          <div class="sec-eyebrow">Why Sub-4-Bit Verification Matters</div>
+          <h2>Silent Risks &amp; Release Quality Standards</h2>
           <p>
-            Sub-4-bit quantization is easy to publish fast — and easy to break silently. Every published pack clears four strict engineering gates before upload:
+            At 1.5–3.5 bits per weight — especially on 256–384-expert MoE models — quantization is far more sensitive than standard 4-bit or 8-bit formats.
+            <strong>Weak sub-4-bit packs look completely normal during initial setup and short smoke tests</strong>, while silent defects only surface in real work.
           </p>
         </div>
+
+        <div class="card" style="margin-bottom:20px; border-color:rgba(255, 122, 47, 0.35);">
+          <h3>What Breaks Silently (Invisible in Short Smoke Tests)</h3>
+          <div class="grid-2" style="margin-top:12px;">
+            <ul class="clean-list">
+              <li><strong>Long-context <code>&lt;think&gt;</code> loops:</strong> Short chats look fine, but reasoning falls into repetition spirals past 8k–16k tokens.</li>
+              <li><strong>Subtle code regressions:</strong> Code looks syntactically clean while edge-case bugs, wrong API arguments, or broken diffs creep in.</li>
+            </ul>
+            <ul class="clean-list">
+              <li><strong>Partial domain &amp; cold-expert collapse:</strong> Narrow calibration leaves chat fluent while silently degrading math, niche facts, or rarely routed MoE experts.</li>
+              <li><strong>Multi-turn agentic &amp; schema drift:</strong> Single prompts pass, but 3–5+ turn tool-calling pipelines fail on malformed JSON or parameter errors.</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="grid-2">
           <div class="card">
             <h3>1. Workload-Matched Calibration</h3>
