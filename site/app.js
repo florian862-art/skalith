@@ -275,6 +275,7 @@
       return `<tr>
         <td><strong>${esc(p.model)}</strong></td>
         <td><span class="badge ${cls}">${esc(p.status)}</span></td>
+        <td>${esc(p.segment)}</td>
         <td class="mono" style="font-size:0.8rem;">${esc(p.variants)}</td>
         <td>${esc(p.engines)}</td>
         <td><a href="${esc(p.url)}" target="_blank" rel="noopener">HuggingFace ↗</a></td>

@@ -25,7 +25,7 @@ window.__SKALITH_BENCHMARKS__ = {
     {
       "id": "host_footprint",
       "value": "10.73 GiB",
-      "label": "Compressed PLE for 32 GB PCs",
+      "label": "Compressed PLE (Consumer RAM)",
       "detail": "Basalt Qwen4 packs use IQ4_NL PLE (26.55 GiB total disk) vs. 38.15 GB exact PLE (50.94 GB disk); DeepSeek Engram uses 0 GiB RAM via Direct-I/O."
     }
   ],
@@ -246,43 +246,49 @@ window.__SKALITH_BENCHMARKS__ = {
   "available_packs": [
     {
       "model": "Qwen4-35B-A3B (MoE, 256 experts)",
+      "segment": "Consumer PC (6\u201316 GB GPU, consumer RAM) \u2192 24 GB Prosumer",
       "variants": "2.000bpw-6GB-8GB \u00b7 2.500bpw-8GB \u00b7 2.750bpw-12GB \u00b7 3.000bpw-16GB \u00b7 4.000bpw-24GB (10.73 GiB IQ4_NL PLE)",
-      "engines": "Basalt (all tiers) \u00b7 Basalt-Ada (W16 tiers)",
+      "engines": "Basalt",
       "status": "Available",
       "url": "https://huggingface.co/florian862-art/Qwen4-35B-A3B-STQ-Basalt"
     },
     {
-      "model": "DeepSeek-V4.1-Flash-1214 (763B MoE)",
-      "variants": "1.750bpw-v2 \u00b7 2.250bpw \u00b7 2.750bpw \u00b7 3.250bpw (0 GiB RAM Direct-I/O Engram)",
-      "engines": "Basalt (all tiers) \u00b7 Basalt-Ada (W16 tiers)",
-      "status": "Available",
-      "url": "https://huggingface.co/florian862-art/DeepSeek-V4.1-Flash-1214-STQ-Basalt"
-    },
-    {
-      "model": "DeepSeek-V4.1-Flash-1214 \u00b7 DGX Spark",
-      "variants": "DGX Spark (sm_121 / Unified Memory) experimental pack (exp-test)",
-      "engines": "Basalt (DGX Spark / sm_121)",
-      "status": "Experimental",
-      "url": "https://huggingface.co/florian862-art/DGX-Spark-DeepSeek-V4.1-1214-STQ-Exp"
-    },
-    {
       "model": "Muse-Glimmer-1.5-30B (Dense)",
+      "segment": "Consumer PC (12\u201316 GB GPU) \u2192 24 GB+ Dev / Workstation",
       "variants": "2.00bpw-Attn2.50 \u00b7 2.50bpw-Attn3.00 \u00b7 3.00bpw-Attn3.50 \u00b7 3.50bpw-Attn4.00",
-      "engines": "Basalt \u00b7 Basalt-Ada (Dense STQ)",
+      "engines": "Basalt",
       "status": "Available",
       "url": "https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt"
     },
     {
+      "model": "DeepSeek-V4.1-Flash-1214 \u00b7 DGX Spark",
+      "segment": "Compact AI Dev Appliance (DGX Spark sm_121, English & Coding)",
+      "variants": "DGX Spark Unified-Memory experimental pack (exp-test)",
+      "engines": "Basalt (DGX Spark)",
+      "status": "Experimental",
+      "url": "https://huggingface.co/florian862-art/DGX-Spark-DeepSeek-V4.1-1214-STQ-Exp"
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash-1214 (763B MoE)",
+      "segment": "SOHO & Small/Medium Team AI Servers (e.g. RTX PRO / Multi-GPU)",
+      "variants": "1.750bpw-v2 \u00b7 2.250bpw \u00b7 2.750bpw \u00b7 3.250bpw (0 GiB RAM Direct-I/O Engram)",
+      "engines": "Basalt",
+      "status": "Available",
+      "url": "https://huggingface.co/florian862-art/DeepSeek-V4.1-Flash-1214-STQ-Basalt"
+    },
+    {
       "model": "ERNIE-5.5-Flash-Preview (MoE)",
+      "segment": "Workstation / Team Server (Preview)",
       "variants": "2.750bpw-v2",
-      "engines": "Basalt (experimental branch / Draft PR #2335)",
+      "engines": "Basalt (Draft PR #2335)",
       "status": "Preview",
       "url": "https://huggingface.co/florian862-art/ERNIE-5.5-Flash-Preview-STQ-Basalt"
     },
     {
       "model": "Hy4-flash (MoE)",
+      "segment": "Workstation / Team Server (Preview)",
       "variants": "4.000bpw-v2",
-      "engines": "Basalt (experimental branch / Draft PR #2593)",
+      "engines": "Basalt (Draft PR #2593)",
       "status": "Preview",
       "url": "https://huggingface.co/florian862-art/Hy4-flash-STQ-Basalt"
     }

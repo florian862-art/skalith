@@ -115,7 +115,7 @@ def render_kpi_overview(data: dict) -> str:
   <!-- Panel 3: Real 32 GB PC System Footprint -->
   <g transform="translate(24, 276)">
     <rect width="444" height="184" rx="10" fill="#131923" stroke="#222C3D"/>
-    <text x="18" y="28" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" fill="#E6EDF6">3. 32 GB PC Footprint — Qwen4</text>
+    <text x="18" y="28" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" fill="#E6EDF6">3. Consumer PC Footprint — Qwen4</text>
     <rect x="302" y="12" width="126" height="24" rx="7" fill="#2A1C16" stroke="#FF7A2F" stroke-opacity="0.45"/>
     <text x="365" y="28" text-anchor="middle" font-family="{FONT_MONO}" font-size="12" font-weight="700" fill="#FF8A47">10.73 GiB PLE</text>
     <text x="18" y="47" font-family="{FONT_SANS}" font-size="10.5" font-weight="500" fill="#7B879B">Total Disk = Weights + PLE Table (lower is better)</text>

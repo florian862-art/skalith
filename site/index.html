@@ -50,42 +50,72 @@
     <!-- Hero: Why Skalith? -->
     <section class="hero">
       <div class="wrap">
-        <div class="hero-kicker">Sub-4-Bit Trellis Quantization · Open PAIR1 v8 Standard · 36 Normative Types</div>
-        <h1>Run Frontier Models on Consumer PCs with <span>PAIR1 v8</span></h1>
+        <div class="hero-kicker">High-Quality Sub-4-Bit Trellis Quantization · Open PAIR1 v8 Standard · 36 Normative Types</div>
+        <h1>From Consumer PCs to SOHO AI Servers with <span>PAIR1 v8</span></h1>
         <p class="hero-lead">
-          Large AI models usually need datacenter GPUs, while standard 2–3-bit compression loses accuracy fast.
-          <strong>Skalith</strong> (<em>scale</em> + <em>lithos</em>) is a sub-4-bit trellis quantization initiative built around the
-          open <code>PAIR1 v8</code> standard (<code>1.000–4.000 bpw</code>) — publishing verified <code>.basalt</code> model packs
-          alongside the normative specification, bit-exact CPU reference decoder, and pack verifier.
+          Frontier AI models usually need datacenter GPUs, while typical 2–3-bit quants break down on coding, tool calls, and long reasoning loops.
+          <strong>Skalith</strong> (<em>scale</em> + <em>lithos</em>) delivers rigorously verified sub-4-bit <code>PAIR1 v8</code> model packs
+          (<code>1.000–4.000 bpw</code>) — scaling from consumer PCs to small/medium team AI servers — alongside the open specification,
+          bit-exact CPU reference decoder, and pack verifier.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#packs">Available Model Packs</a>
+          <a class="btn" href="#quality">Release Quality Standards</a>
           <a class="btn" href="#benchmarks">Verified Benchmarks</a>
-          <a class="btn" href="#format">Interactive PAIR1 Explorer</a>
           <a class="btn" href="https://github.com/florian862-art/skalith/blob/main/FORMAT.md" target="_blank" rel="noopener">Read FORMAT.md</a>
         </div>
         <div id="hero-kpis" class="kpi-grid" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- Available Model Packs & Supported Engines -->
+    <!-- Release Quality Standards (USP) -->
+    <section id="quality">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-eyebrow">Why These Packs Hold Up in Real Use</div>
+          <h2>Release Quality Standards</h2>
+          <p>
+            Sub-4-bit quantization is easy to publish fast — and easy to break silently. Every published pack clears four strict engineering gates before upload:
+          </p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Workload-Matched Calibration</h3>
+            <p>Full multi-domain calibration (chat, code, math, reasoning, structured output, tool calling) for general-purpose packs — plus dedicated workload focus where tailored (such as English &amp; coding calibration for DGX Spark developer packs).</p>
+          </div>
+          <div class="card">
+            <h3>2. Multi-Domain BF16 Quality Gates</h3>
+            <p>Verified against unmodified official <strong>BF16</strong> logits across broad multi-domain suites (including the official Basalt 417-conversation <code>jesdga/basalt-quality-v2</code> suite) — never relying on narrow WikiText perplexity alone.</p>
+          </div>
+          <div class="card">
+            <h3>3. Long-Context Anti-Loop Stress Tests</h3>
+            <p>Stress-tested with <code>16k &lt;think&gt;</code> greedy stability loops (<code>T = 0</code>, loop-breaker disabled) to catch silent degeneration and endless repetition loops before release.</p>
+          </div>
+          <div class="card">
+            <h3>4. Agentic Tool-Calling &amp; Pack Integrity</h3>
+            <p>Checked with multi-turn agentic tool-calling and structured-output gates, plus deterministic structural, finiteness, and hash/metadata audits via <code>skalith-verify</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Available Model Packs & Scaling Segments -->
     <section id="packs">
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-eyebrow">Published Releases</div>
-          <h2>Available <code>PAIR1 v8</code> Model Packs &amp; Engines</h2>
+          <h2>Available <code>PAIR1 v8</code> Model Packs by Hardware Segment</h2>
           <p>
-            Every pack below is published on <a href="https://huggingface.co/florian862-art" target="_blank" rel="noopener"><strong>huggingface.co/florian862-art</strong></a>
-            and runs on independent native decoders:
-            <a href="https://github.com/jesdga95/basalt#readme" target="_blank" rel="noopener"><code>jesdga95/basalt</code></a> (all 36 types, Blackwell / CPU / DGX Spark),
-            <a href="https://github.com/KurrynDev13/Basalt-Ada" target="_blank" rel="noopener"><code>KurrynDev13/Basalt-Ada</code></a> (RTX 40-series, W16 MoE &amp; Dense),
-            with Part I tensor compatibility to <a href="https://github.com/beamivalice/sushi" target="_blank" rel="noopener"><code>beamivalice/sushi</code></a> (Apple Silicon Metal, W16).
+            Published on <a href="https://huggingface.co/florian862-art" target="_blank" rel="noopener"><strong>huggingface.co/florian862-art</strong></a>
+            and built/tested for upstream <a href="https://github.com/jesdga95/basalt#readme" target="_blank" rel="noopener"><code>jesdga95/basalt</code></a>
+            (full 36-type native GPU/CPU/DGX Spark decoders).
+            <em>Note:</em> Downstream forks such as <a href="https://github.com/KurrynDev13/Basalt-Ada" target="_blank" rel="noopener"><code>Basalt-Ada</code></a> (RTX 40-series) inherit upstream Basalt's <code>PAIR1 W16</code> decoders, though primary testing targets upstream <code>jesdga95/basalt</code>.
           </p>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Model</th><th>Status</th><th>Available Variants / Tiers</th><th>Supported Engines</th><th>Pack</th></tr>
+              <tr><th>Model</th><th>Status</th><th>Target Segment</th><th>Available Variants / Tiers</th><th>Engine</th><th>Pack</th></tr>
             </thead>
             <tbody id="available-packs-body"></tbody>
           </table>
@@ -177,8 +207,8 @@
             <div id="type-details"></div>
             <p style="margin-top:14px; font-size:0.84rem;">
               <strong>Engine-agnostic by design:</strong> Part I of <code>FORMAT.md</code> defines only the pure tensor encoding (shared across MoE experts and dense matrices),
-              while Part II documents the <code>.basalt</code> container mapping independently — allowing cross-engine tensor compatibility
-              (e.g., <code>Basalt</code> CUDA/CPU and <code>Sushi</code> Metal) while keeping containers and runtimes 100% autonomous.
+              while Part II documents the <code>.basalt</code> container mapping independently — allowing independent runtimes to share exact tensor compatibility
+              while keeping containers and kernels 100% autonomous.
             </p>
           </div>
 
@@ -308,7 +338,7 @@
         <div class="grid-2">
           <div class="tradeoff-card">
             <div class="tradeoff-con">Trade-off 1 · Dedicated Trellis Runtime vs. Universal GGUF</div>
-            <p><code>PAIR1 v8</code> requires a native trellis decoder (implemented in <code>jesdga95/basalt</code> / Basalt Desktop on PC/NVIDIA/CPU and <code>beamivalice/sushi</code> on Apple Silicon Metal) rather than stock <code>llama.cpp</code> or Ollama.</p>
+            <p><code>PAIR1 v8</code> requires a native trellis decoder (such as <code>jesdga95/basalt</code> on PC/NVIDIA/CPU) rather than stock <code>llama.cpp</code> or Ollama.</p>
             <div class="tradeoff-pro">Why Advantages Win</div>
             <p>That hardware-aware layout is exactly what unlocks <strong>94–98% Blackwell SOL</strong>, <code>13,564 t/s</code> prefill, <code>10.73 GiB</code> PLE, <code>0 GiB</code> Direct-I/O Engram, and <code>572 t/s</code> DFlash-2. Use GGUF for universal ≥4-bit portability; use <code>PAIR1 v8</code> for maximum sub-4-bit quality and speed.</p>
           </div>
