@@ -119,8 +119,9 @@
             <ul class="clean-list">
               <li><strong>Quality, VRAM savings &amp; speed together:</strong> Pre-verified <code>.basalt</code> (<code>STQ</code> / <code>PAIR1 v8</code>) packs engineered for top accuracy, compact footprint, and high real-world throughput across Consumer PCs, DGX Spark, and SOHO/team servers</li>
               <li><strong>Strict minimum quality floor:</strong> We do not release tiers below our stability bar — packs compressed noticeably smaller than our published floor should be evaluated critically for silent degradation</li>
+              <li><strong>Transparent specialty &amp; experimental packs:</strong> For hardware-constrained specialty packs (such as <strong>DGX Spark</strong>), we state precisely what the pack is tuned for and where trade-offs or domain degradation occur to fit memory; experimental packs are always clearly labeled</li>
               <li><strong>Continuous refinement on active models:</strong> We keep improving current model generations (not legacy checkpoints) and ship updated versions (e.g. across <code>Qwen4</code> and <code>DeepSeek-1214</code>) whenever measurable gains justify a new release</li>
-              <li><strong>Drop-in verified deployment:</strong> Strictly from unmodified BF16/FP16 weights with multi-domain, anti-loop, tool-calling, and <code>skalith-verify</code> checks cleared — ready for <code>jesdga95/basalt</code> (or <strong>Basalt Desktop</strong>)</li>
+              <li><strong>Pinned engine &amp; deployment guidance:</strong> Every model card documents the tested <code>jesdga95/basalt</code> baseline, measured VRAM/RAM footprints, and recommended engine settings — with full multi-domain, anti-loop, tool-calling, and <code>skalith-verify</code> checks cleared</li>
             </ul>
           </div>
           <div class="card">
