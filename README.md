@@ -11,110 +11,128 @@
 </p>
 
 <p align="center">
-  <strong>Open <code>PAIR1 v8</code> Trellis Specification · Bit-Exact CPU Reference Dequantizer · <code>.basalt</code> Reader &amp; Verifier</strong><br>
-  <em>Natively decoded in <a href="https://github.com/jesdga95/basalt">jesdga95/basalt</a> (<a href="https://github.com/jesdga95/basalt#readme">README</a>) · Tensor standard compatible with <a href="https://github.com/beamivalice/sushi">beamivalice/sushi</a> (<code>W16</code>)</em>
+  <strong>Open Sub-4-Bit Trellis Standard (<code>PAIR1 v8</code>) · CPU Reference Dequantizer · Pack Verifier</strong>
 </p>
 
 <p align="center">
-  <a href="#what-is-skalith">What Is Skalith?</a> ·
+  <a href="#why-skalith">Why Skalith?</a> ·
+  <a href="#supported-engines">Engines</a> ·
   <a href="#evaluation-methodology">Methodology</a> ·
-  <a href="#core-benchmarks--verified-kpis">Benchmarks</a> ·
-  <a href="FORMAT.md">Normative <code>FORMAT.md</code></a> ·
-  <a href="docs/HOW_PAIR1_WORKS.md">How <code>PAIR1 v8</code> Works</a> ·
-  <a href="docs/BASALT_DECODER_AND_SUPPORT.md">Basalt Decoders &amp; Support</a> ·
+  <a href="#core-benchmarks">Benchmarks</a> ·
+  <a href="FORMAT.md"><code>FORMAT.md</code></a> ·
+  <a href="docs/HOW_PAIR1_WORKS.md">How It Works</a> ·
+  <a href="docs/BASALT_DECODER_AND_SUPPORT.md">Decoder Details</a> ·
   <a href="https://florian862-art.github.io/skalith/">Interactive Explorer</a>
 </p>
 
 ---
 
-## What Is Skalith?
+## Why Skalith?
 
-**Skalith** (*scale* + *lithos*) is an **independent, open specification and standalone CPU verification toolkit** for **`PAIR1 v8`** sub-4-bit trellis weight tensors (`1.000–4.000 bpw`, all **36 normative types**: `W16` standard `n = 24..64`, `Sub-24` `n = 16..22`, and `W18` `n = 44..64`) covering both **MoE routed experts** and **dense matrices**.
+**The problem:** Modern AI models usually need expensive datacenter GPUs. Standard 2–3-bit compression shrinks them to consumer hardware, but accuracy drops fast.
 
-Why this repository exists:
-1. **One clean, normative format reference ([`FORMAT.md`](FORMAT.md)):** Separates the **engine-agnostic `PAIR1 v8` tensor encoding** (Part I: `H_128`, `suh`/`svh`, pair-major tiles `[OT/2, IT, 2, n]`, tail-biting W16/W18 windows, exact FP16 `PAIR1_ROWS` codebook, `tensorCorePerm`) from the **`.basalt` v2/v3 container mapping** (Part II), enabling independent auditing and cross-engine interoperability (`Basalt` CUDA/CPU and `Sushi` Metal) while keeping each runtime autonomous.
-2. **Bit-exact CPU reference decoding & integrity verification (`skalith-verify`):** Pure Python 3.10+ and NumPy — zero GPU or CUDA build required — so anyone can inspect, decode, hash-verify, and audit `.basalt` `PAIR1 v8` model packs independently.
-3. **Transparent hardware-verified benchmarks:** Reproducible KPIs and OS-aware VRAM tables sourced from a single structured data file ([`site/data/benchmarks.json`](site/data/benchmarks.json)) for packs executed on the native decoders implemented in [`jesdga95/basalt`](https://github.com/jesdga95/basalt).
+**The solution:** **Skalith** (*scale* + *lithos*) is an independent open specification and CPU verification toolkit for **`PAIR1 v8`** — a sub-4-bit trellis weight format (`1.000–4.000 bpw`, 36 normative types) that keeps near-lossless accuracy at consumer-PC memory sizes.
+
+### What You Get
+- **Frontier models on ordinary PCs:** Run 30B–763B models on **8–16 GB GPUs & 32 GB workstations** instead of multi-GPU servers.
+- **Higher accuracy than heavier 4-bit formats:** Beats official 4-bit (`NVFP4`) error by **−28.2%** on 30B dense at smaller size, and cuts sub-2-bit MoE error by **1.94×**.
+- **Zero black-box trust:** Verify any `.basalt` `PAIR1 v8` pack bit-for-bit on a plain CPU (`skalith-verify`) — no GPU or CUDA build needed.
+- **Clean cross-engine boundary:** [`FORMAT.md`](FORMAT.md) separates **Part I (engine-agnostic tensor math)** from **Part II (`.basalt` container layout)**, so CUDA/CPU and Metal engines share exact tensor compatibility while keeping their containers and runtimes autonomous.
 
 <p align="center">
   <img src="assets/pair1_pipeline.svg" alt="PAIR1 v8 Format and Native Hardware Decoder Pipeline" width="100%">
 </p>
 
-### Clear Boundary — Open Standard vs. Curated Release Pipeline
-- **Open in Skalith (this repository):** Normative `FORMAT.md`, bit-exact pure-Python/NumPy CPU reference decoder, `.basalt` v2/v3 & `experts.layout` v8 reader, `skalith-verify` integrity & metadata hygiene CLI, optional PyTorch evaluation adapter, and deterministic synthetic conformance vectors (all 36 types).
-- **Independent Curated Releases (Out of Scope / Private):** The offline encoder implementation, calibration corpus curation, automated pack orchestration, and end-to-end release QA suites remain outside this specification repository.
+### Scope: What Is Open vs. Private
+- **Open here (Skalith):** Normative [`FORMAT.md`](FORMAT.md), bit-exact Python/NumPy CPU decoder, `.basalt` reader, `skalith-verify` integrity CLI, optional PyTorch evaluation adapter, and 36-type conformance vectors.
+- **Outside this repo (Private):** The offline encoder implementation, calibration corpus curation, automated pack orchestration, and release QA pipelines.
+
+---
+
+## Supported Engines
+
+Skalith defines and verifies the format independently. Native hardware decoders are implemented in these engines:
+
+| Engine | Platform | `PAIR1` Support | Link |
+| :--- | :--- | :--- | :--- |
+| **`jesdga95/basalt`** | NVIDIA CUDA (Blackwell/Ampere+), x86 (`AVX2`/`AVX-512 VNNI`), Arm64 (`NEON`) | Full native decoders for all **36 `PAIR1 v8` types** (`W16` + `Sub-24` + `W18`), dense & MoE | [Basalt README](https://github.com/jesdga95/basalt#readme) |
+| **`Basalt-Ada`** *(downstream fork)* | NVIDIA Ada Lovelace (RTX 40-series) | Inherits Basalt's native `PAIR1` decoders on Ada GPUs | Community fork of Basalt |
+| **`beamivalice/sushi`** | Apple Silicon (macOS Metal) | Origin of `PAIR1` (`W16`, `n = 24..64`); compatible on Part I tensor math | [Sushi Repo](https://github.com/beamivalice/sushi) |
 
 ---
 
 ## Evaluation Methodology
 
-Because KL-divergence (KLD) and throughput numbers are only meaningful when the exact evaluation protocol is disclosed, every measurement reported in this repository follows these fixed rules:
+KL-divergence (KLD) and speed numbers only mean something when the protocol is explicit. Every number below uses these fixed rules:
 
-| Dimension | Protocol Used Here |
-| :--- | :--- |
-| **Teacher / Reference** | Unmodified official **BF16** base model logits (no fine-tuned or abliterated teachers). |
-| **Dense Quality (`Muse-Glimmer-1.5-30B`)** | Official Basalt 417-conversation multi-domain BF16 suite (**`jesdga/basalt-quality-v2`**, `205,459` assistant tokens across 6 domains: chat, code, math, reasoning, structured/JSON, tools). Reports mean per-token KL divergence (`KLD`, lower is better) and Top-1 token agreement (`%`, higher is better) against BF16. |
-| **MoE Quality (`DeepSeek-V4.1` / `Qwen4`)** | Byte-matched / iso-hardware comparisons against BF16 teacher logits (`full96`, `domains10`, `wiki_kld100`) evaluated with greedy decoding (`T = 0`, loop-breaker off). |
-| **Throughput & Memory (`ABBA`)** | Controlled interleaved **`A → B → B → A`** runs on identical hardware (**`1× RTX 5070 Ti 16 GB`**, Blackwell `sm_120`, warm cache) using native `jesdga95/basalt` C++/CUDA binaries — reporting median `tok/s`, exact on-disk GiB (weights + host tables such as PLE/Engram), and resident VRAM (`STACK:0 LOCAL:0`). |
-| **Community Reports** | Third-party measurements shared publicly by HuggingFace users on their own hardware are **always listed separately** from our controlled ABBA runs and attributed by handle + GPU/RAM spec. |
+- **Reference Teacher:** Unmodified official **BF16** base-model logits (never fine-tuned or abliterated teachers).
+- **Dense Quality (`Muse-Glimmer-1.5-30B`):** Official Basalt 417-conversation suite (**`jesdga/basalt-quality-v2`**, `205,459` assistant tokens, 6 domains: chat, code, math, reasoning, structured, tools). Lower KLD and higher Top-1 agreement are better.
+- **MoE Quality (`DeepSeek-V4.1` / `Qwen4`):** Byte-matched comparisons against BF16 logits (`full96`, `domains10`, `wiki_kld100`), greedy `T = 0`, loop-breaker off.
+- **Speed & Footprint (`ABBA`):** Interleaved **`A → B → B → A`** runs on identical hardware (**`1× RTX 5070 Ti 16 GB`**, warm cache, native `jesdga95/basalt` C++/CUDA binaries). Footprint always counts full disk size (weights + host tables like PLE/Engram).
+- **Third-Party Reports:** Public community measurements are always listed separately with user handle and hardware spec.
 
 ---
 
-## Core Benchmarks & Verified KPIs
+## Core Benchmarks
 
 <p align="center">
   <img src="assets/kpi_overview.svg" alt="Skalith PAIR1 v8 Core Benchmark KPIs" width="100%">
 </p>
 
-> **Interactive Explorer:** Open [`site/index.html`](site/index.html) locally in any browser (works directly via `file://` or `python3 -m http.server -d site`) or visit [GitHub Pages](https://florian862-art.github.io/skalith/) once public for interactive charts, an interactive 16×16 `PAIR1` tile inspector, OS-aware VRAM matrices, and independent community reports. All charts are generated from [`site/data/benchmarks.json`](site/data/benchmarks.json).
+> **Interactive Explorer:** Open [`site/index.html`](site/index.html) locally in any browser (works directly via `file://` or `python3 -m http.server -d site`) or via [GitHub Pages](https://florian862-art.github.io/skalith/) once public. Includes interactive charts, a 16×16 `PAIR1` tile inspector, and an OS-aware VRAM matrix — all built from [`site/data/benchmarks.json`](site/data/benchmarks.json).
 
 ---
 
-## Native Decoders in `jesdga95/basalt` & Engine Support Status
+## Basalt Decoder Status & Watchlist
 
-Full native hardware decoders for all 36 `PAIR1 v8` types are implemented directly in **[`jesdga95/basalt`](https://github.com/jesdga95/basalt)** (see the official [Basalt README](https://github.com/jesdga95/basalt#readme) and model documentation) without Python wrappers or lossy runtime `A8` activation quantization. Technical kernel details and the OS-aware Linux/Windows WDDM VRAM matrix are documented in [`docs/BASALT_DECODER_AND_SUPPORT.md`](docs/BASALT_DECODER_AND_SUPPORT.md):
+See [`docs/BASALT_DECODER_AND_SUPPORT.md`](docs/BASALT_DECODER_AND_SUPPORT.md) for kernel details (`PAIR1 -> MXFP8` Blackwell prefill, overflow-safe `FP16 -> FP16` Block-MMA, bit-exact CPU vector kernels, `10.73 GiB` PLE, `0 GiB` Direct-I/O Engram) and the Linux/Windows WDDM context matrix:
 
-| Model / Capability | Status | Details | Upstream Reference |
+| Model / Capability | Status | Key Facts | Upstream Reference |
 | :--- | :---: | :--- | :--- |
-| **DeepSeek-V4.1-Flash (763B MoE)** | 🟢 **Production** | All 36 `PAIR1` types (`W16` + `Sub-24` + `W18`), CUDA + bit-exact `AVX2`/`AVX-512 VNNI`/`NEON`, `0 GiB RAM` Direct-I/O `Q6_K` Engram, `DSpark` | [`jesdga95/basalt`](https://github.com/jesdga95/basalt#readme) (`main`) |
-| **Qwen4-35B-A3B (MoE)** | 🟢 **Production** | All 36 `PAIR1` types, `10.73 GiB IQ4_NL` PLE (32 GB PC friendly), 3-tier VRAM/RAM/NVMe cache, `DFlash-2` / `MTP` | [`jesdga95/basalt`](https://github.com/jesdga95/basalt#readme) (`main`) |
-| **Muse-Glimmer-1.5-30B (Dense)** | 🟢 **Production** | Dense `PAIR1` (`PR #3637`) + `PAIR1 -> MXFP8` prefill (`PR #4461`), overflow-safe `FP16->FP16` Block-MMA (`STACK:0 LOCAL:0`), `DFlash-2` `--spec 16` | [`jesdga95/basalt`](https://github.com/jesdga95/basalt#readme) (`main`) |
-| **Qwen4 `PAIR1 -> MXFP8` Prefill & Slot Sizing** | 🟡 **Beta / In Review** | `+20.2–28.3%` Blackwell prefill (`13,564 t/s` @ `pp16384`, all 36 types) + `−26.8%` per-expert VRAM cache waste | `PR #4468`, `PR #4462` |
-| **ERNIE-5.5-Flash-Preview (MoE)** | 🔵 **Watchlist** | Experimental STQ preview branch; requires rebase onto current upstream `main` | Draft `PR #2335` |
-| **Hy4-flash (MoE)** | 🔵 **Watchlist** | Experimental STQ preview branch; requires rebase onto current upstream `main` | Draft `PR #2593` |
+| **DeepSeek-V4.1-Flash (763B MoE)** | 🟢 **Production** | All 36 types, CUDA + AVX2/AVX-512/NEON, `0 GiB RAM` Direct-I/O Engram, `DSpark` | [`jesdga95/basalt`](https://github.com/jesdga95/basalt#readme) (`main`) |
+| **Qwen4-35B-A3B (MoE)** | 🟢 **Production** | All 36 types, `10.73 GiB IQ4_NL` PLE (32 GB PC fit), 3-tier cache, `DFlash-2` / `MTP` | [`jesdga95/basalt`](https://github.com/jesdga95/basalt#readme) (`main`) |
+| **Muse-Glimmer-1.5-30B (Dense)** | 🟢 **Production** | Dense `PAIR1` (`#3637`) + `PAIR1 -> MXFP8` prefill (`#4461`), `FP16->FP16` MMA, `DFlash-2` | [`jesdga95/basalt`](https://github.com/jesdga95/basalt#readme) (`main`) |
+| **Qwen4 `PAIR1 -> MXFP8` & Slot Sizing** | 🟡 **Beta / In Review** | `+20.2–28.3%` Blackwell prefill (`13,564 t/s`), `−26.8%` expert cache VRAM waste | `PR #4468`, `PR #4462` |
+| **ERNIE-5.5-Flash-Preview (MoE)** | 🔵 **Watchlist** | Experimental STQ branch; needs rebase onto current `main` | Draft `PR #2335` |
+| **Hy4-flash (MoE)** | 🔵 **Watchlist** | Experimental STQ branch; needs rebase onto current `main` | Draft `PR #2593` |
+
+### Next Open Steps
+1. **Reproducible third-party verification:** Expand automated CPU reference verification across published dense & MoE packs.
+2. **Upstream decoder tracking:** Follow open Basalt PRs (`#4468`, `#4462`) and watchlist models (`ERNIE-5.5`, `Hy4-flash`).
+3. **Cross-engine alignment:** Keep `FORMAT.md` Part I cleanly separated and interoperable between CUDA/CPU and Metal decoders.
 
 ---
 
-## Honest Trade-offs (and Why the Advantages Win)
+## Honest Trade-offs
 
-| Trade-off | Reality & Why Advantages Outweigh It |
+| Trade-off | Reality & Why the Advantages Win |
 | :--- | :--- |
-| **Dedicated trellis runtime vs. universal GGUF** | `PAIR1 v8` requires a native trellis decoder (implemented in `jesdga95/basalt` / Basalt Desktop on PC/NVIDIA/CPU, and `beamivalice/sushi` on Apple Silicon Metal). That hardware-aware layout unlocks **94–98% Blackwell SOL**, `10.73 GiB` PLE, `0 GiB` Direct-I/O Engram, and `572 t/s` `DFlash-2`. Use GGUF for ≥4-bit universal portability; use `PAIR1 v8` for sub-4-bit quality & speed. |
-| **Hardware `NVFP4` speed when VRAM is abundant** | On 24–32 GB Blackwell GPUs with spare VRAM, native hardware `NVFP4` keeps a modest raw speed edge (~6–13% on Qwen4 `4.000bpw` before `PR #4468`). `NVFP4` cannot scale below `~4.5 bpw`, whereas `PAIR1 v8` scales down to 16 / 12 / 8 / 6 GB, beats Meta QAD-NVFP4 in **6/6 domains (−28.2% KLD)** on dense Muse-Glimmer, and runs **16–30% faster at `T=64` batching**. |
-| **Higher one-time offline encode time & `128`-alignment** | Curvature-aware trellis search takes longer offline than scalar rounding, and matrices must be divisible by `128`. Cost is paid **once** offline for up to **1.94× lower sub-2-bit KLD** with zero runtime tax; non-128 tensors (norms, routers, embeddings) stay lossless in BF16/MXFP8 inside the same `.basalt` pack. |
-| **Windows WDDM overhead & low-core heavy spill** | Windows 11 WDDM reserves `~1.5–2.0 GiB` extra VRAM (vs. `~0.4 GiB` Linux headless), and 8-core CPUs under heavy 30+ GiB SSD spill see I/O + CPU-decode contention. Right-sizing the tier with our [OS VRAM matrix](docs/BASALT_DECODER_AND_SUPPORT.md#3-os-aware-vram--context-matrix) keeps residency at 95–100%, where `PAIR1` beats GGUF by **15–34%** using far less RAM. |
+| **Dedicated runtime vs. GGUF** | Needs native trellis decoders (`Basalt` / `Sushi`) instead of `llama.cpp`. That enables **94–98% Blackwell SOL**, `10.73 GiB` PLE, and `0 GiB` Direct-I/O Engram. **Rule of thumb:** GGUF for ≥4-bit portability; `PAIR1 v8` for sub-4-bit quality & speed. |
+| **NVFP4 speed with spare VRAM** | On 24–32 GB GPUs with free VRAM, native `NVFP4` is ~6–13% faster on Qwen4 `4.000bpw` before `#4468`. But `NVFP4` stops at `~4.5 bpw`, while `PAIR1 v8` scales to 6–16 GB, cuts dense KLD by **−28.2%**, and runs **16–30% faster at Batch-64**. |
+| **Offline encode time & `128`-alignment** | Trellis encoding takes longer offline and requires multiples of `128`. Paid **once** offline for up to **1.94× lower sub-2-bit KLD** and zero runtime tax; non-128 tensors stay lossless in BF16/MXFP8. |
+| **Windows WDDM & heavy CPU spill** | Windows reserves ~1.5–2.0 GiB extra VRAM vs. Linux headless, and 8-core CPUs struggle under 30+ GiB SSD spill. Picking the right tier via our [OS VRAM matrix](docs/BASALT_DECODER_AND_SUPPORT.md#3-os-aware-vram--context-matrix) keeps 95–100% residency and beats GGUF by **15–34%**. |
 
 ---
 
-## Repository Contents & Quickstart
+## Quickstart & Repository Map
 
 | Component | Path | Purpose |
 | :--- | :--- | :--- |
-| **Normative Spec** | [`FORMAT.md`](FORMAT.md) | Core `PAIR1 v8` tensor encoding (Part I) + `.basalt` v2/v3 & `experts.layout` v8 mapping (Part II) |
-| **Codebook & Dequantizer** | [`skalith/constants.py`](skalith/constants.py) · [`skalith/dequant.py`](skalith/dequant.py) | All 36 type IDs (`192..227`), 25-row `PAIR1_ROWS`, bit-exact FP16 pair decode, `H_128`, dense & MoE blob dequant |
-| **`.basalt` Reader & Verifier** | [`skalith/basalt_reader.py`](skalith/basalt_reader.py) · [`skalith/verify_pack.py`](skalith/verify_pack.py) | Read-only `.basalt` v2/v3 + multi-part `pack_id`/SHA-256 + `skalith-verify` CLI (`--check-sha256`, `--check-release-meta`) |
-| **Evaluation Adapter** | [`skalith/quantmark_adapter.py`](skalith/quantmark_adapter.py) | Optional PyTorch BF16 reference-dequant adapter (`BasaltPair1Adapter`) for external evaluation harnesses |
-| **Interactive Docs & Charts** | [`site/`](site/) · [`assets/`](assets/) · [`scripts/render_charts.py`](scripts/render_charts.py) | Zero-build HTML explorer (`file://` & GitHub Pages) & single-source-of-truth SVG generator |
-| **Conformance Vectors & Tests** | [`vectors/`](vectors/) · [`tests/`](tests/) | Deterministic synthetic vectors for all 36 types + 24 CPU `pytest` tests (~1.5 s) |
+| **Normative Spec** | [`FORMAT.md`](FORMAT.md) | Part I: engine-agnostic `PAIR1 v8` tensor encoding · Part II: `.basalt` v2/v3 mapping |
+| **CPU Reference Decoder** | [`skalith/constants.py`](skalith/constants.py) · [`skalith/dequant.py`](skalith/dequant.py) | All 36 types (`192..227`), 25-row `PAIR1_ROWS`, bit-exact FP16 decode, `H_128` |
+| **Reader & Verifier CLI** | [`skalith/basalt_reader.py`](skalith/basalt_reader.py) · [`skalith/verify_pack.py`](skalith/verify_pack.py) | `.basalt` v2/v3 reader + `skalith-verify` (`--check-sha256`, `--check-release-meta`) |
+| **Evaluation Adapter** | [`skalith/quantmark_adapter.py`](skalith/quantmark_adapter.py) | Optional PyTorch BF16 reference-dequant adapter (`BasaltPair1Adapter`) |
+| **Interactive Explorer** | [`site/`](site/) · [`assets/`](assets/) · [`scripts/render_charts.py`](scripts/render_charts.py) | Zero-build HTML site (`file://` & Pages) + SVG generator from `benchmarks.json` |
+| **Tests & Vectors** | [`vectors/`](vectors/) · [`tests/`](tests/) | Synthetic conformance vectors for all 36 types + 24 CPU `pytest` tests (~1.5 s) |
 
 ```bash
 pip install -e ".[dev]"
 pytest -v
 
-# Fast structural, alignment, type-ID, layout & exhaustive suh/svh finiteness check:
+# Fast structural, alignment, type-ID, layout & exhaustive suh/svh check:
 skalith-verify /path/to/model.basalt
 
-# Full pre-release verification (SHA-256 + release metadata hygiene):
+# Full pre-release check (SHA-256 + metadata hygiene):
 skalith-verify /path/to/model.basalt --check-sha256 --check-release-meta --json
 ```
 
@@ -131,12 +149,12 @@ expert = reader.dequant_expert(layer=0, expert=0)  # {'gate', 'up', 'down'}
 
 ---
 
-## Ecosystem, Credits & Licensing
+## Credits & Licensing
 
-- **Native Inference Decoders:** [`jesdga95/basalt`](https://github.com/jesdga95/basalt) ([README](https://github.com/jesdga95/basalt#readme), MIT)
-- **Format Origin (`PAIR1`):** [`beamivalice/sushi`](https://github.com/beamivalice/sushi) (`beamster`, MIT) — `PAIR1_ROWS` codebook, pair-major layout, `tensorCorePerm`
+- **Native Decoders:** [`jesdga95/basalt`](https://github.com/jesdga95/basalt) ([README](https://github.com/jesdga95/basalt#readme), MIT)
+- **`PAIR1` Format Origin:** [`beamivalice/sushi`](https://github.com/beamivalice/sushi) (`beamster`, MIT) — `PAIR1_ROWS`, pair-major layout, `tensorCorePerm`
 - **Trellis & Hadamard Foundation:** [`turboderp-org/exllamav3`](https://github.com/turboderp-org/exllamav3) (`turboderp`, MIT) — 16×16 trellis framing, `H_128`, `suh`/`svh`
-- **`W18` Extension (`type_id 217..227`):** `itsmikeybee` in `jesdga95/basalt` PR `#4168` (MIT)
+- **`W18` Extension (`217..227`):** `itsmikeybee` in `jesdga95/basalt` PR `#4168` (MIT)
 - **Model Packs:** [`huggingface.co/florian862-art`](https://huggingface.co/florian862-art)
-- **Collaborations & Inquiries:** Technical collaborations, hardware benchmarking, or format interop — open a discussion/issue or reach out via [`@florian862-art`](https://github.com/florian862-art).
-- **Code License:** Dual-licensed **[Apache-2.0](LICENSE-APACHE) OR [MIT](LICENSE-MIT)** (`SPDX-License-Identifier: Apache-2.0 OR MIT`) · **Spec & Vectors:** **[CC BY 4.0](LICENSE-CC-BY-4.0)** · See [`NOTICE`](NOTICE) & [`THIRD_PARTY_LICENSES`](THIRD_PARTY_LICENSES).
+- **Collaborations & Inquiries:** Technical collaborations, hardware benchmarking, or format interop — open an issue or reach out via [`@florian862-art`](https://github.com/florian862-art).
+- **License:** Code dual-licensed **[Apache-2.0](LICENSE-APACHE) OR [MIT](LICENSE-MIT)** · Spec & Vectors **[CC BY 4.0](LICENSE-CC-BY-4.0)** · See [`NOTICE`](NOTICE) & [`THIRD_PARTY_LICENSES`](THIRD_PARTY_LICENSES).
