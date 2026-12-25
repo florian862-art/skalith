@@ -39,6 +39,6 @@ BF16 Weight W
   └─► 4. Pack pair-major tiles [OT/2, IT, 2, n] + FP16 suh/svh into .basalt
 ```
 
-### Clean Boundary: Open Spec vs. Curated Release Pipeline
-- **Skalith (this repo, open):** Publishes the normative specification, bit-exact CPU reference dequantizer, `.basalt` reader, `skalith-verify` integrity CLI, optional PyTorch evaluation adapter, and synthetic conformance vectors so any engine or benchmark harness can verify `PAIR1 v8` packs independently.
-- **Curated HuggingFace Releases (independent / private):** Encoder implementation, calibration corpus curation, automated multi-stage pack orchestration, and full release QA suites (`417`-conversation BF16 KL/Top-1, `16k <think>` greedy loop tests, and `5/5` multi-turn agentic tool-calling gates) remain outside this specification repository.
+### What This Repository Provides
+- **Normative specification & verification tooling:** [`FORMAT.md`](../FORMAT.md), bit-exact pure-Python/NumPy CPU reference dequantizer, `.basalt` v2/v3 reader, `skalith-verify` integrity CLI, optional PyTorch evaluation adapter, and synthetic conformance vectors for all 36 types.
+- **Independent quality verification on published packs:** Published HuggingFace packs are validated with the official Basalt 417-conversation BF16 suite (`jesdga/basalt-quality-v2`), `16k <think>` greedy stability loops (`T=0`), and multi-turn agentic tool-calling checks.

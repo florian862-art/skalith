@@ -269,10 +269,16 @@
         <div style="font-size:0.9rem; font-weight:600;">${esc(c.result)}</div>
       </div>`).join("");
 
-    // Basalt Support Table
-    document.getElementById("basalt-support-body").innerHTML = data.basalt_support.map((s) => {
-      const cls = s.status === "Production" ? "badge-prod" : s.status.startsWith("Beta") ? "badge-beta" : "badge-watch";
-      return `<tr><td><strong>${esc(s.model)}</strong></td><td><span class="badge ${cls}">${esc(s.status)}</span></td><td>${esc(s.scope)}</td><td class="mono">${esc(s.ref)}</td></tr>`;
+    // Available Model Packs Table
+    document.getElementById("available-packs-body").innerHTML = data.available_packs.map((p) => {
+      const cls = p.status === "Available" ? "badge-prod" : p.status === "Experimental" ? "badge-beta" : "badge-watch";
+      return `<tr>
+        <td><strong>${esc(p.model)}</strong></td>
+        <td><span class="badge ${cls}">${esc(p.status)}</span></td>
+        <td class="mono" style="font-size:0.8rem;">${esc(p.variants)}</td>
+        <td>${esc(p.engines)}</td>
+        <td><a href="${esc(p.url)}" target="_blank" rel="noopener">HuggingFace ↗</a></td>
+      </tr>`;
     }).join("");
 
     // OS Context Matrix

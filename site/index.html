@@ -33,11 +33,11 @@
         <span class="brand-pill">PAIR1 v8</span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="#format">What Is PAIR1?</a>
+        <a href="#packs">Model Packs</a>
         <a href="#methodology">Methodology</a>
         <a href="#benchmarks">Benchmarks</a>
-        <a href="#encoder">Boundary</a>
-        <a href="#basalt">Basalt Decoders</a>
+        <a href="#format">PAIR1 Format</a>
+        <a href="#encoder">How It Works</a>
         <a href="#tradeoffs">Trade-offs</a>
         <a href="#quickstart">Verify</a>
         <a href="https://github.com/florian862-art/skalith" target="_blank" rel="noopener">GitHub</a>
@@ -50,23 +50,46 @@
     <!-- Hero: Why Skalith? -->
     <section class="hero">
       <div class="wrap">
-        <div class="hero-kicker">Open Spec (CC BY 4.0) · Reference Code (Apache-2.0 OR MIT) · 36 Normative Types</div>
+        <div class="hero-kicker">Sub-4-Bit Trellis Quantization · Open PAIR1 v8 Standard · 36 Normative Types</div>
         <h1>Run Frontier Models on Consumer PCs with <span>PAIR1 v8</span></h1>
         <p class="hero-lead">
           Large AI models usually need datacenter GPUs, while standard 2–3-bit compression loses accuracy fast.
-          <strong>Skalith</strong> (<em>scale</em> + <em>lithos</em>) is an independent open specification and CPU verification toolkit
-          for sub-4-bit <code>PAIR1 v8</code> trellis weights (<code>1.000–4.000 bpw</code>) — natively decoded in
-          <a href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener"><strong>jesdga95/basalt</strong></a>
-          (<a href="https://github.com/jesdga95/basalt#readme" target="_blank" rel="noopener">README</a>), inherited by <code>Basalt-Ada</code>,
-          and compatible on Part I tensor math with <a href="https://github.com/beamivalice/sushi" target="_blank" rel="noopener"><code>beamivalice/sushi</code></a> (<code>W16</code>).
+          <strong>Skalith</strong> (<em>scale</em> + <em>lithos</em>) is a sub-4-bit trellis quantization initiative built around the
+          open <code>PAIR1 v8</code> standard (<code>1.000–4.000 bpw</code>) — publishing verified <code>.basalt</code> model packs
+          alongside the normative specification, bit-exact CPU reference decoder, and pack verifier.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#format">Explore PAIR1 Format</a>
-          <a class="btn" href="#methodology">Evaluation Methodology</a>
+          <a class="btn btn-primary" href="#packs">Available Model Packs</a>
           <a class="btn" href="#benchmarks">Verified Benchmarks</a>
+          <a class="btn" href="#format">Interactive PAIR1 Explorer</a>
           <a class="btn" href="https://github.com/florian862-art/skalith/blob/main/FORMAT.md" target="_blank" rel="noopener">Read FORMAT.md</a>
         </div>
         <div id="hero-kpis" class="kpi-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Available Model Packs & Supported Engines -->
+    <section id="packs">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-eyebrow">Published Releases</div>
+          <h2>Available <code>PAIR1 v8</code> Model Packs &amp; Engines</h2>
+          <p>
+            Every pack below is published on <a href="https://huggingface.co/florian862-art" target="_blank" rel="noopener"><strong>huggingface.co/florian862-art</strong></a>
+            and runs on independent native decoders:
+            <a href="https://github.com/jesdga95/basalt#readme" target="_blank" rel="noopener"><code>jesdga95/basalt</code></a> (all 36 types, Blackwell / CPU / DGX Spark),
+            <a href="https://github.com/KurrynDev13/Basalt-Ada" target="_blank" rel="noopener"><code>KurrynDev13/Basalt-Ada</code></a> (RTX 40-series, W16 MoE &amp; Dense),
+            with Part I tensor compatibility to <a href="https://github.com/beamivalice/sushi" target="_blank" rel="noopener"><code>beamivalice/sushi</code></a> (Apple Silicon Metal, W16).
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Model</th><th>Status</th><th>Available Variants / Tiers</th><th>Supported Engines</th><th>Pack</th></tr>
+            </thead>
+            <tbody id="available-packs-body"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -171,12 +194,12 @@
       </div>
     </section>
 
-    <!-- How the Encoder Works (Conceptual — Strict Boundary) -->
+    <!-- How Trellis Encoding Works -->
     <section id="encoder">
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-eyebrow">Conceptual Architecture</div>
-          <h2>How Trellis Encoding Works — Open Standard vs. Release Curation</h2>
+          <h2>How Trellis Quantization Works</h2>
           <p>
             Unlike scalar round-to-nearest quantization, <code>PAIR1 v8</code> moves the mathematical heavy lifting into a one-time offline encoding pass
             so inference pays zero accuracy tax at 1.5–3.5 bits per weight.
@@ -210,47 +233,24 @@
             <p>Target bitrates across the 36 normative types pack directly into pair-major <code>[OT/2, IT, 2, n]</code> tiles.</p>
           </div>
         </div>
-
-        <div class="boundary-box">
-          <div class="card boundary-open">
-            <h3>Open in Skalith (Public Standard &amp; Verification)</h3>
-            <p>Everything needed to inspect, verify, decode, and independently benchmark <code>PAIR1 v8</code> packs:</p>
-            <ul class="clean-list">
-              <li>Normative <code>FORMAT.md</code> (36 W16 / Sub-24 / W18 types + <code>.basalt</code> container mapping)</li>
-              <li>Bit-exact pure-Python + NumPy CPU reference dequantizer (<code>skalith.dequant</code>)</li>
-              <li>Read-only <code>.basalt</code> v2/v3 &amp; <code>experts.layout</code> v8 reader + <code>skalith-verify</code> CLI</li>
-              <li>Optional PyTorch reference-dequant adapter &amp; synthetic conformance test vectors</li>
-            </ul>
-          </div>
-          <div class="card boundary-curated">
-            <h3>Independent Curated Releases (Private Encoder &amp; QA)</h3>
-            <p>Published HuggingFace model packs undergo independent encoding, curation, and end-to-end verification outside this repo:</p>
-            <ul class="clean-list">
-              <li>Encoder implementation, multi-domain calibration recipes &amp; automated orchestration remain private</li>
-              <li>Every release clears full 417-conversation BF16 multi-domain KL/Top-1 evaluation</li>
-              <li><code>16k &lt;think&gt;</code> greedy stability loops (<code>T=0</code>, loop breaker off) &amp; 5/5 multi-turn agentic tool-calling gates</li>
-              <li>Release metadata hygiene checks (<code>skalith-verify --check-sha256 --check-release-meta</code>)</li>
-            </ul>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- Basalt Decoder Optimizations, Support Matrix & OS VRAM Guide -->
+    <!-- Native Decoder Highlights & OS VRAM Guide -->
     <section id="basalt">
       <div class="wrap">
         <div class="sec-head">
-          <div class="sec-eyebrow">Native Hardware Decoders</div>
-          <h2><code>PAIR1 v8</code> Decoders in <code>jesdga95/basalt</code> &amp; Support Status</h2>
+          <div class="sec-eyebrow">Hardware Execution &amp; Sizing</div>
+          <h2>Native Hardware Decoders &amp; OS-Aware VRAM Guide</h2>
           <p>
-            Full native hardware decoders for all 36 <code>PAIR1 v8</code> types are implemented in
-            <a href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener"><strong>jesdga95/basalt</strong></a>
-            (see the official <a href="https://github.com/jesdga95/basalt#readme" target="_blank" rel="noopener">Basalt README</a>) —
-            combining on-the-fly trellis decoding with Blackwell Tensor Cores, bit-exact CPU vector kernels, and compressed host tables.
+            Native <code>PAIR1 v8</code> decoders are implemented upstream in
+            <a href="https://github.com/jesdga95/basalt#readme" target="_blank" rel="noopener"><strong>jesdga95/basalt</strong></a>
+            (and inherited for RTX 40-series in <a href="https://github.com/KurrynDev13/Basalt-Ada" target="_blank" rel="noopener"><code>Basalt-Ada</code></a>) —
+            combining on-the-fly trellis decoding with Tensor Cores, bit-exact CPU vector kernels, and compressed host tables.
           </p>
         </div>
 
-        <div class="grid-3" style="margin-bottom:26px;">
+        <div class="grid-3" style="margin-bottom:28px;">
           <div class="card">
             <h3>PAIR1 → MXFP8 Blackwell Prefill</h3>
             <p>Dequantizes all 36 W16+W18 types straight into OCP MXFP8 Tensor Cores on <code>sm_120</code> — delivering <strong>+20.2% to +28.3%</strong> faster prefill (<code>13,564 t/s</code>) without lossy <code>A8</code> INT8 activation quantization.</p>
@@ -275,16 +275,6 @@
             <h3>Native Speculative Decoding</h3>
             <p>First-class <strong>DFlash-2</strong> (<code>--spec 16</code>, up to <code>572.6 t/s</code> on Muse-Glimmer) and <strong>DSpark / MTP</strong> support bundled cleanly inside a single <code>.basalt</code> container.</p>
           </div>
-        </div>
-
-        <h3 style="margin:0 0 12px;">Basalt Engine Support Matrix (Production · Beta · Watchlist)</h3>
-        <div class="table-wrap" style="margin-bottom:28px;">
-          <table>
-            <thead>
-              <tr><th>Model / Feature</th><th>Status</th><th>Capabilities &amp; Notes</th><th>Reference</th></tr>
-            </thead>
-            <tbody id="basalt-support-body"></tbody>
-          </table>
         </div>
 
         <h3 style="margin:0 0 8px;">Practical OS-Aware VRAM &amp; Context Matrix (Muse-Glimmer-1.5-30B)</h3>
