@@ -57,8 +57,9 @@
           Frontier AI models usually need datacenter GPUs, while typical 2–3-bit quants break down on coding, tool calls, and long reasoning loops.
           <strong>Skalith</strong> (<em>scale</em> + <em>lithos</em>) focuses on rigorously verified sub-4-bit model packs —
           built today around the open <code>PAIR1</code> (<code>STQ</code>) tensor format originated by <strong><code>beamster</code></strong>
-          (<a href="https://github.com/beamivalice/sushi" target="_blank" rel="noopener"><code>beamivalice/sushi</code></a>, MIT) —
-          scaling from consumer PCs to small/medium team AI servers, alongside this repository's clean-room <code>PAIR1 v8</code> specification,
+          (<a href="https://github.com/beamivalice/sushi" target="_blank" rel="noopener"><code>beamivalice/sushi</code></a>, MIT) and extended in
+          <a href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener"><code>jesdga95/basalt</code></a> (MIT) —
+          scaling from consumer PCs to small/medium team AI servers, alongside this repository's independent OSI-licensed <code>.basalt</code> <code>PAIR1 v8</code> reference documentation,
           bit-exact CPU reference decoder, and pack verifier.
         </p>
         <div class="hero-actions">
@@ -123,10 +124,10 @@
     <section id="scope">
       <div class="wrap">
         <div class="sec-head">
-          <div class="sec-eyebrow">Clear Roles · Open Standard vs. Ready-to-Run Packs</div>
+          <div class="sec-eyebrow">Clear Roles · Open Toolkit vs. Ready-to-Run Packs</div>
           <h2>What We Provide vs. What You Can Do Yourself</h2>
           <p>
-            <strong>Skalith</strong> publishes curated, end-to-end verified packs built by our internal quantization pipeline — while this repository keeps the <code>PAIR1 v8</code> format specification, CPU reference decoder, and pack verifier completely open and auditable.
+            <strong>Skalith</strong> publishes curated, end-to-end verified model packs — while this repository bundles an independent, OSI-licensed <code>PAIR1 v8</code> / <code>.basalt</code> reference documentation, bit-exact CPU decoder, and pack verifier.
           </p>
         </div>
 
@@ -152,7 +153,7 @@
             <div class="sec-eyebrow" style="color:var(--cyan); margin-bottom:6px;">Open Ecosystem &amp; DIY Tools</div>
             <h3>What You Can Do Yourself</h3>
             <div class="scope-note">
-              <strong>Scope note:</strong> This repository provides the open <code>PAIR1 v8</code> specification, CPU reference decoder, pack verifier, conformance vectors, and evaluation adapter — it does <strong>not</strong> include a GPU quantizer.
+              <strong>Scope &amp; attribution:</strong> The core <code>PAIR1</code> encoding originates from <strong><code>beamster</code></strong> (<a href="https://github.com/beamivalice/sushi" target="_blank" rel="noopener"><code>beamivalice/sushi</code></a>, MIT), and the <code>.basalt</code> container plus Sub-24/<code>W18</code> extensions originate from <a href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener"><code>jesdga95/basalt</code></a> (MIT). <strong>What this repository adds</strong> is a standalone, OSI-licensed, zero-build Python toolkit bundling independent written reference documentation (<code>FORMAT.md</code>), a bit-exact 36-type CPU decoder, the <code>skalith-verify</code> pack auditor, conformance vectors, and an evaluation adapter (no GPU quantizer included).
             </div>
             <ul class="clean-list">
               <li><strong>Audit any <code>.basalt</code> <code>PAIR1 v8</code> pack on CPU (no GPU needed):</strong> Run <code>skalith-verify model.basalt --check-sha256 --check-release-meta</code> to verify structure, all 36 type IDs, finite <code>suh</code>/<code>svh</code> scales, SHA-256 digests, and metadata before deploying.</li>
