@@ -67,16 +67,18 @@
 ## What We Provide vs. What You Can Do Yourself
 
 ### Ready-to-Run Packs (Provided by Us)
-- **Built for the best balance of quality, VRAM savings, and speed:** Pre-verified `.basalt` (`STQ` / `PAIR1 v8`) packs on [`huggingface.co/florian862-art`](https://huggingface.co/florian862-art) for consumer PCs, DGX Spark appliances, and SOHO/team AI servers — engineered to push accuracy, memory footprint, and real-world throughput together.
+- **Built for the best balance of quality, VRAM savings, and speed:** Pre-verified `.basalt` (`STQ` / `PAIR1 v8`) packs on [`huggingface.co/florian862-art`](https://huggingface.co/florian862-art) produced by our internal, continuously refined quantization pipeline — engineered to push accuracy, memory footprint, and real-world throughput together across consumer PCs, DGX Spark appliances, and SOHO/team AI servers.
 - **Strict minimum quality floor:** We do not publish tiers that drop below our quality and stability bar. Packs pushed noticeably smaller than our lowest published tier for a given model should be viewed critically for silent degradation.
 - **Explicit specialty & experimental labeling:** When building hardware-constrained specialty packs (such as a **DGX Spark** pack where a full all-domain quant would exceed memory), we state with 100% precision what the pack is tuned for and **where quality trade-offs or domain degradation occur** to fit memory. Any **experimental or preview packs** are always labeled clearly as such.
 - **Continuous upgrades on active models:** We continuously refine our quantization methods and revisit **current model generations** (rather than maintaining legacy checkpoints) — releasing updated versions (such as iterative `v2` packs across `Qwen4` and `DeepSeek-1214`) whenever measurable quality or efficiency gains justify an upgrade.
 - **Reproducible setup & engine guidance:** Every model card documents the exact tested `jesdga95/basalt` baseline, measured **VRAM / host-RAM footprints**, and **recommended engine settings** — quantized strictly from unmodified BF16/FP16 weights with full multi-domain, anti-loop, tool-calling, and `skalith-verify` checks cleared.
 
-### What You Can Do Yourself (Tools Here & Guardrails So Nothing Breaks)
+### What You Can Do Yourself (Open Spec, Verification & Guardrails)
+> **Scope note:** This repository provides the open `PAIR1 v8` specification, CPU reference decoder, pack verifier, and evaluation adapter — it does **not** include a GPU quantizer. Our ready-to-run packs above are produced by our internal production pipeline.
+
 - **Audit any `.basalt` `PAIR1 v8` pack on CPU (no GPU needed):** Run `skalith-verify model.basalt --check-sha256 --check-release-meta` to check container structure, 36-type IDs, finite `suh`/`svh` scales, SHA-256 digests, and metadata before deploying.
-- **Decode & build custom tooling against the open spec:** Use [`FORMAT.md`](FORMAT.md), `skalith.dequant`, and `BasaltPackReader` (pure Python + NumPy) to reconstruct exact reference weights, write decoder parity tests, or integrate evaluation harnesses.
-- **Practical guardrails when deploying or creating your own sub-4-bit packs:**
+- **Decode & build custom encoders, decoders, or tooling against the open spec:** Use [`FORMAT.md`](FORMAT.md), `skalith.dequant`, `BasaltPackReader`, and `vectors/` (pure Python + NumPy) to reconstruct exact reference weights, verify bit parity across custom implementations, or integrate evaluation harnesses.
+- **Practical guardrails when deploying or building your own sub-4-bit packs:**
   1. **Start strictly from clean BF16/FP16 weights** — never downquant from FP8, NVFP4, or 4-bit checkpoints.
   2. **Do not trust short smoke tests or WikiText perplexity alone** — test real coding, structured JSON, multi-turn tool calls, and long-context `8k–16k` greedy (`T = 0`, loop-breaker off) runs.
   3. **Size for real OS VRAM headroom** — check the [OS VRAM matrix](docs/BASALT_DECODER_AND_SUPPORT.md#3-os-aware-vram--context-matrix) (especially Windows WDDM's `~1.5–2.0 GiB` overhead) to avoid heavy SSD spill.

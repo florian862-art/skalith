@@ -119,7 +119,7 @@
           <div class="card">
             <h3>What We Provide (Ready-to-Run Packs)</h3>
             <ul class="clean-list">
-              <li><strong>Quality, VRAM savings &amp; speed together:</strong> Pre-verified <code>.basalt</code> (<code>STQ</code> / <code>PAIR1 v8</code>) packs engineered for top accuracy, compact footprint, and high real-world throughput across Consumer PCs, DGX Spark, and SOHO/team servers</li>
+              <li><strong>Quality, VRAM savings &amp; speed together:</strong> Pre-verified <code>.basalt</code> (<code>STQ</code> / <code>PAIR1 v8</code>) packs produced by our internal, continuously refined quantization pipeline for top accuracy, compact footprint, and high throughput across Consumer PCs, DGX Spark, and SOHO/team servers</li>
               <li><strong>Strict minimum quality floor:</strong> We do not release tiers below our stability bar — packs compressed noticeably smaller than our published floor should be evaluated critically for silent degradation</li>
               <li><strong>Transparent specialty &amp; experimental packs:</strong> For hardware-constrained specialty packs (such as <strong>DGX Spark</strong>), we state precisely what the pack is tuned for and where trade-offs or domain degradation occur to fit memory; experimental packs are always clearly labeled</li>
               <li><strong>Continuous refinement on active models:</strong> We keep improving current model generations (not legacy checkpoints) and ship updated versions (e.g. across <code>Qwen4</code> and <code>DeepSeek-1214</code>) whenever measurable gains justify a new release</li>
@@ -127,10 +127,11 @@
             </ul>
           </div>
           <div class="card">
-            <h3>What You Can Do Yourself (Tools &amp; Safe Guardrails)</h3>
+            <h3>What You Can Do Yourself (Open Spec, Verification &amp; Guardrails)</h3>
             <ul class="clean-list">
-              <li>Audit any <code>PAIR1 v8</code> pack on CPU (<code>skalith-verify --check-sha256 --check-release-meta</code>) or decode reference weights via <code>skalith.dequant</code></li>
-              <li><strong>Avoid silent defects:</strong> never downquant from FP8/NVFP4/4-bit, never rely on WikiText or short smoke tests alone, and test <code>8k–16k</code> greedy runs (<code>T=0</code>, loop-breaker off)</li>
+              <li><strong>Open spec &amp; tooling (no GPU quantizer included):</strong> This repository ships the normative <code>FORMAT.md</code> spec, bit-exact CPU reference decoder (<code>skalith.dequant</code>), <code>skalith-verify</code>, conformance vectors, and evaluation adapter — our ready-to-run packs are built by our internal production pipeline</li>
+              <li><strong>Audit &amp; build against the standard:</strong> Verify any <code>.basalt</code> <code>PAIR1 v8</code> pack locally on CPU (<code>skalith-verify --check-sha256 --check-release-meta</code>) or test custom encoders, decoders, and harnesses for exact bit parity</li>
+              <li><strong>Avoid silent defects when building or deploying:</strong> never downquant from FP8/NVFP4/4-bit, never rely on WikiText or short smoke tests alone, and test <code>8k–16k</code> greedy runs (<code>T=0</code>, loop-breaker off)</li>
               <li>Size for real OS VRAM overhead (Windows WDDM vs. Linux) and use runtime <strong>LoRA adapters</strong> instead of abliterated weights</li>
             </ul>
           </div>
