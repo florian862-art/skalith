@@ -1,5 +1,7 @@
-skalith — Open PAIR1 v8 Format Specification, Reference Dequantizer & Verifier
-Copyright 2026 florian862-art and skalith contributors
+skalith — Independent PAIR1 v8 Documentation, Reference Dequantizer & Verifier
+Documentation & Reference Code Copyright (c) 2026 florian862-art and skalith contributors
+(Applies solely to this repository's prose documentation and clean-room reference code;
+see Upstream Format & Ecosystem Attributions below for the creators of PAIR1, EXL3, and Basalt.)
 
 Reference code in this repository (skalith/, scripts/, tests/) is
 dual-licensed under the Apache License, Version 2.0 (LICENSE-APACHE) or the

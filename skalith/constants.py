@@ -1,5 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-# Copyright (c) 2026 florian862-art and skalith contributors
+# Reference implementation Copyright (c) 2026 florian862-art and skalith contributors
+# Upstream format constants: PAIR1_ROWS codebook from beamivalice/sushi (MIT License);
+# PAIR1 v8 type-ID registry & .basalt container constants from jesdga95/basalt (MIT License).
+# See NOTICE and THIRD_PARTY_LICENSES for full upstream attributions.
 """Normative PAIR1 v8 constants, 36 type IDs, PAIR1_ROWS codebook table, and geometry helpers."""
 from __future__ import annotations
 
