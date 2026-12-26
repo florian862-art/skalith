@@ -113,12 +113,13 @@ All published `.basalt` packs are built and tested for upstream **`jesdga95/basa
 
 ## Evaluation Methodology & Pack Trustworthiness
 
-KL-divergence (KLD) and speed numbers only mean something when the evaluation protocol is transparent — and users need to know a sub-4-bit pack is safe to adopt without hidden regressions or model tampering. Every published pack and benchmark follows five fixed rules:
+KL-divergence (KLD) and speed numbers only mean something when the evaluation protocol is transparent — and users need to know a sub-4-bit pack is safe to adopt without hidden regressions or model tampering. Every published pack and benchmark follows six fixed rules:
 
 - **Unmodified Official Base Models (Zero Tampering):** Packs are quantized directly from unmodified official **BF16** base checkpoints — no fine-tuning, no abliteration, no hidden behavioral edits, and full upstream model licenses preserved verbatim.
 - **Public BF16 Quality Reference:** Dense quality (`Muse-Glimmer-1.5-30B`) is measured against official BF16 logits on the public Basalt 417-conversation suite (**`jesdga/basalt-quality-v2`**, `205,459` assistant tokens across 6 domains). MoE packs (`DeepSeek-V4.1`, `Qwen4`) use byte-matched multi-domain comparisons against BF16 logits with greedy decoding (`T = 0`, loop-breaker off).
 - **Controlled End-to-End Hardware Runs (`ABBA`):** Speed and memory are measured interleaved (**`A → B → B → A`**) on identical hardware (**`1× RTX 5070 Ti 16 GB`**, warm cache, native `jesdga95/basalt` C++/CUDA binaries) — always counting full disk footprint (weights + host tables such as PLE/Engram).
 - **Independent CPU Verification (`skalith-verify`):** Anyone can audit pack structure, type IDs, finite `suh`/`svh` scales, SHA-256 digests, and release metadata locally without a GPU.
+- **Cross-Format Reference (`QuantMark`, Following Shortly):** Standardized cross-format **QuantMark** scorecards (KLD, Top-1, and domain splits directly comparable across GGUF, EXL3, NVFP4, and `PAIR1`) for our flagship packs will follow shortly; the OSI-licensed CPU reference adapter ([`skalith/quantmark_adapter.py`](skalith/quantmark_adapter.py)) is already included in this repository.
 - **Third-Party Reports Separated:** Public community measurements are always listed separately from controlled ABBA runs with user handle and hardware spec.
 
 ---
@@ -132,7 +133,7 @@ KL-divergence (KLD) and speed numbers only mean something when the evaluation pr
 > **Interactive Explorer & OS VRAM Guide:** Open [`site/index.html`](site/index.html) locally in any browser (works directly via `file://` or `python3 -m http.server -d site`) or via [GitHub Pages](https://florian862-art.github.io/skalith/) once public. For technical decoder notes and Linux/Windows WDDM VRAM budgets, see [`docs/BASALT_DECODER_AND_SUPPORT.md`](docs/BASALT_DECODER_AND_SUPPORT.md).
 
 ### Next Open Steps
-1. **Reproducible third-party verification:** Expand automated CPU reference verification across published dense & MoE packs.
+1. **Standardized cross-format benchmarks (`QuantMark`):** Publish reproducible QuantMark scorecards for flagship dense & MoE packs (`Qwen4-35B-A3B`, `Muse-Glimmer-1.5-30B`, `DeepSeek-V4.1-Flash-1214`) using our OSI-licensed reference adapter.
 2. **Pack coverage & watchlist:** Continue tracking preview architectures (`ERNIE-5.5`, `Hy4-flash`) and DGX Spark (`sm_121`) packs as upstream support matures.
 3. **Open tensor-standard maintenance:** Keep `FORMAT.md` Part I clean and engine-agnostic for any compliant decoder implementation.
 

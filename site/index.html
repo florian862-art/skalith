@@ -187,8 +187,8 @@
             <p>Throughput and footprint run interleaved <strong><code>A → B → B → A</code></strong> on identical hardware (<code>1× RTX 5070 Ti 16 GB</code>, native <code>jesdga95/basalt</code> C++/CUDA binaries) — always counting full disk size (weights + PLE/Engram).</p>
           </div>
           <div class="card">
-            <h3>4. Independent Audit &amp; Separated Reports</h3>
-            <p>Every pack can be audited locally on CPU with <code>skalith-verify</code> (structure, finite <code>suh</code>/<code>svh</code> scales, SHA-256, metadata). Community reports are always shown separately with handle and hardware spec.</p>
+            <h3>4. Independent Audit &amp; Cross-Format Reference</h3>
+            <p>Every pack can be audited locally on CPU with <code>skalith-verify</code> (structure, finite <code>suh</code>/<code>svh</code> scales, SHA-256, metadata). Community reports are listed separately, and standardized cross-format <strong>QuantMark</strong> scorecards (KLD, Top-1, domain splits across GGUF, EXL3, NVFP4 &amp; <code>PAIR1</code>) will follow shortly via our included OSI-licensed adapter (<code>skalith/quantmark_adapter.py</code>).</p>
           </div>
         </div>
       </div>
@@ -212,6 +212,10 @@
         <div id="tab-dense" class="tab-panel active"></div>
         <div id="tab-qwen4" class="tab-panel"></div>
         <div id="tab-deepseek" class="tab-panel"></div>
+
+        <p style="margin:16px 0 0; color:var(--text-muted); font-size:0.86rem;">
+          <strong>Cross-format QuantMark scorecards:</strong> Standardized cross-format <strong>QuantMark</strong> results (comparable side-by-side with GGUF, EXL3, and NVFP4) for our flagship packs will be added here shortly; the OSI-licensed reference adapter (<code>skalith/quantmark_adapter.py</code>) is already included in the repository.
+        </p>
 
         <div style="margin-top:26px;">
           <h3 style="margin:0 0 10px; font-size:1.02rem;">Independent Community Hardware Reports</h3>
