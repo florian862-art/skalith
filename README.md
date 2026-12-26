@@ -196,5 +196,6 @@ expert = reader.dequant_expert(layer=0, expert=0)  # {'gate', 'up', 'down'}
 - **Trellis & Hadamard Foundation:** [`turboderp-org/exllamav3`](https://github.com/turboderp-org/exllamav3) (`turboderp`, MIT) — 16×16 trellis framing, `H_128`, `suh`/`svh`
 - **`W18` Extension (`217..227`):** `itsmikeybee` in `jesdga95/basalt` PR `#4168` (MIT)
 - **Model Packs:** [`huggingface.co/florian862-art`](https://huggingface.co/florian862-art)
-- **Collaborations & Inquiries:** Technical collaborations, hardware benchmarking, or format interop — open an issue or reach out via [`@florian862-art`](https://github.com/florian862-art).
+- **Contact & Collaborations:** Technical collaborations, hardware benchmarking, or private inquiries — reach out via [`florian862@gmail.com`](mailto:florian862@gmail.com) or [`@florian862-art`](https://github.com/florian862-art).
+- **Support This Work:** Voluntary compute & project support via [Ko-fi (`ko-fi.com/florian862art`)](https://ko-fi.com/florian862art).
 - **License:** Code dual-licensed **[Apache-2.0](LICENSE-APACHE) OR [MIT](LICENSE-MIT)** · Spec & Vectors **[CC BY 4.0](LICENSE-CC-BY-4.0)** · See [`NOTICE`](NOTICE) & [`THIRD_PARTY_LICENSES`](THIRD_PARTY_LICENSES).
