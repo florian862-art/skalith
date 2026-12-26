@@ -311,4 +311,17 @@
         }
       });
   }
+
+  // --- Floating Back-to-Top / Home button ---
+  const backToTopBtn = document.getElementById("back-to-top");
+  if (backToTopBtn) {
+    const toggleBackToTop = () => {
+      backToTopBtn.classList.toggle("visible", window.scrollY > 320);
+    };
+    window.addEventListener("scroll", toggleBackToTop, { passive: true });
+    toggleBackToTop();
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 })();

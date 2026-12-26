@@ -4,15 +4,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Skalith — PAIR1 v8 Trellis Specification, Benchmarks &amp; Basalt Decoder Guide</title>
-  <meta name="description" content="Skalith: open PAIR1 v8 trellis tensor specification, CPU reference dequantizer, .basalt pack verifier, verified benchmarks, and Basalt hardware decoder documentation.">
+  <title>Skalith — High-Quality Sub-4-Bit Quantization, PAIR1 v8 Spec &amp; Benchmarks</title>
+  <meta name="description" content="Skalith: high-quality sub-4-bit model packs and open PAIR1 v8 specification, CPU reference dequantizer, .basalt pack verifier, and verified benchmarks.">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="#top">
+      <a class="brand" href="#top" title="Back to top">
         <svg width="32" height="25" viewBox="0 0 88 68" aria-hidden="true">
           <rect x="4" y="8" width="10" height="10" rx="2.4" fill="#64748B" opacity="0.65"/>
           <rect x="4" y="22" width="10" height="10" rx="2.4" fill="#94A3B8"/>
@@ -30,14 +30,15 @@
           <circle cx="76" cy="42" r="2.35" fill="#0E1219"/>
         </svg>
         <span>SKALITH</span>
-        <span class="brand-pill">PAIR1 v8</span>
+        <span class="brand-pill">SUB-4-BIT</span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="#packs">Model Packs</a>
+        <a href="#top">Home</a>
+        <a href="#scope">Scope</a>
+        <a href="#packs">Packs</a>
         <a href="#methodology">Methodology</a>
         <a href="#benchmarks">Benchmarks</a>
-        <a href="#format">PAIR1 Format</a>
-        <a href="#encoder">How It Works</a>
+        <a href="#format">PAIR1</a>
         <a href="#tradeoffs">Trade-offs</a>
         <a href="#quickstart">Verify</a>
         <a href="https://github.com/florian862-art/skalith" target="_blank" rel="noopener">GitHub</a>
@@ -50,15 +51,15 @@
     <!-- Hero: Why Skalith? -->
     <section class="hero">
       <div class="wrap">
-        <div class="hero-kicker">High-Quality Sub-4-Bit Trellis Quantization · Open PAIR1 v8 Standard · 36 Normative Types</div>
-        <h1>From Consumer PCs to SOHO AI Servers with <span>PAIR1 v8</span></h1>
+        <div class="hero-kicker">High-Quality Sub-4-Bit Quantization · Built Today on Open PAIR1 v8 (36 Normative Types)</div>
+        <h1>High-Quality <span>Sub-4-Bit</span> AI — from Consumer PCs to SOHO Servers</h1>
         <p class="hero-lead">
           Frontier AI models usually need datacenter GPUs, while typical 2–3-bit quants break down on coding, tool calls, and long reasoning loops.
-          Built around the open <code>PAIR1</code> (<code>STQ</code>) tensor format originated by <strong><code>beamster</code></strong>
-          (<a href="https://github.com/beamivalice/sushi" target="_blank" rel="noopener"><code>beamivalice/sushi</code></a>, MIT),
-          <strong>Skalith</strong> (<em>scale</em> + <em>lithos</em>) delivers rigorously verified <code>.basalt</code> <code>PAIR1 v8</code> model packs
-          (<code>1.000–4.000 bpw</code>) — scaling from consumer PCs to small/medium team AI servers —
-          alongside the clean-room specification, bit-exact CPU reference decoder, and pack verifier.
+          <strong>Skalith</strong> (<em>scale</em> + <em>lithos</em>) focuses on rigorously verified sub-4-bit model packs —
+          built today around the open <code>PAIR1</code> (<code>STQ</code>) tensor format originated by <strong><code>beamster</code></strong>
+          (<a href="https://github.com/beamivalice/sushi" target="_blank" rel="noopener"><code>beamivalice/sushi</code></a>, MIT) —
+          scaling from consumer PCs to small/medium team AI servers, alongside this repository's clean-room <code>PAIR1 v8</code> specification,
+          bit-exact CPU reference decoder, and pack verifier.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#packs">Available Model Packs</a>
@@ -115,24 +116,55 @@
             <p>Stress-tested with <code>16k &lt;think&gt;</code> greedy stability loops (<code>T = 0</code>, loop-breaker off), multi-turn agentic tool-calling gates, and deterministic structural/finiteness/SHA-256 audits via <code>skalith-verify</code>.</p>
           </div>
         </div>
-        <div class="grid-2" style="margin-top:20px;">
-          <div class="card">
-            <h3>What We Provide (Ready-to-Run Packs)</h3>
+      </div>
+    </section>
+
+    <!-- What We Provide vs. What You Can Do Yourself -->
+    <section id="scope">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-eyebrow">Clear Roles · Open Standard vs. Ready-to-Run Packs</div>
+          <h2>What We Provide vs. What You Can Do Yourself</h2>
+          <p>
+            <strong>Skalith</strong> publishes curated, end-to-end verified packs built by our internal quantization pipeline — while this repository keeps the <code>PAIR1 v8</code> format specification, CPU reference decoder, and pack verifier completely open and auditable.
+          </p>
+        </div>
+
+        <div class="boundary-box">
+          <div class="card boundary-curated">
+            <div class="sec-eyebrow" style="margin-bottom:6px;">Provided by Us</div>
+            <h3>Ready-to-Run Production Packs</h3>
+            <p>
+              Pre-verified <code>.basalt</code> (<code>STQ</code> / <code>PAIR1 v8</code>) packs on
+              <a href="https://huggingface.co/florian862-art" target="_blank" rel="noopener"><strong>huggingface.co/florian862-art</strong></a>
+              produced by our internal, continuously refined quantization pipeline:
+            </p>
             <ul class="clean-list">
-              <li><strong>Quality, VRAM savings &amp; speed together:</strong> Pre-verified <code>.basalt</code> (<code>STQ</code> / <code>PAIR1 v8</code>) packs produced by our internal, continuously refined quantization pipeline for top accuracy, compact footprint, and high throughput across Consumer PCs, DGX Spark, and SOHO/team servers</li>
-              <li><strong>Strict minimum quality floor:</strong> We do not release tiers below our stability bar — packs compressed noticeably smaller than our published floor should be evaluated critically for silent degradation</li>
-              <li><strong>Transparent specialty &amp; experimental packs:</strong> For hardware-constrained specialty packs (such as <strong>DGX Spark</strong>), we state precisely what the pack is tuned for and where trade-offs or domain degradation occur to fit memory; experimental packs are always clearly labeled</li>
-              <li><strong>Continuous refinement on active models:</strong> We keep improving current model generations (not legacy checkpoints) and ship updated versions (e.g. across <code>Qwen4</code> and <code>DeepSeek-1214</code>) whenever measurable gains justify a new release</li>
-              <li><strong>Pinned engine &amp; deployment guidance:</strong> Every model card documents the tested <code>jesdga95/basalt</code> baseline, measured VRAM/RAM footprints, and recommended engine settings — with full multi-domain, anti-loop, tool-calling, and <code>skalith-verify</code> checks cleared</li>
+              <li><strong>Quality, VRAM savings &amp; speed together:</strong> Engineered for maximum accuracy, compact footprint, and real-world throughput across Consumer PCs, DGX Spark, and SOHO/team AI servers.</li>
+              <li><strong>Strict minimum quality floor:</strong> We never ship tiers below our stability bar — packs compressed noticeably smaller than our published floor should be evaluated critically for silent degradation.</li>
+              <li><strong>Transparent specialty &amp; experimental labeling:</strong> For memory-constrained specialty packs (such as <strong>DGX Spark</strong>), we state precisely what the pack is tuned for and where domain trade-offs occur; experimental packs are always clearly marked.</li>
+              <li><strong>Continuous upgrades on active models:</strong> We iteratively refine current model generations (rather than legacy checkpoints) and release updated versions (e.g. across <code>Qwen4</code> and <code>DeepSeek-1214</code>) whenever measurable gains justify an upgrade.</li>
+              <li><strong>Pinned engine &amp; deployment guidance:</strong> Every model card lists the tested <code>jesdga95/basalt</code> baseline, measured VRAM/RAM footprints, and recommended settings — with all multi-domain, anti-loop, tool-calling, and <code>skalith-verify</code> gates cleared.</li>
             </ul>
           </div>
-          <div class="card">
-            <h3>What You Can Do Yourself (Open Spec, Verification &amp; Guardrails)</h3>
+
+          <div class="card boundary-open">
+            <div class="sec-eyebrow" style="color:var(--cyan); margin-bottom:6px;">Open Ecosystem &amp; DIY Tools</div>
+            <h3>What You Can Do Yourself</h3>
+            <div class="scope-note">
+              <strong>Scope note:</strong> This repository provides the open <code>PAIR1 v8</code> specification, CPU reference decoder, pack verifier, conformance vectors, and evaluation adapter — it does <strong>not</strong> include a GPU quantizer.
+            </div>
             <ul class="clean-list">
-              <li><strong>Open spec &amp; tooling (no GPU quantizer included):</strong> This repository ships the normative <code>FORMAT.md</code> spec, bit-exact CPU reference decoder (<code>skalith.dequant</code>), <code>skalith-verify</code>, conformance vectors, and evaluation adapter — our ready-to-run packs are built by our internal production pipeline</li>
-              <li><strong>Audit &amp; build against the standard:</strong> Verify any <code>.basalt</code> <code>PAIR1 v8</code> pack locally on CPU (<code>skalith-verify --check-sha256 --check-release-meta</code>) or test custom encoders, decoders, and harnesses for exact bit parity</li>
-              <li><strong>Avoid silent defects when building or deploying:</strong> never downquant from FP8/NVFP4/4-bit, never rely on WikiText or short smoke tests alone, and test <code>8k–16k</code> greedy runs (<code>T=0</code>, loop-breaker off)</li>
-              <li>Size for real OS VRAM overhead (Windows WDDM vs. Linux) and use runtime <strong>LoRA adapters</strong> instead of abliterated weights</li>
+              <li><strong>Audit any <code>.basalt</code> <code>PAIR1 v8</code> pack on CPU (no GPU needed):</strong> Run <code>skalith-verify model.basalt --check-sha256 --check-release-meta</code> to verify structure, all 36 type IDs, finite <code>suh</code>/<code>svh</code> scales, SHA-256 digests, and metadata before deploying.</li>
+              <li><strong>Decode &amp; build custom encoders, decoders, or tooling:</strong> Use <code>FORMAT.md</code>, <code>skalith.dequant</code>, <code>BasaltPackReader</code>, and <code>vectors/</code> (pure Python + NumPy) to reconstruct exact reference weights, verify bit parity, or integrate eval harnesses.</li>
+              <li><strong>Guardrails when building or deploying sub-4-bit packs:</strong>
+                <ol style="margin:6px 0 0; padding-left:18px;">
+                  <li>Start strictly from clean <strong>BF16/FP16</strong> weights — never downquant from FP8, NVFP4, or 4-bit checkpoints.</li>
+                  <li>Do not trust WikiText or short smoke tests alone — test coding, JSON, multi-turn tool calls, and <code>8k–16k</code> greedy (<code>T=0</code>, loop-breaker off) stability runs.</li>
+                  <li>Size for real OS VRAM overhead (especially Windows WDDM's <code>~1.5–2.0 GiB</code>) via the matrix below.</li>
+                  <li>Use runtime <strong>LoRA adapters</strong> for behavior changes instead of abliterated or reasoning-patched checkpoints.</li>
+                </ol>
+              </li>
             </ul>
           </div>
         </div>
@@ -472,6 +504,10 @@ expert0 = reader.dequant_expert(layer=0, expert=0)  # {'gate','up','down'}</code
       </div>
     </div>
   </footer>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <span aria-hidden="true">↑</span> Home
+  </button>
 
   <script src="./data/benchmarks.js"></script>
   <script src="./app.js"></script>
