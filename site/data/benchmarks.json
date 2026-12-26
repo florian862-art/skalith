@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "hardware_note": "Primary ABBA benchmarks measured on 1x RTX 5070 Ti 16 GB (Blackwell sm_120) unless noted otherwise.",
   "hero_kpis": [
     {
@@ -183,10 +183,19 @@
       "url": "https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt"
     },
     {
+      "model": "Hy4.1-flash (MoE, Vision + DFly2.1)",
+      "license": "Tencent Hy v1.0",
+      "segment": "Workstation / Team Server (64–96 GB RAM or 96 GB GPU)",
+      "variants": "3.000bpw · 3.500bpw · 4.000bpw (60.9–78.2 GiB active + 0 GiB RAM NVMe Engram)",
+      "engines": "Basalt (main)",
+      "status": "Available",
+      "url": "https://huggingface.co/florian862-art/Hy4.1-flash-STQ-Basalt"
+    },
+    {
       "model": "DeepSeek-V4.1-Flash-1214 · DGX Spark",
       "license": "MIT",
-      "segment": "Compact AI Dev Appliance (DGX Spark sm_121, English & Coding)",
-      "variants": "DGX Spark Unified-Memory experimental pack (exp-test)",
+      "segment": "Compact AI Dev Appliance (DGX Spark 128 GB UMA & 96–128 GB RAM)",
+      "variants": "1.550bpw Core (109.4 GiB active, experimental)",
       "engines": "Basalt (DGX Spark)",
       "status": "Experimental",
       "url": "https://huggingface.co/florian862-art/DGX-Spark-DeepSeek-V4.1-1214-STQ-Exp"
@@ -201,22 +210,22 @@
       "url": "https://huggingface.co/florian862-art/DeepSeek-V4.1-Flash-1214-STQ-Basalt"
     },
     {
-      "model": "ERNIE-5.5-Flash-Preview (MoE)",
-      "license": "Apache-2.0",
-      "segment": "Workstation / Team Server (Preview)",
-      "variants": "2.750bpw-v2",
-      "engines": "Basalt (Draft PR #2335)",
-      "status": "Preview",
-      "url": "https://huggingface.co/florian862-art/ERNIE-5.5-Flash-Preview-STQ-Basalt"
+      "model": "Hy4-flash (MoE)",
+      "license": "Tencent Hy v1.0",
+      "segment": "Workstation / Team Server",
+      "variants": "4.000bpw-v2",
+      "engines": "Basalt (main)",
+      "status": "Available",
+      "url": "https://huggingface.co/florian862-art/Hy4-flash-STQ-Basalt"
     },
     {
-      "model": "Hy4-flash (MoE)",
-      "license": "Upstream Custom",
-      "segment": "Workstation / Team Server (Preview)",
-      "variants": "4.000bpw-v2",
-      "engines": "Basalt (Draft PR #2593)",
+      "model": "ERNIE-5.5-Flash-Preview (MoE)",
+      "license": "Apache-2.0",
+      "segment": "Workstation / Team Server (128–192 GB RAM, Preview)",
+      "variants": "2.750bpw-v2",
+      "engines": "Basalt (PR #2335)",
       "status": "Preview",
-      "url": "https://huggingface.co/florian862-art/Hy4-flash-STQ-Basalt"
+      "url": "https://huggingface.co/florian862-art/ERNIE-5.5-Flash-Preview-STQ-Basalt"
     }
   ],
   "os_context_matrix": [
