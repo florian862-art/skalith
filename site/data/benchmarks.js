@@ -7,26 +7,26 @@ window.__SKALITH_BENCHMARKS__ = {
     {
       "id": "dense_kld",
       "value": "-28.2%",
-      "label": "Dense KLD vs. Meta QAD-NVFP4",
-      "detail": "Muse-Glimmer-1.5-30B 3.50-v2 (11.93 GiB) beats NVFP4 (14.6 GiB) across 6/6 domains (31.8 sigma, 417-conv BF16)."
+      "label": "Lower Error vs. Official 4-Bit",
+      "detail": "Muse-Glimmer-1.5-30B (3.50bpw, 11.93 GiB) beats Meta's official QAD-NVFP4 (14.60 GiB) across 6/6 domains \u2014 smaller and more accurate."
     },
     {
-      "id": "blackwell_prefill",
-      "value": "+28.3%",
-      "label": "Blackwell PAIR1 -> MXFP8 Prefill",
-      "detail": "Qwen4-35B-A3B reaches 13,564 tok/s @ pp16384 (all 36 W16+W18 types, STACK:0 LOCAL:0, PR #4468)."
+      "id": "dense_12_16gb",
+      "value": "12\u201316 GB",
+      "label": "30B Dense on Consumer GPUs",
+      "detail": "Muse-Glimmer 30B runs cleanly on 12 GB GPUs (2.50bpw) and delivers flagship quality on 16 GB (3.00\u20133.50bpw, up to 572 t/s with DFlash-2)."
     },
     {
-      "id": "vram_slot_waste",
-      "value": "-26.8%",
-      "label": "Expert Cache VRAM Waste",
-      "detail": "Per-expert VRAM slot sizing (PR #4462) trims Qwen4 cache from 6.33 -> 4.63 GiB on 1 GPU (12.96 -> 9.52 GiB split)."
+      "id": "qwen4_consumer",
+      "value": "6\u201316 GB",
+      "label": "Qwen4-35B on Consumer PCs",
+      "detail": "Scales from 6\u20138 GB entry GPUs to full-VRAM 16 GB builds (26.55 GiB total disk vs. 50.94 GB uncompressed) \u2014 built to fit 32 GB RAM PCs."
     },
     {
-      "id": "host_footprint",
-      "value": "10.73 GiB",
-      "label": "Compressed PLE (Consumer RAM)",
-      "detail": "Basalt Qwen4 packs use IQ4_NL PLE (26.55 GiB total disk) vs. 38.15 GB exact PLE (50.94 GB disk); DeepSeek Engram uses 0 GiB RAM via Direct-I/O."
+      "id": "deepseek_scale",
+      "value": "1.94\u00d7 Better",
+      "label": "763B DeepSeek \u00b7 DGX Spark & SOHO",
+      "detail": "1.94\u00d7 lower sub-2-bit error vs. EXL3 at equal size \u2014 scaling from dedicated DGX Spark dev builds up to 3.25bpw SOHO/team AI servers."
     }
   ],
   "dense_muse_glimmer": {
