@@ -22,16 +22,20 @@ All 36 normative `PAIR1 v8` types are natively decoded in **[`jesdga95/basalt`](
 
 ---
 
-## 2. Engine Support Matrix (Production · Beta · Watchlist)
+## 2. Available Model Packs & Hardware Targets
 
-| Model / Feature | Status | Scope & Notes | Reference |
-| :--- | :---: | :--- | :--- |
-| **DeepSeek-V4.1-Flash (763B MoE)** | 🟢 **Production** | All 36 `PAIR1` types, CUDA + AVX2/AVX-512/NEON, Direct-I/O `Q6_K` Engram, `DSpark` | `jesdga95/basalt:main` |
-| **Qwen4-35B-A3B (MoE)** | 🟢 **Production** | All 36 `PAIR1` types, `IQ4_NL` PLE, 3-tier VRAM/RAM/NVMe cache, `DFlash-2` / `MTP` | `jesdga95/basalt:main` |
-| **Muse-Glimmer-1.5-30B (Dense)** | 🟢 **Production** | Dense `PAIR1` (`#3637`) + `PAIR1 -> MXFP8` prefill (`#4461`), `FP16->FP16` Block-MMA, `DFlash-2` | `jesdga95/basalt:main` |
-| **Qwen4 `PAIR1 -> MXFP8` & Slot Sizing** | 🟡 **Beta / In Review** | `+20.2–28.3%` prefill across all 36 types + `−26.8%` expert cache VRAM waste | `PR #4468`, `PR #4462` |
-| **ERNIE-5.5-Flash-Preview (MoE)** | 🔵 **Watchlist** | Experimental STQ preview; requires rebase onto current upstream `main` | Draft `PR #2335` |
-| **Hy4-flash (MoE)** | 🔵 **Watchlist** | Experimental STQ preview; requires rebase onto current upstream `main` | Draft `PR #2593` |
+Published `PAIR1 v8` (`STQ` `.basalt`) packs built and tested for upstream **[`jesdga95/basalt`](https://github.com/jesdga95/basalt#readme)** (refer to Basalt's own repository for upstream engine releases and PR status):
+
+| Model | Base License | Target Segment | Available Variants / Tiers | Primary Engine |
+| :--- | :---: | :--- | :--- | :---: |
+| **Qwen4-35B-A3B** *(MoE)* | `Apache-2.0` | Consumer PC *(6–16 GB GPU, consumer RAM)* → 24 GB Prosumer | `2.000bpw-6GB-8GB` · `2.500bpw-8GB` · `2.750bpw-12GB` · `3.000bpw-16GB` · `4.000bpw-24GB` | `Basalt` |
+| **Muse-Glimmer-1.5-30B** *(Dense)* | `Apache-2.0` *(+ Usage Policy)* | Consumer PC *(12–16 GB GPU)* → 24 GB+ Dev / Workstation | `2.00bpw-Attn2.50` · `2.50bpw-Attn3.00` · `3.00bpw-Attn3.50` · `3.50bpw-Attn4.00` | `Basalt` |
+| **DeepSeek-V4.1-Flash-1214 · DGX Spark** | `MIT` | Compact AI Dev Appliance *(DGX Spark `sm_121`, English & Coding)* | DGX Spark Unified-Memory experimental pack (`exp-test`) | `Basalt` *(DGX Spark)* |
+| **DeepSeek-V4.1-Flash-1214** *(763B MoE)* | `MIT` | SOHO & Small/Medium Team AI Servers *(e.g. RTX PRO / Multi-GPU)* | `1.750bpw-v2` · `2.250bpw` · `2.750bpw` · `3.250bpw` | `Basalt` |
+| **ERNIE-5.5-Flash-Preview** *(Preview)* | `Apache-2.0` | Workstation / Team Server *(Preview)* | `2.750bpw-v2` | `Basalt` *(Draft `PR #2335`)* |
+| **Hy4-flash** *(Preview)* | *Upstream Custom* | Workstation / Team Server *(Preview)* | `4.000bpw-v2` | `Basalt` *(Draft `PR #2593`)* |
+
+> **Note on downstream forks:** Independent forks such as [`KurrynDev13/Basalt-Ada`](https://github.com/KurrynDev13/Basalt-Ada) (RTX 40-series / Ada Lovelace) inherit upstream Basalt's `PAIR1 W16` MoE and dense decoders. Our primary focus and testing target upstream `jesdga95/basalt`.
 
 ---
 
