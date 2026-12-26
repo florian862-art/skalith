@@ -73,16 +73,17 @@
 - **Continuous upgrades on active models:** We continuously refine our quantization methods and revisit **current model generations** (rather than maintaining legacy checkpoints) — releasing updated versions (such as iterative `v2` packs across `Qwen4` and `DeepSeek-1214`) whenever measurable quality or efficiency gains justify an upgrade.
 - **Reproducible setup & engine guidance:** Every model card documents the exact tested `jesdga95/basalt` baseline, measured **VRAM / host-RAM footprints**, and **recommended engine settings** — quantized strictly from unmodified BF16/FP16 weights with full multi-domain, anti-loop, tool-calling, and `skalith-verify` checks cleared.
 
-### What You Can Do Yourself (Open Spec, Verification & Guardrails)
-> **Scope & attribution:** The core `PAIR1` tensor encoding originates from **`beamster`** ([`beamivalice/sushi`](https://github.com/beamivalice/sushi), MIT), and the `.basalt` container plus Sub-24/`W18` extensions originate from [`jesdga95/basalt`](https://github.com/jesdga95/basalt) (MIT). **What this repository adds** is a standalone, OSI-licensed (`Apache-2.0 OR MIT` / `CC BY 4.0`), zero-build Python toolkit bundling independent written reference documentation ([`FORMAT.md`](FORMAT.md)), a bit-exact 36-type CPU reference decoder, the `skalith-verify` `.basalt` auditor, synthetic conformance vectors, and an evaluation adapter (no GPU quantizer included).
-
-- **Audit any `.basalt` `PAIR1 v8` pack on CPU (no GPU needed):** Run `skalith-verify model.basalt --check-sha256 --check-release-meta` to check container structure, 36-type IDs, finite `suh`/`svh` scales, SHA-256 digests, and metadata before deploying.
-- **Decode & build custom encoders, decoders, or tooling against the open spec:** Use [`FORMAT.md`](FORMAT.md), `skalith.dequant`, `BasaltPackReader`, and `vectors/` (pure Python + NumPy) to reconstruct exact reference weights, verify bit parity across custom implementations, or integrate evaluation harnesses.
+### What You Can Do Yourself (Open Toolkit, Verification & Guardrails)
+This repository ships a zero-build, CPU-only Python toolkit (no GPU quantizer included):
+- **Audit any `.basalt` `PAIR1 v8` pack on CPU:** Run `skalith-verify model.basalt --check-sha256 --check-release-meta` to check container structure, 36-type IDs, finite `suh`/`svh` scales, SHA-256 digests, and metadata before deploying.
+- **Decode & build custom encoders, decoders, or tooling against the open format:** Use [`FORMAT.md`](FORMAT.md), `skalith.dequant`, `BasaltPackReader`, and `vectors/` (pure Python + NumPy) to reconstruct exact reference weights, verify bit parity across custom implementations, or integrate evaluation harnesses.
 - **Practical guardrails when deploying or building your own sub-4-bit packs:**
   1. **Start strictly from clean BF16/FP16 weights** — never downquant from FP8, NVFP4, or 4-bit checkpoints.
   2. **Do not trust short smoke tests or WikiText perplexity alone** — test real coding, structured JSON, multi-turn tool calls, and long-context `8k–16k` greedy (`T = 0`, loop-breaker off) runs.
   3. **Size for real OS VRAM headroom** — check the [OS VRAM matrix](docs/BASALT_DECODER_AND_SUPPORT.md#3-os-aware-vram--context-matrix) (especially Windows WDDM's `~1.5–2.0 GiB` overhead) to avoid heavy SSD spill.
   4. **Customize behavior with runtime LoRAs** — keep base weights unmodified instead of using abliterated or reasoning-patched checkpoints.
+
+> *Format origin & toolkit attribution:* The core `PAIR1` tensor encoding originates from `beamster` ([`beamivalice/sushi`](https://github.com/beamivalice/sushi), MIT), building on [`turboderp-org/exllamav3`](https://github.com/turboderp-org/exllamav3) (MIT); the `.basalt` container and Sub-24/`W18` extensions originate from [`jesdga95/basalt`](https://github.com/jesdga95/basalt) (MIT). This repository adds an independent, OSI-licensed (`Apache-2.0 OR MIT` / `CC BY 4.0`) written reference documentation, 36-type CPU decoder, `skalith-verify` auditor, conformance vectors, and evaluation adapter.
 
 ---
 

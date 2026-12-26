@@ -138,10 +138,10 @@
             <p>
               Pre-verified <code>.basalt</code> (<code>STQ</code> / <code>PAIR1 v8</code>) packs on
               <a href="https://huggingface.co/florian862-art" target="_blank" rel="noopener"><strong>huggingface.co/florian862-art</strong></a>
-              produced by our internal, continuously refined quantization pipeline:
+              for Consumer PCs, DGX Spark, and SOHO/team AI servers:
             </p>
             <ul class="clean-list">
-              <li><strong>Quality, VRAM savings &amp; speed together:</strong> Engineered for maximum accuracy, compact footprint, and real-world throughput across Consumer PCs, DGX Spark, and SOHO/team AI servers.</li>
+              <li><strong>Quality, VRAM savings &amp; speed together:</strong> Engineered for maximum accuracy, compact footprint, and real-world throughput across consumer and team hardware.</li>
               <li><strong>Strict minimum quality floor:</strong> We never ship tiers below our stability bar — packs compressed noticeably smaller than our published floor should be evaluated critically for silent degradation.</li>
               <li><strong>Transparent specialty &amp; experimental labeling:</strong> For memory-constrained specialty packs (such as <strong>DGX Spark</strong>), we state precisely what the pack is tuned for and where domain trade-offs occur; experimental packs are always clearly marked.</li>
               <li><strong>Continuous upgrades on active models:</strong> We iteratively refine current model generations (rather than legacy checkpoints) and release updated versions (e.g. across <code>Qwen4</code> and <code>DeepSeek-1214</code>) whenever measurable gains justify an upgrade.</li>
@@ -152,11 +152,11 @@
           <div class="card boundary-open">
             <div class="sec-eyebrow" style="color:var(--cyan); margin-bottom:6px;">Open Ecosystem &amp; DIY Tools</div>
             <h3>What You Can Do Yourself</h3>
-            <div class="scope-note">
-              <strong>Scope &amp; attribution:</strong> The core <code>PAIR1</code> encoding originates from <strong><code>beamster</code></strong> (<a href="https://github.com/beamivalice/sushi" target="_blank" rel="noopener"><code>beamivalice/sushi</code></a>, MIT), and the <code>.basalt</code> container plus Sub-24/<code>W18</code> extensions originate from <a href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener"><code>jesdga95/basalt</code></a> (MIT). <strong>What this repository adds</strong> is a standalone, OSI-licensed, zero-build Python toolkit bundling independent written reference documentation (<code>FORMAT.md</code>), a bit-exact 36-type CPU decoder, the <code>skalith-verify</code> pack auditor, conformance vectors, and an evaluation adapter (no GPU quantizer included).
-            </div>
+            <p>
+              Zero-build Python toolkit in this repository (CPU-only, no GPU quantizer included) for auditing packs and building compatible tooling:
+            </p>
             <ul class="clean-list">
-              <li><strong>Audit any <code>.basalt</code> <code>PAIR1 v8</code> pack on CPU (no GPU needed):</strong> Run <code>skalith-verify model.basalt --check-sha256 --check-release-meta</code> to verify structure, all 36 type IDs, finite <code>suh</code>/<code>svh</code> scales, SHA-256 digests, and metadata before deploying.</li>
+              <li><strong>Audit any <code>.basalt</code> <code>PAIR1 v8</code> pack on CPU:</strong> Run <code>skalith-verify model.basalt --check-sha256 --check-release-meta</code> to verify structure, all 36 type IDs, finite <code>suh</code>/<code>svh</code> scales, SHA-256 digests, and metadata before deploying.</li>
               <li><strong>Decode &amp; build custom encoders, decoders, or tooling:</strong> Use <code>FORMAT.md</code>, <code>skalith.dequant</code>, <code>BasaltPackReader</code>, and <code>vectors/</code> (pure Python + NumPy) to reconstruct exact reference weights, verify bit parity, or integrate eval harnesses.</li>
               <li><strong>Guardrails when building or deploying sub-4-bit packs:</strong>
                 <ol style="margin:6px 0 0; padding-left:18px;">
@@ -169,6 +169,10 @@
             </ul>
           </div>
         </div>
+
+        <p class="scope-attribution">
+          <strong>Format origin &amp; toolkit attribution:</strong> The core <code>PAIR1</code> tensor encoding originates from <code>beamster</code> (<a href="https://github.com/beamivalice/sushi" target="_blank" rel="noopener"><code>beamivalice/sushi</code></a>, MIT), building on <a href="https://github.com/turboderp-org/exllamav3" target="_blank" rel="noopener"><code>turboderp-org/exllamav3</code></a> (MIT); the <code>.basalt</code> container and Sub-24/<code>W18</code> extensions originate from <a href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener"><code>jesdga95/basalt</code></a> (MIT). This repository adds an independent, OSI-licensed (<code>Apache-2.0 OR MIT</code> / <code>CC BY 4.0</code>) reference documentation, 36-type CPU decoder, pack verifier, conformance vectors, and evaluation adapter.
+        </p>
       </div>
     </section>
 
