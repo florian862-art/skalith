@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Basalt Engine, CUDA / CPU Kernel & Runtime Bugs
+    url: https://github.com/jesdga95/basalt/issues
+    about: Please report Basalt runtime, driver, CUDA/CPU kernel, or Basalt Desktop issues upstream in jesdga95/basalt.
+  - name: Download Published Model Packs (HuggingFace)
+    url: https://huggingface.co/florian862-art
+    about: Browse and download published .basalt PAIR1 v8 model packs on HuggingFace (questions & feedback about packs are welcome right here in Skalith Issues).
