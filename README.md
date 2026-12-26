@@ -35,7 +35,7 @@
 
 ### What You Get
 - **Clean scaling from Consumer PC to Team Server:** Runs 30B–35B models on **consumer PCs** (6–16 GB GPUs with consumer RAM footprint), scales up through **24 GB GPUs & DGX Spark**, and powers **SOHO & small/medium team AI servers** (e.g. RTX PRO servers running 763B DeepSeek for shared team workloads).
-- **Stronger quality than heavier 4-bit formats:** Cuts dense 30B error by **−28.2%** vs. official 4-bit (`NVFP4`) at smaller size, and reduces sub-2-bit MoE error by **1.94×**.
+- **Stronger quality than heavier 4-bit formats:** Achieves **−28% lower BF16 KLD** than official 4-bit (`QAD-NVFP4`) on dense 30B in 2.7 GiB less VRAM, and **1.9× lower sub-2-bit MoE KLD** at equal byte size.
 - **Zero black-box trust:** Verify any `.basalt` `PAIR1 v8` pack bit-for-bit on a plain CPU (`skalith-verify`) — no GPU or CUDA build required.
 - **Engine-agnostic tensor standard:** [`FORMAT.md`](FORMAT.md) separates **Part I (pure tensor math)** from **Part II (`.basalt` container layout)** so independent engines can share exact tensor compatibility while keeping containers and runtimes autonomous.
 

@@ -6,27 +6,27 @@ window.__SKALITH_BENCHMARKS__ = {
   "hero_kpis": [
     {
       "id": "dense_kld",
-      "value": "-28.2%",
+      "value": "\u221228% KLD",
       "label": "Lower Error vs. Official 4-Bit",
-      "detail": "Muse-Glimmer-1.5-30B (3.50bpw, 11.93 GiB) beats Meta's official QAD-NVFP4 (14.60 GiB) across 6/6 domains \u2014 smaller and more accurate."
+      "detail": "Muse-Glimmer-1.5-30B (3.5bpw, 11.9 GiB) achieves lower BF16 KLD than Meta's official QAD-NVFP4 (14.6 GiB) across 6/6 domains in 2.7 GiB less VRAM."
     },
     {
       "id": "dense_12_16gb",
-      "value": "12\u201316 GB",
+      "value": "12\u201316 GB VRAM",
       "label": "30B Dense on Consumer GPUs",
-      "detail": "Muse-Glimmer 30B runs cleanly on 12 GB GPUs (2.50bpw) and delivers flagship quality on 16 GB (3.00\u20133.50bpw, up to 572 t/s with DFlash-2)."
+      "detail": "Muse-Glimmer 30B runs cleanly on 12 GB GPUs (2.5bpw) and delivers flagship quality on 16 GB (3.0\u20133.5bpw, up to 572 t/s with DFlash-2)."
     },
     {
       "id": "qwen4_consumer",
-      "value": "6\u201316 GB",
+      "value": "6\u201316 GB VRAM",
       "label": "Qwen4-35B on Consumer PCs",
-      "detail": "Scales from 6\u20138 GB entry GPUs to full-VRAM 16 GB builds (26.55 GiB total disk vs. 50.94 GB uncompressed) \u2014 built to fit 32 GB RAM PCs."
+      "detail": "Scales from 6\u20138 GB entry GPUs to full-VRAM 16 GB builds (26.6 GiB total disk vs. 50.9 GB uncompressed) \u2014 built to fit 32 GB RAM PCs."
     },
     {
       "id": "deepseek_scale",
-      "value": "1.94\u00d7 Better",
-      "label": "763B DeepSeek \u00b7 DGX Spark & SOHO",
-      "detail": "1.94\u00d7 lower sub-2-bit error vs. EXL3 at equal size \u2014 scaling from dedicated DGX Spark dev builds up to 3.25bpw SOHO/team AI servers."
+      "value": "1.9\u00d7 Lower KLD",
+      "label": "Sub-2-Bit 763B \u00b7 DGX Spark & SOHO",
+      "detail": "Byte-matched at 109.4 GiB on DeepSeek-V4.1-Flash-1214 (1.55bpw PAIR1 vs. 1.55bpw EXL3 baseline) \u2014 scaling from DGX Spark up to 3.25bpw team servers."
     }
   ],
   "dense_muse_glimmer": {
