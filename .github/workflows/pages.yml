@@ -1,14 +1,13 @@
 name: Deploy GitHub Pages
 
 on:
-  # Trigger manually once GitHub Pages is enabled (uncomment push trigger when repository is public)
   workflow_dispatch:
-  # push:
-  #   branches: [main]
-  #   paths:
-  #     - "site/**"
-  #     - "assets/**"
-  #     - ".github/workflows/pages.yml"
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "assets/**"
+      - ".github/workflows/pages.yml"
 
 permissions:
   contents: read
