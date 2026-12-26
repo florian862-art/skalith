@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/skalith-banner.svg" alt="Skalith — PAIR1 v8 Trellis Codec, Specification & Verifier" width="460">
+  <img src="assets/skalith-banner.svg" alt="Skalith — Sub-4-Bit Trellis · PAIR1 v8 Spec, Packs & Verifier" width="460">
 </p>
 
 <p align="center">
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <strong>High-Quality Sub-4-Bit Trellis Quantization &amp; Open <code>PAIR1 v8</code> Standard · Reference Decoder · Pack Verifier</strong>
+  <strong>High-Quality Sub-4-Bit Model Packs · <code>.basalt</code> <code>PAIR1 v8</code> Specification · CPU Reference Decoder &amp; Verifier</strong>
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
 
 **The problem:** Frontier AI models usually demand expensive datacenter GPUs. Typical 2–3-bit quants shrink them onto local hardware, but quality breaks down — causing coding errors, broken tool calls, and endless repetition loops.
 
-**The solution:** **Skalith** (*scale* + *lithos*) is a high-quality sub-4-bit trellis quantization initiative built around the open **`PAIR1 v8`** format (`1.000–4.000 bpw`, 36 normative types; published packs on HuggingFace use the **`STQ`** naming convention for `PAIR1 v8`). It scales 30B–763B models cleanly from **consumer PCs** to **SOHO and small/medium team AI servers**, while this repository provides the normative format specification, bit-exact CPU reference decoder, and `.basalt` pack verifier.
+**The solution:** Built around the open **`PAIR1`** (`STQ`) trellis weight encoding originated by **`beamster`** ([`beamivalice/sushi`](https://github.com/beamivalice/sushi), MIT) on top of [`ExLlamaV3`](https://github.com/turboderp-org/exllamav3)'s `H_128` trellis framing, **Skalith** (*scale* + *lithos*) focuses on rigorously verified **`.basalt` `PAIR1 v8`** sub-4-bit model packs (`1.000–4.000 bpw`, 36 normative types) scaling from **consumer PCs** to **SOHO and small/medium team AI servers**, alongside this repository's clean-room specification, bit-exact CPU reference decoder, and pack integrity verifier.
 
 ### What You Get
 - **Clean scaling from Consumer PC to Team Server:** Runs 30B–35B models on **consumer PCs** (6–16 GB GPUs with consumer RAM footprint), scales up through **24 GB GPUs & DGX Spark**, and powers **SOHO & small/medium team AI servers** (e.g. RTX PRO servers running 763B DeepSeek for shared team workloads).
