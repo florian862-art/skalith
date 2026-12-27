@@ -69,6 +69,24 @@
           <a class="btn" href="https://github.com/florian862-art/skalith/blob/main/FORMAT.md" target="_blank" rel="noopener">Read FORMAT.md</a>
         </div>
         <div id="hero-kpis" class="kpi-grid" aria-live="polite"></div>
+
+        <div class="hero-qm-strip" aria-label="Official QuantMark Leaderboard Highlights">
+          <div class="hero-qm-head">
+            <div class="hero-qm-title">
+              <span class="badge badge-prod">Live on QuantMark</span>
+              <strong>Top-Ranked Across Formats — in Smaller Footprints</strong>
+            </div>
+            <div class="qm-actions">
+              <a class="qm-btn-sm" href="#benchmarks">Compare Charts ↓</a>
+              <a class="qm-btn-sm qm-btn-live" href="https://kindlingai.github.io/quantmark/" target="_blank" rel="noopener">Official Board ↗</a>
+            </div>
+          </div>
+          <ul class="hero-qm-bullets">
+            <li><span class="hero-qm-rank rank-ember">#1 / 27 &amp; #1 / 11</span> <strong>DeepSeek-V4.1</strong> — 16–19 GiB less VRAM &amp; 0 GiB RAM Direct-I/O Engram</li>
+            <li><span class="hero-qm-rank rank-cyan">#1 / 52</span> <strong>Qwen4-35B-A3B</strong> (≤ 14.5 GiB) — 7–8 GiB smaller disk (26.6 GiB · 32 GB PC fit)</li>
+            <li><span class="hero-qm-rank rank-green">#2 / 26 (+DF2) · #1 text</span> <strong>Muse-Glimmer 30B</strong> — 1.4 GiB smaller text + bundled DFlash-2</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -226,7 +244,7 @@
           </div>
           <div class="card">
             <h3>4. Independent Audit &amp; Cross-Format Reference</h3>
-            <p>Every pack can be audited locally on CPU with <code>skalith-verify</code> (structure, finite <code>suh</code>/<code>svh</code> scales, SHA-256, metadata). Community reports are listed separately, and standardized cross-format <strong>QuantMark</strong> scorecards (KLD, Top-1, domain splits across GGUF, EXL3, NVFP4 &amp; <code>PAIR1</code>) will follow shortly via our included OSI-licensed adapter (<code>skalith/quantmark_adapter.py</code>).</p>
+            <p>Every pack can be audited locally on CPU with <code>skalith-verify</code> (structure, finite <code>suh</code>/<code>svh</code> scales, SHA-256, metadata). Community reports are listed separately, and all 7 signed flagship dense &amp; MoE packs are <strong>live on the official <a href="https://kindlingai.github.io/quantmark/" target="_blank" rel="noopener">QuantMark Leaderboard</a></strong> (merged <a href="https://github.com/kindlingai/quantmark/pull/46" target="_blank" rel="noopener"><code>kindlingai/quantmark#46</code></a>) with peer comparisons below.</p>
           </div>
         </div>
       </div>
@@ -242,18 +260,16 @@
         </div>
 
         <div class="tabs" role="tablist">
-          <button class="tab-btn active" data-tab="dense" role="tab">Muse-Glimmer 1.5 (Dense)</button>
+          <button class="tab-btn active" data-tab="quantmark" role="tab">QuantMark (Cross-Format)</button>
+          <button class="tab-btn" data-tab="dense" role="tab">Muse-Glimmer 1.5 (Dense)</button>
           <button class="tab-btn" data-tab="qwen4" role="tab">Qwen4-35B-A3B (MoE &amp; 32 GB Fit)</button>
           <button class="tab-btn" data-tab="deepseek" role="tab">DeepSeek-V4.1-Flash (763B MoE)</button>
         </div>
 
-        <div id="tab-dense" class="tab-panel active"></div>
+        <div id="tab-quantmark" class="tab-panel active"></div>
+        <div id="tab-dense" class="tab-panel"></div>
         <div id="tab-qwen4" class="tab-panel"></div>
         <div id="tab-deepseek" class="tab-panel"></div>
-
-        <p style="margin:16px 0 0; color:var(--text-muted); font-size:0.86rem;">
-          <strong>Cross-format QuantMark scorecards:</strong> Standardized cross-format <strong>QuantMark</strong> results (comparable side-by-side with GGUF, EXL3, and NVFP4) for our flagship packs will be added here shortly; the OSI-licensed reference adapter (<code>skalith/quantmark_adapter.py</code>) is already included in the repository.
-        </p>
 
         <div style="margin-top:26px;">
           <h3 style="margin:0 0 10px; font-size:1.02rem;">Independent Community Hardware Reports</h3>
@@ -372,11 +388,11 @@
           </div>
           <div class="card">
             <h3>Overflow-Safe FP16 Block-MMA</h3>
-            <p>Per-128-block power-of-two scaling bounds partial dot products safely below FP16 max with <code>STACK:0 LOCAL:0</code> register hygiene — matching reference BF16 within <code>+0.000019</code> decode KLD and beating NVFP4 by 16–30% at <code>T=64</code>.</p>
+            <p>Per-128-block power-of-two scaling bounds partial dot products safely below FP16 max with zero GPU register spills — matching reference BF16 within <code>+0.000019</code> decode KLD and beating NVFP4 by 16–30% at <strong>Batch-64</strong>.</p>
           </div>
           <div class="card">
             <h3>Per-Expert VRAM Slot Sizing</h3>
-            <p>Eliminates uniform-slot padding in mixed-bitrate v8 MoE packs (<code>PR #4462</code>), cutting expert cache VRAM waste by <strong>−26.8%</strong> and fitting more hot experts on 8–16 GB cards.</p>
+            <p>Eliminates uniform-slot padding in mixed-bitrate v8 MoE packs, cutting expert cache VRAM waste by <strong>−26.8%</strong> and fitting more hot experts on 8–16 GB cards.</p>
           </div>
           <div class="card">
             <h3>Bit-Exact Multi-ISA CPU Kernels</h3>
@@ -430,9 +446,9 @@
 
           <div class="tradeoff-card">
             <div class="tradeoff-con">Trade-off 2 · Hardware NVFP4 Speed Edge When VRAM Is Abundant</div>
-            <p>On 24–32 GB Blackwell GPUs with ample free VRAM, native hardware <code>NVFP4</code> keeps a modest raw cold-prefill and decode edge (~6–13% on Qwen4 <code>4.000bpw</code> before <code>PR #4468</code>).</p>
+            <p>On 24–32 GB Blackwell GPUs with ample free VRAM, native hardware <code>NVFP4</code> keeps a modest raw cold-prefill and decode edge (~6–13% on Qwen4 <code>4.000bpw</code> vs. earlier FP16 prefill).</p>
             <div class="tradeoff-pro">Why Advantages Win</div>
-            <p><code>NVFP4</code> is locked at <code>~4.5 bpw</code> and cannot scale down to 16 / 12 / 8 / 6 GB GPUs. <code>PAIR1 v8</code> scales smoothly from <code>1.000</code> to <code>4.000 bpw</code>, saves <code>1.7–5+ GiB</code> VRAM, beats Meta QAD-NVFP4 in <strong>6/6 domains (−28.2% KLD)</strong> on dense Muse-Glimmer, and runs <strong>16–30% faster</strong> at <code>T=64</code> batching.</p>
+            <p><code>NVFP4</code> is locked at <code>~4.5 bpw</code> and cannot scale down to 16 / 12 / 8 / 6 GB GPUs. <code>PAIR1 v8</code> scales smoothly from <code>1.000</code> to <code>4.000 bpw</code>, saves <code>1.7–5+ GiB</code> VRAM, beats Meta QAD-NVFP4 in <strong>6/6 domains (−28.2% KLD)</strong> on dense Muse-Glimmer, and runs <strong>16–30% faster</strong> at <strong>Batch-64</strong>.</p>
           </div>
 
           <div class="tradeoff-card">

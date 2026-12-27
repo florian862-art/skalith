@@ -165,6 +165,92 @@
         <div class="kpi-detail">${esc(k.detail)}</div>
       </div>`).join("");
 
+    // Tab 0: QuantMark Cross-Format Scoreboard (Official Live Leaderboard)
+    const qm = data.quantmark_submissions;
+    if (qm) {
+      const rankCardsHtml = (qm.segment_ranks || []).map((c) => `
+        <div class="qm-rank-card accent-${esc(c.accent || "ember")}">
+          <div class="qm-rank-pills">
+            ${c.badges.map((b) => `<span class="qm-rank-pill">${esc(b)}</span>`).join("")}
+          </div>
+          <div class="qm-rank-title">${esc(c.model)}</div>
+          <div class="qm-rank-sub">${esc(c.subtitle)}</div>
+          <div class="qm-rank-val">${esc(c.headline)}</div>
+          <div class="qm-rank-pack">${esc(c.pack_line)}</div>
+          <p class="qm-rank-desc">${esc(c.summary)}</p>
+          ${c.advantage ? `<div class="qm-advantage">${esc(c.advantage)}</div>` : ""}
+        </div>`).join("");
+
+      const peerChartsHtml = (qm.peer_charts || []).map((ch) => `
+        <div class="card">
+          <h3>${esc(ch.title)}</h3>
+          <p>${esc(ch.subtitle)}</p>
+          ${ch.arms.map((a) =>
+            barRow(
+              `${a.rank} · ${a.name}`,
+              `${a.kl.toFixed(5)} KL · ${a.fid.toFixed(1)}% · ${a.vram_gib.toFixed(a.vram_gib >= 50 ? 1 : 2)} GiB`,
+              (a.kl / ch.max_kl) * 100,
+              a.style,
+              a.note
+            )
+          ).join("")}
+        </div>`).join("");
+
+      document.getElementById("tab-quantmark").innerHTML = `
+        <div class="card qm-banner">
+          <div class="qm-banner-head">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <h3 style="margin:0;">Official QuantMark Cross-Format Leaderboard</h3>
+              <span class="badge badge-prod">Live · ${esc(qm.total_board_arms)} Arms</span>
+            </div>
+            <div class="qm-actions">
+              <a class="qm-btn-sm qm-btn-live" href="${esc(qm.leaderboard_url)}" target="_blank" rel="noopener">Open Official QuantMark Board ↗</a>
+              <a class="qm-btn-sm" href="${esc(qm.pr_url)}" target="_blank" rel="noopener">${esc(qm.pr_label)} ↗</a>
+            </div>
+          </div>
+          <p style="margin:0;">${esc(qm.note)}</p>
+        </div>
+
+        <div class="qm-rank-grid">${rankCardsHtml}</div>
+
+        <div class="grid-2" style="margin-bottom:20px;">${peerChartsHtml}</div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <h3>All 7 Live STQ Submissions — Full Signed Metrics</h3>
+          <p>Exact live values published on <a href="${esc(qm.leaderboard_url)}" target="_blank" rel="noopener"><strong>kindlingai.github.io/quantmark</strong></a> (snapshot ${esc(qm.snapshot_date)}). Dense Muse-Glimmer uses <code>full_standard</code> (210 prompts / 228,112 tokens, FP64 exact); MoE packs use <code>fast_core</code> (<code>topk_api_k20</code>).</p>
+          <div class="table-wrap" style="margin-top:10px;">
+            <table>
+              <thead>
+                <tr><th>Model &amp; Live Pack</th><th>Live Segment Rank</th><th>Protocol</th><th>Macro KL</th><th>Fidelity</th><th>Top-1</th><th>VRAM / Disk</th></tr>
+              </thead>
+              <tbody>
+                ${qm.moe_fast_core.map((r) => `
+                  <tr>
+                    <td><strong>${esc(r.family)}</strong><br><span class="mono" style="color:var(--text-muted);">${esc(r.pack)}</span></td>
+                    <td><span class="badge badge-prod">${esc(r.rank_badge)}</span></td>
+                    <td class="mono">fast_core</td>
+                    <td class="mono"><strong>${r.macro_kl.toFixed(5)}</strong></td>
+                    <td class="mono">${r.fidelity_pct.toFixed(2)}%</td>
+                    <td class="mono">${r.top1_pct.toFixed(2)}%</td>
+                    <td class="mono">${r.vram_gib.toFixed(r.vram_gib >= 50 ? 1 : 2)} GiB / ${r.disk_gib.toFixed(1)} GiB</td>
+                  </tr>`).join("")}
+                ${qm.dense_full_standard.map((r) => `
+                  <tr>
+                    <td><strong>Muse-Glimmer-1.5-30B</strong><br><span class="mono" style="color:var(--text-muted);">${esc(r.pack)}</span></td>
+                    <td><span class="badge ${r.rank_badge.startsWith("#") ? "badge-prod" : "badge-watch"}">${esc(r.rank_badge)}</span></td>
+                    <td class="mono">full_standard</td>
+                    <td class="mono"><strong>${r.macro_kl.toFixed(5)}</strong></td>
+                    <td class="mono">${r.fidelity_pct.toFixed(2)}%</td>
+                    <td class="mono">${r.top1_pct.toFixed(2)}%</td>
+                    <td class="mono">${r.text_gib.toFixed(2)} text (${r.vram_df2_gib.toFixed(2)} +DF2) / ${r.disk_gib.toFixed(2)} GiB</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div class="qm-footnote">${esc(qm.methodology_note)}</div>
+        </div>`;
+    }
+
     // Tab 1: Dense Muse-Glimmer
     const mg = data.dense_muse_glimmer;
     const maxKld = Math.max(...mg.quality_comparison.map((x) => x.mean_kld)) * 1.08;
@@ -196,16 +282,17 @@
     document.getElementById("tab-qwen4").innerHTML = `
       <div class="grid-2">
         <div class="card">
-          <h3>Blackwell PAIR1 → MXFP8 Prefill (PR #4468)</h3>
-          <p>ABBA verified on 1× RTX 5070 Ti 16 GB · All 36 W16+W18 types · <code>STACK:0 LOCAL:0</code></p>
+          <h3>Blackwell PAIR1 → MXFP8 Prompt Prefill</h3>
+          <p>ABBA verified on 1× RTX 5070 Ti 16 GB · All 36 W16+W18 types · zero GPU register spills</p>
           ${q4.prefill_abba.map((p) =>
-            barRow(`${p.label} — PAIR1->MXFP8`, `${p.mxfp8_toks.toLocaleString()} t/s (+${p.gain_pct}%)`, (p.mxfp8_toks / 15000) * 100, "cyan", "") +
-            barRow(`${p.label} — origin/main (FP16)`, `${p.main_toks.toLocaleString()} t/s`, (p.main_toks / 15000) * 100, "muted", "")
+            barRow(`${p.label} — PAIR1→MXFP8`, `${p.mxfp8_toks.toLocaleString("en-US")} t/s (+${p.gain_pct}%)`, (p.mxfp8_toks / 15000) * 100, "cyan", "") +
+            barRow(`${p.label} — Previous FP16 Baseline`, `${p.main_toks.toLocaleString("en-US")} t/s`, (p.main_toks / 15000) * 100, "muted", "")
           ).join("")}
           <p style="margin-top:10px;"><strong>Streaming:</strong> ${esc(q4.streaming_gain_pct)}.</p>
-          <h3 style="margin-top:18px;">Per-Expert VRAM Slot Sizing (PR #4462)</h3>
+          <h3 style="margin-top:18px;">Per-Expert VRAM Slot Sizing</h3>
+          <p>Sizes each cached MoE expert slot to its exact compressed bytes instead of worst-case uniform padding (lower is better):</p>
           ${q4.slot_sizing.map((s) =>
-            barRow(`${s.mode}`, `${s.before_gib.toFixed(2)} -> ${s.after_gib.toFixed(2)} GiB (-${s.saved_pct}%)`, (s.after_gib / 14) * 100, "ember", "")
+            barRow(`${s.mode}`, `${s.before_gib.toFixed(2)} → ${s.after_gib.toFixed(2)} GiB (−${s.saved_pct}%)`, (s.after_gib / 14) * 100, "ember", "")
           ).join("")}
         </div>
         <div class="card">

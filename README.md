@@ -123,7 +123,7 @@ KL-divergence (KLD) and speed numbers only mean something when the evaluation pr
 - **Public BF16 Quality Reference:** Dense quality (`Muse-Glimmer-1.5-30B`) is measured against official BF16 logits on the public Basalt 417-conversation suite (**`jesdga/basalt-quality-v2`**, `205,459` assistant tokens across 6 domains). MoE packs (`DeepSeek-V4.1`, `Qwen4`) use byte-matched multi-domain comparisons against BF16 logits with greedy decoding (`T = 0`, loop-breaker off).
 - **Controlled End-to-End Hardware Runs (`ABBA`):** Speed and memory are measured interleaved (**`A → B → B → A`**) on identical hardware (**`1× RTX 5070 Ti 16 GB`**, warm cache, native `jesdga95/basalt` C++/CUDA binaries) — always counting full disk footprint (weights + host tables such as PLE/Engram).
 - **Independent CPU Verification (`skalith-verify`):** Anyone can audit pack structure, type IDs, finite `suh`/`svh` scales, SHA-256 digests, and release metadata locally without a GPU.
-- **Cross-Format Reference (`QuantMark`, Following Shortly):** Standardized cross-format **QuantMark** scorecards (KLD, Top-1, and domain splits directly comparable across GGUF, EXL3, NVFP4, and `PAIR1`) for our flagship packs will follow shortly; the OSI-licensed CPU reference adapter ([`skalith/quantmark_adapter.py`](skalith/quantmark_adapter.py)) is already included in this repository.
+- **Cross-Format Reference (`QuantMark`):** Signed cross-format **QuantMark** submissions across all three flagship families (`Muse-Glimmer-1.5-30B` `full_standard` exact full-vocab; `Qwen4-35B-A3B` & `DeepSeek-V4.1-Flash-1214` `fast_core` `topk_api_k20`) are submitted in [`kindlingai/quantmark#46`](https://github.com/kindlingai/quantmark/pull/46), alongside our OSI-licensed CPU reference adapter ([`skalith/quantmark_adapter.py`](skalith/quantmark_adapter.py)).
 - **Third-Party Reports Separated:** Public community measurements are always listed separately from controlled ABBA runs with user handle and hardware spec.
 
 ---
@@ -136,8 +136,29 @@ KL-divergence (KLD) and speed numbers only mean something when the evaluation pr
 
 > **Interactive Explorer & OS VRAM Guide:** Open [`site/index.html`](site/index.html) locally in any browser (works directly via `file://` or `python3 -m http.server -d site`) or via [GitHub Pages](https://florian862-art.github.io/skalith/) once public. For technical decoder notes and Linux/Windows WDDM VRAM budgets, see [`docs/BASALT_DECODER_AND_SUPPORT.md`](docs/BASALT_DECODER_AND_SUPPORT.md).
 
+### Cross-Format QuantMark Leaderboard — Live ([`kindlingai.github.io/quantmark`](https://kindlingai.github.io/quantmark/) · Merged [`#46`](https://github.com/kindlingai/quantmark/pull/46))
+
+All 7 live HuggingFace STQ packs are merged and published on the official **QuantMark** cross-format leaderboard (**467 total arms**, `2026-12-28`, `format: stq`, FP16 KV cache):
+
+| Model Family | Live Pack | Live Segment Rank | Protocol | Macro KL *(lower better)* | Fidelity | VRAM / Disk |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **DeepSeek-V4.1-Flash-1214** *(MoE)* | `STQ 2.250bpw (Q6_K Engram)` | **#1 / 27** *(≤ 175 GiB)* | `fast_core` *(`topk_api_k20`)* | **`0.04844`** | **`95.27%`** | `152.6` VRAM + `150.2` Engram / `311.1 GiB` |
+| **DeepSeek-V4.1-Flash-1214** *(MoE)* | `STQ 1.750bpw-v2 (Q6_K Engram)` | **#1 / 11** *(≤ 125 GiB)* | `fast_core` *(`topk_api_k20`)* | **`0.08592`** | **`91.77%`** | `120.9` VRAM + `150.2` Engram / `279.5 GiB` |
+| **Qwen4-35B-A3B** *(MoE)* | `STQ 3.000bpw (16GB)` | **#1 / 52** *(≤ 14.5 GiB)* | `fast_core` *(`topk_api_k20`)* | **`0.05961`** | **`94.21%`** | `14.15` VRAM + `10.73` PLE / `26.55 GiB` |
+| **Muse-Glimmer-1.5-30B** *(Dense)* | `STQ 3.50bpw (Attn 4.00, DF2)` | **#2 / 26** *(≤ 14 GiB +DF2)* | `full_standard` *(exact)* | **`0.01780`** | **`98.24%`** | `11.93` text (`13.67` +DF2) / `15.32 GiB` |
+| **Muse-Glimmer-1.5-30B** *(Dense)* | `STQ 3.00bpw (Attn 3.50, DF2)` | `#7 / 26` *(≤ 14 GiB +DF2)* | `full_standard` *(exact)* | **`0.03138`** | **`96.91%`** | `10.47` text (`12.21` +DF2) / `13.86 GiB` |
+| **Muse-Glimmer-1.5-30B** *(Dense)* | `STQ 2.50bpw (Attn 3.00, DF2)` | `12 GB Consumer` | `full_standard` *(exact)* | **`0.06120`** | **`94.06%`** | `9.00` text (`10.75` +DF2) / `12.39 GiB` |
+| **Muse-Glimmer-1.5-30B** *(Dense)* | `STQ 2.00bpw (Attn 2.50, DF2)` | `12 GB +DF2 Entry` | `full_standard` *(exact)* | **`0.12673`** | **`88.10%`** | `7.54` text (`9.28` +DF2) / `10.93 GiB` |
+
+**Real-world advantages beyond raw KL:**
+- **DeepSeek-V4.1-Flash (`#1 / 27` & `#1 / 11`):** `16–19 GiB` less VRAM and `23–49 GiB` smaller disk than `#2–#5` peers (`EXLR8`, `FITQ2`, `EXL3`), plus `0 GiB` host-RAM Direct-I/O `Q6_K` Engram — leaving real KV headroom on 192 GB / 2×96 GB servers.
+- **Qwen4-35B-A3B (`#1 / 52`):** `22–30%` lower KL than `#2–#5` peers while saving `7–8 GiB` total disk (`26.6 GiB` total via `10.73 GiB` `IQ4_NL` PLE) — fitting standard 32 GB RAM PCs with zero SSD thrashing + native Blackwell `PAIR1→MXFP8` prefill.
+- **Muse-Glimmer-1.5-30B (`#2 / 26` incl. DF2 · `#1` at `≤ 12 GiB` text):** Uses only `11.93 GiB` text weights (`1.40 GiB` smaller than `#1 FITQ 1.0 3.80bpw`'s `13.33 GiB` text-only) while bundling the `1.74 GiB` DFlash-2 speculative drafter (`up to 572 t/s` struct). At matched text VRAM (`~11.8–11.9 GiB`), `STQ 3.50bpw` (`0.01780 KL`) achieves **`2.25×` lower KL** than `FITQ 1.0 t3` (`0.04013 KL`) and **`2.30×` lower KL** than Meta's official QAT INT4 (`0.04087 KL`), and frees `+1.40 GiB` extra KV context when run with `--spec 0`.
+
+> *Protocol transparency:* On Muse-Glimmer-1.5-30B, STQ and all peers use identical `exact_full_vocab` FP64 scoring (210 prompts / 228,112 tokens; bundled DFlash-2 `+1.74 GiB` is included in STQ's GPU VRAM per QuantMark convention, giving `#1` at `≤ 12 GiB` text-only). On DeepSeek-V4.1 and Qwen4, STQ uses QuantMark's `fast_core` (`topk_api_k20`, 98.2–98.8% top-20 mass coverage) protocol while most listed peers use `exact_full_vocab`.
+
 ### Next Open Steps
-1. **Standardized cross-format benchmarks (`QuantMark`):** Publish reproducible QuantMark scorecards for flagship dense & MoE packs (`Qwen4-35B-A3B`, `Muse-Glimmer-1.5-30B`, `DeepSeek-V4.1-Flash-1214`) using our OSI-licensed reference adapter.
+1. **QuantMark `Verified` (`dequant_ref_only`) adapter:** Follow merged [`kindlingai/quantmark#46`](https://github.com/kindlingai/quantmark/pull/46) with a `BasaltPair1Adapter` PR using `skalith` so `.basalt` `PAIR1 v8` packs can be independently reproduced on QuantMark infrastructure.
 2. **Pack coverage & refinements:** Continue expanding active model coverage and releasing updated tiers as measurable quality and efficiency gains justify new builds.
 3. **Open tensor-standard maintenance:** Keep `FORMAT.md` Part I clean and engine-agnostic for any compliant decoder implementation.
 
@@ -148,7 +169,7 @@ KL-divergence (KLD) and speed numbers only mean something when the evaluation pr
 | Trade-off | Reality & Why the Advantages Win |
 | :--- | :--- |
 | **Dedicated runtime vs. GGUF** | Needs native trellis decoders (`jesdga95/basalt`) instead of `llama.cpp`. That enables **94–98% Blackwell SOL**, `10.73 GiB` PLE, and `0 GiB` Direct-I/O Engram. **Rule of thumb:** GGUF for ≥4-bit portability; `PAIR1 v8` for sub-4-bit quality & speed. |
-| **NVFP4 speed with spare VRAM** | On 24–32 GB GPUs with free VRAM, native `NVFP4` is ~6–13% faster on Qwen4 `4.000bpw` before `PR #4468`. But `NVFP4` stops at `~4.5 bpw`, while `PAIR1 v8` scales from 6–16 GB consumer GPUs to SOHO servers, cuts dense KLD by **−28.2%**, and runs **16–30% faster at Batch-64**. |
+| **NVFP4 speed with spare VRAM** | On 24–32 GB GPUs with free VRAM, native `NVFP4` is ~6–13% faster on Qwen4 `4.000bpw` vs. earlier FP16 prefill. But `NVFP4` stops at `~4.5 bpw`, while `PAIR1 v8` scales from 6–16 GB consumer GPUs to SOHO servers, cuts dense KLD by **−28.2%**, and runs **16–30% faster at Batch-64**. |
 | **Offline encode time & `128`-alignment** | Trellis quantization takes longer offline and requires multiples of `128`. Paid **once** offline for up to **1.94× lower sub-2-bit KLD** and zero runtime tax; non-128 tensors stay lossless in BF16/MXFP8. |
 | **Windows WDDM & heavy CPU spill** | Windows reserves ~1.5–2.0 GiB extra VRAM vs. Linux headless, and 8-core CPUs struggle under 30+ GiB SSD spill. Picking the right tier via our [OS VRAM matrix](docs/BASALT_DECODER_AND_SUPPORT.md#3-os-aware-vram--context-matrix) keeps 95–100% residency and beats GGUF by **15–34%**. |
 

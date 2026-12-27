@@ -8,7 +8,7 @@ All 36 normative `PAIR1 v8` types are natively decoded in **[`jesdga95/basalt`](
 
 1. **`PAIR1 -> MXFP8` Blackwell (`sm_120`) Tensor Core Prefill (`PR #4461`, `PR #4468`):**
    - Dequantizes all 36 `W16 + Sub-24 + W18` types directly into OCP `MXFP8` microscaling blocks (`mxf8f6f4`, FP32 accumulation) without forcing lossy `A8` INT8 activation quantization.
-   - Verified on `1× RTX 5070 Ti 16 GB`: **`+20.2% to +28.3%`** faster prefill on `Qwen4-35B-A3B` (`pp2048: 4,369 -> 5,605 t/s`, `pp16384: 11,051 -> 13,564 t/s`, `2.500bpw-8GB` streaming `+21.9–25.6%`) with `STACK:0 LOCAL:0`, `0` compute-sanitizer errors, and bit-exact decode.
+   - Verified on `1× RTX 5070 Ti 16 GB`: **`+20.2% to +28.3%`** faster prompt prefill on `Qwen4-35B-A3B` (`2K-token prompt / pp2048: 4,369 -> 5,605 t/s`, `16K-token prompt / pp16384: 11,051 -> 13,564 t/s`, `2.500bpw-8GB` streaming `+21.9–25.6%`) with zero GPU register spills (`STACK:0 LOCAL:0`), `0` compute-sanitizer errors, and bit-exact decode.
 2. **Overflow-Safe `FP16 -> FP16` Block-MMA Decode (`PR #3637`):**
    - Per-128-block power-of-two activation scaling caps `amax <= 64`, guaranteeing `128 * 64 * 4 = 32,768 < 65,504` (strictly overflow-proof for FP16-accumulate MMA) while keeping decode fidelity within **`+0.000019` KLD** of FP32 reference.
    - On dense `Muse-Glimmer-1.5-30B` (`3.00-v2`, `1× 16 GB`), reaches **`159.4` conv / `572.6` struct / `120.5` prose tok/s** (`--spec 16`), **`60.0 tok/s`** (`--spec 0`), and **`639.2 tok/s`** at Batch-64 (`+16–30%` faster than NVFP4, 100% batch-identical).

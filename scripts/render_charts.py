@@ -96,20 +96,20 @@ def render_kpi_overview(data: dict) -> str:
   <!-- Panel 2: Blackwell Prefill & Slot Sizing -->
   <g transform="translate(492, 76)">
     <rect width="444" height="184" rx="10" fill="#131923" stroke="#222C3D"/>
-    <text x="18" y="28" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" fill="#E6EDF6">2. Blackwell Prefill — Qwen4 (PR #4468)</text>
+    <text x="18" y="28" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" fill="#E6EDF6">2. Blackwell Prompt Prefill — Qwen4</text>
     <rect x="334" y="12" width="94" height="24" rx="7" fill="#122633" stroke="#38BDF8" stroke-opacity="0.45"/>
     <text x="381" y="28" text-anchor="middle" font-family="{FONT_MONO}" font-size="12" font-weight="700" fill="#38BDF8">+28.3%</text>
-    <text x="18" y="47" font-family="{FONT_SANS}" font-size="10.5" font-weight="500" fill="#7B879B">PAIR1 -&gt; MXFP8 vs. origin/main · 1x RTX 5070 Ti (higher is better)</text>
+    <text x="18" y="47" font-family="{FONT_SANS}" font-size="10.5" font-weight="500" fill="#7B879B">PAIR1 -&gt; MXFP8 vs. FP16 Baseline · 1x RTX 5070 Ti (higher is better)</text>
 
-    <text x="18" y="78" font-family="{FONT_SANS}" font-size="11.5" font-weight="600" fill="#C8D3E3">pp16384 · PAIR1 -&gt; MXFP8</text>
+    <text x="18" y="78" font-family="{FONT_SANS}" font-size="11.5" font-weight="600" fill="#C8D3E3">16K-Token Prompt · PAIR1 -&gt; MXFP8</text>
     <rect x="18" y="85" width="{w_p2_a:.1f}" height="19" rx="5" fill="url(#teal)"/>
     <text x="{26 + w_p2_a:.1f}" y="99" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="#F3F6FA">{pp16_new:,} t/s (+22.7%)</text>
 
-    <text x="18" y="122" font-family="{FONT_SANS}" font-size="11.5" font-weight="600" fill="#C8D3E3">pp16384 · origin/main (FP16)</text>
+    <text x="18" y="122" font-family="{FONT_SANS}" font-size="11.5" font-weight="600" fill="#C8D3E3">16K-Token Prompt · FP16 Baseline</text>
     <rect x="18" y="129" width="{w_p2_b:.1f}" height="19" rx="5" fill="#3B475C"/>
     <text x="{26 + w_p2_b:.1f}" y="143" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="#C8D3E3">{pp16_base:,} t/s</text>
 
-    <text x="18" y="169" font-family="{FONT_SANS}" font-size="10.2" font-weight="500" fill="#8E9BB0">pp2048: {pp2_base:,} -&gt; {pp2_new:,} t/s (+28.3%) · Slot sizing (#4462): -26.8% VRAM waste</text>
+    <text x="18" y="169" font-family="{FONT_SANS}" font-size="10.2" font-weight="500" fill="#8E9BB0">2K-Token Prompt: {pp2_base:,} -&gt; {pp2_new:,} t/s (+28.3%) · Per-expert slots: -26.8% VRAM waste</text>
   </g>
 
   <!-- Panel 3: Real 32 GB PC System Footprint -->
@@ -216,7 +216,7 @@ def render_pair1_pipeline() -> str:
     <text x="14" y="120" font-family="{FONT_SANS}" font-size="11" font-weight="500" fill="#CBD5E1">• Bit-exact AVX2 / AVX-512 / NEON</text>
     <text x="14" y="142" font-family="{FONT_SANS}" font-size="11" font-weight="500" fill="#CBD5E1">• 3-tier VRAM-&gt;RAM-&gt;NVMe + Direct-I/O</text>
     <line x1="14" y1="160" x2="268" y2="160" stroke="#242E3F" stroke-width="1"/>
-    <text x="14" y="180" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" fill="#7DD3FC">STACK:0 LOCAL:0 · 94–98% SOL</text>
+    <text x="14" y="180" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" fill="#7DD3FC">0 Register Spills · 94–98% SOL</text>
   </g>
 </svg>
 """

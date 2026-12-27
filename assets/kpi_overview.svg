@@ -42,20 +42,20 @@
   <!-- Panel 2: Blackwell Prefill & Slot Sizing -->
   <g transform="translate(492, 76)">
     <rect width="444" height="184" rx="10" fill="#131923" stroke="#222C3D"/>
-    <text x="18" y="28" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="700" fill="#E6EDF6">2. Blackwell Prefill — Qwen4 (PR #4468)</text>
+    <text x="18" y="28" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="700" fill="#E6EDF6">2. Blackwell Prompt Prefill — Qwen4</text>
     <rect x="334" y="12" width="94" height="24" rx="7" fill="#122633" stroke="#38BDF8" stroke-opacity="0.45"/>
     <text x="381" y="28" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="700" fill="#38BDF8">+28.3%</text>
-    <text x="18" y="47" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="500" fill="#7B879B">PAIR1 -&gt; MXFP8 vs. origin/main · 1x RTX 5070 Ti (higher is better)</text>
+    <text x="18" y="47" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="500" fill="#7B879B">PAIR1 -&gt; MXFP8 vs. FP16 Baseline · 1x RTX 5070 Ti (higher is better)</text>
 
-    <text x="18" y="78" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="600" fill="#C8D3E3">pp16384 · PAIR1 -&gt; MXFP8</text>
+    <text x="18" y="78" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="600" fill="#C8D3E3">16K-Token Prompt · PAIR1 -&gt; MXFP8</text>
     <rect x="18" y="85" width="194.4" height="19" rx="5" fill="url(#teal)"/>
     <text x="220.4" y="99" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#F3F6FA">13,564 t/s (+22.7%)</text>
 
-    <text x="18" y="122" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="600" fill="#C8D3E3">pp16384 · origin/main (FP16)</text>
+    <text x="18" y="122" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="600" fill="#C8D3E3">16K-Token Prompt · FP16 Baseline</text>
     <rect x="18" y="129" width="158.4" height="19" rx="5" fill="#3B475C"/>
     <text x="184.4" y="143" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#C8D3E3">11,051 t/s</text>
 
-    <text x="18" y="169" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'DejaVu Sans', sans-serif" font-size="10.2" font-weight="500" fill="#8E9BB0">pp2048: 4,369 -&gt; 5,605 t/s (+28.3%) · Slot sizing (#4462): -26.8% VRAM waste</text>
+    <text x="18" y="169" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'DejaVu Sans', sans-serif" font-size="10.2" font-weight="500" fill="#8E9BB0">2K-Token Prompt: 4,369 -&gt; 5,605 t/s (+28.3%) · Per-expert slots: -26.8% VRAM waste</text>
   </g>
 
   <!-- Panel 3: Real 32 GB PC System Footprint -->
