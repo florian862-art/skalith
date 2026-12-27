@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "hardware_note": "Primary ABBA benchmarks measured on 1x RTX 5070 Ti 16 GB (Blackwell sm_120) unless noted otherwise.",
   "hero_kpis": [
     {
@@ -194,10 +194,10 @@
     {
       "model": "DeepSeek-V4.1-Flash-1214 · DGX Spark",
       "license": "MIT",
-      "segment": "Compact AI Dev Appliance (DGX Spark 128 GB UMA & 96–128 GB RAM)",
-      "variants": "1.550bpw Core (109.4 GiB active, experimental)",
-      "engines": "Basalt (DGX Spark)",
-      "status": "Experimental",
+      "segment": "Compact AI Dev Appliance (DGX Spark 128 GB UMA & 96–128 GB RAM PCs)",
+      "variants": "1.550bpw Core (109.4 GiB active, English & Coding specialty)",
+      "engines": "Basalt (main)",
+      "status": "Available",
       "url": "https://huggingface.co/florian862-art/DGX-Spark-DeepSeek-V4.1-1214-STQ-Exp"
     },
     {
@@ -221,10 +221,10 @@
     {
       "model": "ERNIE-5.5-Flash-Preview (MoE)",
       "license": "Apache-2.0",
-      "segment": "Workstation / Team Server (128–192 GB RAM, Preview)",
-      "variants": "2.750bpw-v2",
-      "engines": "Basalt (PR #2335)",
-      "status": "Preview",
+      "segment": "Workstation / Team Server (128–192 GB RAM + ≥16 GB GPU)",
+      "variants": "2.750bpw-v2 (108.5 GiB active, DSpark)",
+      "engines": "Basalt (main)",
+      "status": "Available",
       "url": "https://huggingface.co/florian862-art/ERNIE-5.5-Flash-Preview-STQ-Basalt"
     }
   ],

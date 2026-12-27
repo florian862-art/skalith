@@ -31,10 +31,10 @@ Published `PAIR1 v8` (`STQ` `.basalt`) packs built and tested for upstream **[`j
 | **Qwen4-35B-A3B** *(MoE)* | `Apache-2.0` | Consumer PC *(6–16 GB GPU, consumer RAM)* → 24 GB Prosumer | `2.000bpw-6GB-8GB` · `2.500bpw-8GB` · `2.750bpw-12GB` · `3.000bpw-16GB` · `4.000bpw-24GB` | `Basalt` |
 | **Muse-Glimmer-1.5-30B** *(Dense)* | `Apache-2.0` *(+ Usage Policy)* | Consumer PC *(12–16 GB GPU)* → 24 GB+ Dev / Workstation | `2.00bpw-Attn2.50` · `2.50bpw-Attn3.00` · `3.00bpw-Attn3.50` · `3.50bpw-Attn4.00` | `Basalt` |
 | **Hy4.1-flash** *(MoE, Vision + DFly2.1)* | `Tencent Hy v1.0` | Workstation / Team Server *(64–96 GB RAM or 96 GB GPU)* | `3.000bpw` · `3.500bpw` · `4.000bpw` *(60.9–78.2 GiB active)* | `Basalt` *(`main`)* |
-| **DeepSeek-V4.1-Flash-1214 · DGX Spark** | `MIT` | Compact AI Dev Appliance *(DGX Spark `128 GB` UMA & `96–128 GB` RAM)* | `1.550bpw Core` *(109.4 GiB active, experimental)* | `Basalt` *(DGX Spark)* |
+| **DeepSeek-V4.1-Flash-1214 · DGX Spark** | `MIT` | Compact AI Dev Appliance *(DGX Spark `128 GB` UMA & `96–128 GB` RAM PCs)* | `1.550bpw Core` *(109.4 GiB active, English & Coding specialty)* | `Basalt` *(`main`)* |
 | **DeepSeek-V4.1-Flash-1214** *(763B MoE)* | `MIT` | SOHO & Small/Medium Team AI Servers *(e.g. RTX PRO / Multi-GPU)* | `1.750bpw-v2` · `2.250bpw` · `2.750bpw` · `3.250bpw` | `Basalt` |
 | **Hy4-flash** *(MoE)* | `Tencent Hy v1.0` | Workstation / Team Server | `4.000bpw-v2` | `Basalt` *(`main`)* |
-| **ERNIE-5.5-Flash-Preview** *(Preview)* | `Apache-2.0` | Workstation / Team Server *(128–192 GB RAM, Preview)* | `2.750bpw-v2` | `Basalt` *(`PR #2335`)* |
+| **ERNIE-5.5-Flash-Preview** *(MoE)* | `Apache-2.0` | Workstation / Team Server *(128–192 GB RAM + ≥16 GB GPU)* | `2.750bpw-v2` *(108.5 GiB active, DSpark)* | `Basalt` *(`main`)* |
 
 > **Note on downstream forks:** Independent forks such as [`KurrynDev13/Basalt-Ada`](https://github.com/KurrynDev13/Basalt-Ada) (RTX 40-series / Ada Lovelace) inherit upstream Basalt's `PAIR1 W16` MoE and dense decoders. Our primary focus and testing target upstream `jesdga95/basalt`.
 
