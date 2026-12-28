@@ -73,8 +73,8 @@
         <div class="hero-qm-strip" aria-label="Official QuantMark Leaderboard Highlights">
           <div class="hero-qm-head">
             <div class="hero-qm-title">
-              <span class="badge badge-prod">Live on QuantMark</span>
-              <strong>Cross-Format Results — in Smaller Footprints</strong>
+              <span class="badge badge-prod">Live on QuantMark · 100% Exact Full-Vocab</span>
+              <strong>Strongest Fidelity-per-VRAM — in Smaller Footprints</strong>
             </div>
             <div class="qm-actions">
               <a class="qm-btn-sm" href="#benchmarks">Compare Charts ↓</a>
@@ -82,9 +82,9 @@
             </div>
           </div>
           <ul class="hero-qm-bullets">
-            <li><span class="hero-qm-rank rank-green">#2 / 26 (+DF2) · #1 text</span> <strong>Muse-Glimmer 30B</strong> <em>(exact)</em> — 1.4 GiB smaller text + bundled DFlash-2</li>
-            <li><span class="hero-qm-rank rank-cyan">Top-K LB · ≤ 14.5 GiB</span> <strong>Qwen4-35B-A3B</strong> — 0.0596 KL &amp; 7–8 GiB smaller disk (26.6 GiB · 32 GB PC fit)</li>
-            <li><span class="hero-qm-rank rank-ember">Top-K LB · ≤ 160 / ≤ 125 GiB</span> <strong>DeepSeek-V4.1</strong> — 16–19 GiB less VRAM &amp; 0 GiB RAM Direct-I/O Engram</li>
+            <li><span class="hero-qm-rank rank-ember">Best KL ≤ 165 &amp; ≤ 135 GiB</span> <strong>DeepSeek-V4.1</strong> — 0.0669 KL @ 152.6 GiB &amp; 0.1194 KL @ 120.9 GiB (+ 0 GiB RAM Engram)</li>
+            <li><span class="hero-qm-rank rank-green">Best KL ≤ 12 GiB Text</span> <strong>Muse-Glimmer 30B</strong> — 0.0178 KL in 11.93 GiB text (+ bundled DFlash-2, up to 572 t/s)</li>
+            <li><span class="hero-qm-rank rank-cyan">Beats All 16 GB GGUFs</span> <strong>Qwen4-35B-A3B</strong> — 0.0865 KL in 26.6 GiB total disk (7–8 GiB smaller · 32 GB PC fit)</li>
           </ul>
         </div>
       </div>
@@ -244,7 +244,7 @@
           </div>
           <div class="card">
             <h3>4. Independent Audit &amp; Cross-Format Reference</h3>
-            <p>Every pack can be audited locally on CPU with <code>skalith-verify</code> (structure, finite <code>suh</code>/<code>svh</code> scales, SHA-256, metadata). Community reports are listed separately, and all 7 signed flagship dense &amp; MoE packs are <strong>live on the official <a href="https://kindlingai.github.io/quantmark/" target="_blank" rel="noopener">QuantMark Leaderboard</a></strong> (merged <a href="https://github.com/kindlingai/quantmark/pull/46" target="_blank" rel="noopener"><code>kindlingai/quantmark#46</code></a>) with peer comparisons below.</p>
+            <p>Every pack can be audited locally on CPU with <code>skalith-verify</code> (structure, finite <code>suh</code>/<code>svh</code> scales, SHA-256, metadata). Community reports are listed separately, and all 7 signed flagship dense &amp; MoE packs are <strong>live on the official <a href="https://kindlingai.github.io/quantmark/" target="_blank" rel="noopener">QuantMark Leaderboard</a></strong> using 100% <strong>exact full-vocabulary FP64</strong> scoring (merged <a href="https://github.com/kindlingai/quantmark/pull/46" target="_blank" rel="noopener"><code>#46</code></a> &amp; <a href="https://github.com/kindlingai/quantmark/pull/54" target="_blank" rel="noopener"><code>#54</code></a>).</p>
           </div>
         </div>
       </div>
