@@ -1,5 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0 OR MIT
-// Auto-generated from site/data/benchmarks.json for file:// offline support.
+// Auto-generated from site/data/benchmarks.json by scripts/render_charts.py (enables file:// offline preview)
 window.__SKALITH_BENCHMARKS__ = {
   "schema_version": "1.0",
   "updated": "2026-12-28",
@@ -7,27 +6,27 @@ window.__SKALITH_BENCHMARKS__ = {
   "hero_kpis": [
     {
       "id": "dense_kld",
-      "value": "−28% KLD",
+      "value": "\u221228% KLD",
       "label": "Lower Error vs. Official 4-Bit",
       "detail": "Muse-Glimmer-1.5-30B (3.5bpw, 11.9 GiB) achieves lower BF16 KLD than Meta's official QAD-NVFP4 (14.6 GiB) across 6/6 domains in 2.7 GiB less VRAM."
     },
     {
       "id": "dense_12_16gb",
-      "value": "12–16 GB VRAM",
+      "value": "12\u201316 GB VRAM",
       "label": "30B Dense on Consumer GPUs",
-      "detail": "Muse-Glimmer 30B runs cleanly on 12 GB GPUs (2.5bpw) and delivers flagship quality on 16 GB (3.0–3.5bpw, up to 572 t/s with DFlash-2)."
+      "detail": "Muse-Glimmer 30B runs cleanly on 12 GB GPUs (2.5bpw) and delivers flagship quality on 16 GB (3.0\u20133.5bpw, up to 572 t/s with DFlash-2)."
     },
     {
       "id": "qwen4_consumer",
-      "value": "6–16 GB VRAM",
+      "value": "6\u201316 GB VRAM",
       "label": "Qwen4-35B on Consumer PCs",
-      "detail": "Scales from 6–8 GB entry GPUs to full-VRAM 16 GB builds (26.6 GiB total disk vs. 50.9 GB uncompressed) — built to fit 32 GB RAM PCs."
+      "detail": "Scales from 6\u20138 GB entry GPUs to full-VRAM 16 GB builds (26.6 GiB total disk vs. 50.9 GB uncompressed) \u2014 built to fit 32 GB RAM PCs."
     },
     {
       "id": "deepseek_scale",
-      "value": "1.9× Lower KLD",
-      "label": "Sub-2-Bit 763B · DGX Spark & SOHO",
-      "detail": "Byte-matched at 109.4 GiB on DeepSeek-V4.1-Flash-1214 (1.55bpw PAIR1 vs. 1.55bpw EXL3 baseline) — scaling from DGX Spark up to 3.25bpw team servers."
+      "value": "1.9\u00d7 Lower KLD",
+      "label": "Sub-2-Bit 763B \u00b7 DGX Spark & SOHO",
+      "detail": "Byte-matched at 109.4 GiB on DeepSeek-V4.1-Flash-1214 (1.55bpw PAIR1 vs. 1.55bpw EXL3 baseline) \u2014 scaling from DGX Spark up to 3.25bpw team servers."
     }
   ],
   "dense_muse_glimmer": {
@@ -111,13 +110,13 @@ window.__SKALITH_BENCHMARKS__ = {
     "streaming_gain_pct": "+21.9% to +25.6% faster prompt prefill on 2.500bpw-8GB streaming",
     "slot_sizing": [
       {
-        "mode": "1× GPU (5,000 cached experts)",
+        "mode": "1\u00d7 GPU (5,000 cached experts)",
         "before_gib": 6.33,
         "after_gib": 4.63,
         "saved_pct": 26.8
       },
       {
-        "mode": "2× GPU Split (expert cache)",
+        "mode": "2\u00d7 GPU Split (expert cache)",
         "before_gib": 12.96,
         "after_gib": 9.52,
         "saved_pct": 26.5
@@ -243,8 +242,8 @@ window.__SKALITH_BENCHMARKS__ = {
     {
       "model": "Qwen4-35B-A3B (MoE, 256 experts)",
       "license": "Apache-2.0",
-      "segment": "Consumer PC (6–16 GB GPU, consumer RAM) → 24 GB Prosumer",
-      "variants": "2.000bpw-6GB-8GB · 2.500bpw-8GB · 2.750bpw-12GB · 3.000bpw-16GB · 4.000bpw-24GB (10.73 GiB IQ4_NL PLE)",
+      "segment": "Consumer PC (6\u201316 GB GPU, consumer RAM) \u2192 24 GB Prosumer",
+      "variants": "2.000bpw-6GB-8GB \u00b7 2.500bpw-8GB \u00b7 2.750bpw-12GB \u00b7 3.000bpw-16GB \u00b7 4.000bpw-24GB (10.73 GiB IQ4_NL PLE)",
       "engines": "Basalt",
       "status": "Available",
       "url": "https://huggingface.co/florian862-art/Qwen4-35B-A3B-STQ-Basalt"
@@ -252,8 +251,8 @@ window.__SKALITH_BENCHMARKS__ = {
     {
       "model": "Muse-Glimmer-1.5-30B (Dense)",
       "license": "Apache-2.0 (+ Usage Policy)",
-      "segment": "Consumer PC (12–16 GB GPU) → 24 GB+ Dev / Workstation",
-      "variants": "2.00bpw-Attn2.50 · 2.50bpw-Attn3.00 · 3.00bpw-Attn3.50 · 3.50bpw-Attn4.00",
+      "segment": "Consumer PC (12\u201316 GB GPU) \u2192 24 GB+ Dev / Workstation",
+      "variants": "2.00bpw-Attn2.50 \u00b7 2.50bpw-Attn3.00 \u00b7 3.00bpw-Attn3.50 \u00b7 3.50bpw-Attn4.00",
       "engines": "Basalt",
       "status": "Available",
       "url": "https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt"
@@ -261,16 +260,16 @@ window.__SKALITH_BENCHMARKS__ = {
     {
       "model": "Hy4.1-flash (MoE, Vision + DFly2.1)",
       "license": "Tencent Hy v1.0",
-      "segment": "Workstation / Team Server (64–96 GB RAM or 96 GB GPU)",
-      "variants": "3.000bpw · 3.500bpw · 4.000bpw (60.9–78.2 GiB active + 0 GiB RAM NVMe Engram)",
+      "segment": "Workstation / Team Server (64\u201396 GB RAM or 96 GB GPU)",
+      "variants": "3.000bpw \u00b7 3.500bpw \u00b7 4.000bpw (60.9\u201378.2 GiB active + 0 GiB RAM NVMe Engram)",
       "engines": "Basalt (main)",
       "status": "Available",
       "url": "https://huggingface.co/florian862-art/Hy4.1-flash-STQ-Basalt"
     },
     {
-      "model": "DeepSeek-V4.1-Flash-1214 · DGX Spark",
+      "model": "DeepSeek-V4.1-Flash-1214 \u00b7 DGX Spark",
       "license": "MIT",
-      "segment": "Compact AI Dev Appliance (DGX Spark 128 GB UMA & 96–128 GB RAM PCs)",
+      "segment": "Compact AI Dev Appliance (DGX Spark 128 GB UMA & 96\u2013128 GB RAM PCs)",
       "variants": "1.550bpw Core (109.4 GiB active, English & Coding specialty)",
       "engines": "Basalt (main)",
       "status": "Available",
@@ -280,7 +279,7 @@ window.__SKALITH_BENCHMARKS__ = {
       "model": "DeepSeek-V4.1-Flash-1214 (763B MoE)",
       "license": "MIT",
       "segment": "SOHO & Small/Medium Team AI Servers (e.g. RTX PRO / Multi-GPU)",
-      "variants": "1.750bpw-v2 · 2.250bpw · 2.750bpw · 3.250bpw (0 GiB RAM Direct-I/O Engram)",
+      "variants": "1.750bpw-v2 \u00b7 2.250bpw \u00b7 2.750bpw \u00b7 3.250bpw (0 GiB RAM Direct-I/O Engram)",
       "engines": "Basalt",
       "status": "Available",
       "url": "https://huggingface.co/florian862-art/DeepSeek-V4.1-Flash-1214-STQ-Basalt"
@@ -297,7 +296,7 @@ window.__SKALITH_BENCHMARKS__ = {
     {
       "model": "ERNIE-5.5-Flash-Preview (MoE)",
       "license": "Apache-2.0",
-      "segment": "Workstation / Team Server (128–192 GB RAM + ≥16 GB GPU)",
+      "segment": "Workstation / Team Server (128\u2013192 GB RAM + \u226516 GB GPU)",
       "variants": "2.750bpw-v2 (108.5 GiB active, DSpark)",
       "engines": "Basalt (main)",
       "status": "Available",
@@ -376,54 +375,54 @@ window.__SKALITH_BENCHMARKS__ = {
     "snapshot_date": "2026-12-28",
     "total_board_arms": 467,
     "status": "Live on Official QuantMark Leaderboard (467 arms)",
-    "note": "All 7 live HuggingFace STQ packs are merged and published on the official QuantMark leaderboard (format: stq, FP16 KV cache, pinned live HF commits). Muse-Glimmer-1.5-30B uses exact full-vocabulary FP64 KL (full_standard, 210 prompts / 228,112 tokens); DeepSeek-V4.1 and Qwen4 use QuantMark's fast_core (topk_api_k20, 98.2–98.8% top-20 mass coverage) protocol.",
+    "note": "All 7 live HuggingFace STQ packs are merged and published on the official QuantMark leaderboard (format: stq, FP16 KV cache, pinned live HF commits). Muse-Glimmer-1.5-30B uses exact full-vocabulary FP64 KL (full_standard, 210 prompts / 228,112 tokens); DeepSeek-V4.1 and Qwen4 use QuantMark's fast_core (topk_api_k20, 98.2\u201398.8% top-20 mass coverage) protocol.",
     "methodology_note": "Transparency note: Peer rankings reflect the live QuantMark board snapshot on 2026-12-28 (467 arms total). On Muse-Glimmer-1.5-30B, STQ and all peers use identical exact_full_vocab scoring; on DeepSeek-V4.1 and Qwen4, STQ uses QuantMark's fast_core (topk_lower_bound, K=20 API) protocol while most listed peers use exact_full_vocab. On Muse-Glimmer, bundled DFlash-2 (+1.74 GiB) is included in STQ's GPU VRAM per QuantMark convention (Vision 1.61 GiB excluded).",
     "segment_ranks": [
       {
         "model": "DeepSeek-V4.1-Flash-1214",
-        "subtitle": "763B MoE · 52 Live Board Arms",
+        "subtitle": "763B MoE \u00b7 52 Live Board Arms",
         "accent": "ember",
         "badges": [
-          "#1 / 27 (≤ 175 GiB)",
-          "#1 / 11 (≤ 125 GiB)"
+          "#1 / 27 (\u2264 175 GiB)",
+          "#1 / 11 (\u2264 125 GiB)"
         ],
-        "headline": "0.04844 KL · 95.3% Fid",
+        "headline": "0.04844 KL \u00b7 95.3% Fid",
         "pack_line": "STQ 2.250bpw (152.6 GiB VRAM) & 1.750bpw-v2 (120.9 GiB VRAM)",
-        "summary": "Leads both ≤ 175 GiB and ≤ 125 GiB segments — beating EXLR8 2.55bpw, FITQ2 2.60bpw, and EXL3 2.53bpw, with >2× lower KL than published ≤ 125 GiB peers.",
-        "advantage": "Practical edge: 16–19 GiB less VRAM & 23–49 GiB smaller disk than #2–#5 peers, plus 0 GiB host-RAM Direct-I/O Engram — leaving real KV headroom on 192 GB / 2×96 GB servers."
+        "summary": "Leads both \u2264 175 GiB and \u2264 125 GiB segments \u2014 beating EXLR8 2.55bpw, FITQ2 2.60bpw, and EXL3 2.53bpw, with >2\u00d7 lower KL than published \u2264 125 GiB peers.",
+        "advantage": "Practical edge: 16\u201319 GiB less VRAM & 23\u201349 GiB smaller disk than #2\u2013#5 peers, plus 0 GiB host-RAM Direct-I/O Engram \u2014 leaving real KV headroom on 192 GB / 2\u00d796 GB servers."
       },
       {
         "model": "Qwen4-35B-A3B",
-        "subtitle": "MoE · 163 Live Board Arms",
+        "subtitle": "MoE \u00b7 163 Live Board Arms",
         "accent": "cyan",
         "badges": [
-          "#1 / 52 (≤ 14.5 GiB)",
+          "#1 / 52 (\u2264 14.5 GiB)",
           "26.6 GiB Disk (32 GB PC)"
         ],
-        "headline": "0.05961 KL · 94.2% Fid",
-        "pack_line": "STQ 3.000bpw-16GB (14.15 GiB VRAM · 26.55 GiB Disk)",
-        "summary": "Ranks #1 among all 52 published ≤ 14.5 GiB arms — 22–30% lower KL than #2 EXLR8 v2 (0.07683), #3 FITQ2 (0.08095), #4 UTQ (0.08292), and #5 EXL3-KFC (0.08516).",
-        "advantage": "Practical edge: 7–8 GiB smaller total disk than EXLR8/FITQ2/EXL3 peers via 10.73 GiB IQ4_NL PLE — fits standard 32 GB RAM PCs cleanly with zero SSD thrashing + native Blackwell MXFP8 prefill."
+        "headline": "0.05961 KL \u00b7 94.2% Fid",
+        "pack_line": "STQ 3.000bpw-16GB (14.15 GiB VRAM \u00b7 26.55 GiB Disk)",
+        "summary": "Ranks #1 among all 52 published \u2264 14.5 GiB arms \u2014 22\u201330% lower KL than #2 EXLR8 v2 (0.07683), #3 FITQ2 (0.08095), #4 UTQ (0.08292), and #5 EXL3-KFC (0.08516).",
+        "advantage": "Practical edge: 7\u20138 GiB smaller total disk than EXLR8/FITQ2/EXL3 peers via 10.73 GiB IQ4_NL PLE \u2014 fits standard 32 GB RAM PCs cleanly with zero SSD thrashing + native Blackwell MXFP8 prefill."
       },
       {
         "model": "Muse-Glimmer-1.5-30B",
-        "subtitle": "30B Dense · 55 Live Arms (Exact Full-Vocab)",
+        "subtitle": "30B Dense \u00b7 55 Live Arms (Exact Full-Vocab)",
         "accent": "green",
         "badges": [
-          "#2 / 26 (≤ 14 GiB +DF2)",
-          "#1 (≤ 12 GiB text)"
+          "#2 / 26 (\u2264 14 GiB +DF2)",
+          "#1 (\u2264 12 GiB text)"
         ],
-        "headline": "0.01780 KL · 98.2% Fid",
+        "headline": "0.01780 KL \u00b7 98.2% Fid",
         "pack_line": "STQ 3.50bpw (11.93 GiB text + 1.74 GiB DFlash-2 = 13.67 GiB)",
-        "summary": "Just 0.003 KL behind #1 FITQ 1.0 3.80bpw (0.01483 @ 13.33 GiB text-only, no drafter) — while beating Unsloth UD-Q3_K_XL (0.02013), EXLR8 k3 (0.03642), and Meta Official QAT INT4 (0.04087).",
-        "advantage": "Practical edge: 1.40 GiB smaller text weights than #1 FITQ (2.25× lower KL vs. FITQ at matched ~11.8 GiB text: 0.01780 vs. 0.04013), bundled DFlash-2 speed (up to 572 t/s), and +1.40 GiB extra KV room at --spec 0."
+        "summary": "Just 0.003 KL behind #1 FITQ 1.0 3.80bpw (0.01483 @ 13.33 GiB text-only, no drafter) \u2014 while beating Unsloth UD-Q3_K_XL (0.02013), EXLR8 k3 (0.03642), and Meta Official QAT INT4 (0.04087).",
+        "advantage": "Practical edge: 1.40 GiB smaller text weights than #1 FITQ (2.25\u00d7 lower KL vs. FITQ at matched ~11.8 GiB text: 0.01780 vs. 0.04013), bundled DFlash-2 speed (up to 572 t/s), and +1.40 GiB extra KV room at --spec 0."
       }
     ],
     "peer_charts": [
       {
         "id": "ds41_175",
-        "title": "DeepSeek-V4.1-Flash · ≤ 175 GiB VRAM",
-        "subtitle": "Live QuantMark top peers across formats (27 arms · lower KL is better)",
+        "title": "DeepSeek-V4.1-Flash \u00b7 \u2264 175 GiB VRAM",
+        "subtitle": "Live QuantMark top peers across formats (27 arms \u00b7 lower KL is better)",
         "max_kl": 0.105,
         "arms": [
           {
@@ -434,7 +433,7 @@ window.__SKALITH_BENCHMARKS__ = {
             "kl": 0.04844,
             "fid": 95.27,
             "style": "ember",
-            "note": "fast_core K=20 · 16–19 GiB less VRAM & 0 GiB RAM Direct-I/O Engram (311.1 GiB disk)"
+            "note": "fast_core K=20 \u00b7 16\u201319 GiB less VRAM & 0 GiB RAM Direct-I/O Engram (311.1 GiB disk)"
           },
           {
             "rank": "#2",
@@ -490,8 +489,8 @@ window.__SKALITH_BENCHMARKS__ = {
       },
       {
         "id": "ds41_125",
-        "title": "DeepSeek-V4.1-Flash · ≤ 125 GiB VRAM",
-        "subtitle": "Sub-2-bit segment across formats (11 arms · lower KL is better)",
+        "title": "DeepSeek-V4.1-Flash \u00b7 \u2264 125 GiB VRAM",
+        "subtitle": "Sub-2-bit segment across formats (11 arms \u00b7 lower KL is better)",
         "max_kl": 0.25,
         "arms": [
           {
@@ -502,7 +501,7 @@ window.__SKALITH_BENCHMARKS__ = {
             "kl": 0.08592,
             "fid": 91.77,
             "style": "ember",
-            "note": "fast_core K=20 · >2× lower KL than #2–#4; even edges out EXLR8 k2 (0.08617 @ 135.3 GiB)"
+            "note": "fast_core K=20 \u00b7 >2\u00d7 lower KL than #2\u2013#4; even edges out EXLR8 k2 (0.08617 @ 135.3 GiB)"
           },
           {
             "rank": "#2",
@@ -548,8 +547,8 @@ window.__SKALITH_BENCHMARKS__ = {
       },
       {
         "id": "qwen4_145",
-        "title": "Qwen4-35B-A3B · ≤ 14.5 GiB VRAM",
-        "subtitle": "16 GB consumer segment across formats (52 arms · lower KL is better)",
+        "title": "Qwen4-35B-A3B \u00b7 \u2264 14.5 GiB VRAM",
+        "subtitle": "16 GB consumer segment across formats (52 arms \u00b7 lower KL is better)",
         "max_kl": 0.11,
         "arms": [
           {
@@ -560,7 +559,7 @@ window.__SKALITH_BENCHMARKS__ = {
             "kl": 0.05961,
             "fid": 94.21,
             "style": "ember",
-            "note": "fast_core K=20 · 26.6 GiB total disk (10.73 GiB IQ4_NL PLE — fits 32 GB RAM PCs)"
+            "note": "fast_core K=20 \u00b7 26.6 GiB total disk (10.73 GiB IQ4_NL PLE \u2014 fits 32 GB RAM PCs)"
           },
           {
             "rank": "#2",
@@ -616,8 +615,8 @@ window.__SKALITH_BENCHMARKS__ = {
       },
       {
         "id": "mg_140",
-        "title": "Muse-Glimmer-1.5-30B · ≤ 14 GiB VRAM",
-        "subtitle": "Exact full-vocab FP64 across all formats (26 arms · lower KL is better)",
+        "title": "Muse-Glimmer-1.5-30B \u00b7 \u2264 14 GiB VRAM",
+        "subtitle": "Exact full-vocab FP64 across all formats (26 arms \u00b7 lower KL is better)",
         "max_kl": 0.045,
         "arms": [
           {
@@ -638,7 +637,7 @@ window.__SKALITH_BENCHMARKS__ = {
             "kl": 0.0178,
             "fid": 98.24,
             "style": "ember",
-            "note": "Only 11.93 GiB text (−1.40 GiB vs. #1) + 1.74 GiB bundled DFlash-2 (up to 572 t/s)"
+            "note": "Only 11.93 GiB text (\u22121.40 GiB vs. #1) + 1.74 GiB bundled DFlash-2 (up to 572 t/s)"
           },
           {
             "rank": "#3",
@@ -678,7 +677,7 @@ window.__SKALITH_BENCHMARKS__ = {
             "kl": 0.04013,
             "fid": 96.07,
             "style": "muted",
-            "note": "Apples-to-apples text VRAM vs. STQ 3.50 (11.93 GiB): STQ achieves 2.25× lower KL"
+            "note": "Apples-to-apples text VRAM vs. STQ 3.50 (11.93 GiB): STQ achieves 2.25\u00d7 lower KL"
           },
           {
             "rank": "#12",
@@ -688,7 +687,7 @@ window.__SKALITH_BENCHMARKS__ = {
             "kl": 0.04087,
             "fid": 96.0,
             "style": "muted",
-            "note": "Official QAT 4-bit reference (STQ 3.50 achieves 2.30× lower KL)"
+            "note": "Official QAT 4-bit reference (STQ 3.50 achieves 2.30\u00d7 lower KL)"
           }
         ]
       }
@@ -696,7 +695,7 @@ window.__SKALITH_BENCHMARKS__ = {
     "dense_full_standard": [
       {
         "pack": "Muse-Glimmer 3.50bpw (Attn 4.00, DF2)",
-        "rank_badge": "#2 / 26 (≤ 14 GiB +DF2)",
+        "rank_badge": "#2 / 26 (\u2264 14 GiB +DF2)",
         "macro_kl": 0.0178,
         "fidelity_pct": 98.24,
         "top1_pct": 94.57,
@@ -707,7 +706,7 @@ window.__SKALITH_BENCHMARKS__ = {
       },
       {
         "pack": "Muse-Glimmer 3.00bpw (Attn 3.50, DF2)",
-        "rank_badge": "#7 / 26 (≤ 14 GiB +DF2)",
+        "rank_badge": "#7 / 26 (\u2264 14 GiB +DF2)",
         "macro_kl": 0.03138,
         "fidelity_pct": 96.91,
         "top1_pct": 92.9,
@@ -743,7 +742,7 @@ window.__SKALITH_BENCHMARKS__ = {
       {
         "family": "DeepSeek-V4.1-Flash-1214",
         "pack": "STQ 2.250bpw (Q6_K Engram)",
-        "rank_badge": "#1 / 27 (≤ 175 GiB)",
+        "rank_badge": "#1 / 27 (\u2264 175 GiB)",
         "macro_kl": 0.04844,
         "fidelity_pct": 95.27,
         "top1_pct": 89.48,
@@ -756,20 +755,20 @@ window.__SKALITH_BENCHMARKS__ = {
       {
         "family": "DeepSeek-V4.1-Flash-1214",
         "pack": "STQ 1.750bpw-v2 (Q6_K Engram)",
-        "rank_badge": "#1 / 11 (≤ 125 GiB)",
+        "rank_badge": "#1 / 11 (\u2264 125 GiB)",
         "macro_kl": 0.08592,
         "fidelity_pct": 91.77,
         "top1_pct": 85.99,
         "vram_gib": 120.93,
         "offload_gib": 150.21,
         "disk_gib": 279.48,
-        "highlight": ">2× lower KL vs. #2 HTR 1.65bpw (0.18558) & #3 Unsloth UD-IQ1_S (0.20152)",
+        "highlight": ">2\u00d7 lower KL vs. #2 HTR 1.65bpw (0.18558) & #3 Unsloth UD-IQ1_S (0.20152)",
         "digest": "6631f44fea5c"
       },
       {
         "family": "Qwen4-35B-A3B",
         "pack": "STQ 3.000bpw (16GB)",
-        "rank_badge": "#1 / 52 (≤ 14.5 GiB)",
+        "rank_badge": "#1 / 52 (\u2264 14.5 GiB)",
         "macro_kl": 0.05961,
         "fidelity_pct": 94.21,
         "top1_pct": 88.96,
