@@ -138,24 +138,24 @@ KL-divergence (KLD) and speed numbers only mean something when the evaluation pr
 
 ### Cross-Format QuantMark Leaderboard — Live ([`kindlingai.github.io/quantmark`](https://kindlingai.github.io/quantmark/) · Merged [`#46`](https://github.com/kindlingai/quantmark/pull/46))
 
-All 7 live HuggingFace STQ packs are merged and published on the official **QuantMark** cross-format leaderboard (**467 total arms**, `2026-12-28`, `format: stq`, FP16 KV cache):
+All 7 live HuggingFace STQ packs are merged and published on the official **QuantMark** cross-format leaderboard (`format: stq`, FP16 KV cache):
 
-| Model Family | Live Pack | Live Segment Rank | Protocol | Macro KL *(lower better)* | Fidelity | VRAM / Disk |
+| Model Family | Live Pack | Board Standing | Protocol | Macro KL *(lower better)* | Fidelity | VRAM / Disk |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **DeepSeek-V4.1-Flash-1214** *(MoE)* | `STQ 2.250bpw (Q6_K Engram)` | **#1 / 27** *(≤ 175 GiB)* | `fast_core` *(`topk_api_k20`)* | **`0.04844`** | **`95.27%`** | `152.6` VRAM + `150.2` Engram / `311.1 GiB` |
-| **DeepSeek-V4.1-Flash-1214** *(MoE)* | `STQ 1.750bpw-v2 (Q6_K Engram)` | **#1 / 11** *(≤ 125 GiB)* | `fast_core` *(`topk_api_k20`)* | **`0.08592`** | **`91.77%`** | `120.9` VRAM + `150.2` Engram / `279.5 GiB` |
-| **Qwen4-35B-A3B** *(MoE)* | `STQ 3.000bpw (16GB)` | **#1 / 52** *(≤ 14.5 GiB)* | `fast_core` *(`topk_api_k20`)* | **`0.05961`** | **`94.21%`** | `14.15` VRAM + `10.73` PLE / `26.55 GiB` |
-| **Muse-Glimmer-1.5-30B** *(Dense)* | `STQ 3.50bpw (Attn 4.00, DF2)` | **#2 / 26** *(≤ 14 GiB +DF2)* | `full_standard` *(exact)* | **`0.01780`** | **`98.24%`** | `11.93` text (`13.67` +DF2) / `15.32 GiB` |
-| **Muse-Glimmer-1.5-30B** *(Dense)* | `STQ 3.00bpw (Attn 3.50, DF2)` | `#7 / 26` *(≤ 14 GiB +DF2)* | `full_standard` *(exact)* | **`0.03138`** | **`96.91%`** | `10.47` text (`12.21` +DF2) / `13.86 GiB` |
-| **Muse-Glimmer-1.5-30B** *(Dense)* | `STQ 2.50bpw (Attn 3.00, DF2)` | `12 GB Consumer` | `full_standard` *(exact)* | **`0.06120`** | **`94.06%`** | `9.00` text (`10.75` +DF2) / `12.39 GiB` |
-| **Muse-Glimmer-1.5-30B** *(Dense)* | `STQ 2.00bpw (Attn 2.50, DF2)` | `12 GB +DF2 Entry` | `full_standard` *(exact)* | **`0.12673`** | **`88.10%`** | `7.54` text (`9.28` +DF2) / `10.93 GiB` |
+| **Muse-Glimmer-1.5-30B** *(Dense)* | `STQ 3.50bpw (Attn 4.00, DF2)` | **#2 / 26** *(Exact, ≤ 14 GiB +DF2)* | `full_standard` *(exact)* | **`0.01780`** | **`98.24%`** | `11.93` text (`13.67` +DF2) / `15.32 GiB` |
+| **Muse-Glimmer-1.5-30B** *(Dense)* | `STQ 3.00bpw (Attn 3.50, DF2)` | `#7 / 26` *(Exact, ≤ 14 GiB +DF2)* | `full_standard` *(exact)* | **`0.03138`** | **`96.91%`** | `10.47` text (`12.21` +DF2) / `13.86 GiB` |
+| **Muse-Glimmer-1.5-30B** *(Dense)* | `STQ 2.50bpw (Attn 3.00, DF2)` | `Exact · 12 GB Consumer` | `full_standard` *(exact)* | **`0.06120`** | **`94.06%`** | `9.00` text (`10.75` +DF2) / `12.39 GiB` |
+| **Muse-Glimmer-1.5-30B** *(Dense)* | `STQ 2.00bpw (Attn 2.50, DF2)` | `Exact · 12 GB +DF2 Entry` | `full_standard` *(exact)* | **`0.12673`** | **`88.10%`** | `7.54` text (`9.28` +DF2) / `10.93 GiB` |
+| **Qwen4-35B-A3B** *(MoE)* | `STQ 3.000bpw (16GB)` | `Top-K LB* · ≤ 14.5 GiB` | `fast_core` *(`topk_api_k20`)* | **`0.05961*`** | **`94.21%`** | `14.15` VRAM + `10.73` PLE / `26.55 GiB` |
+| **DeepSeek-V4.1-Flash-1214** *(MoE)* | `STQ 2.250bpw (Q6_K Engram)` | `Top-K LB* · ≤ 160 GiB` | `fast_core` *(`topk_api_k20`)* | **`0.04844*`** | **`95.27%`** | `152.6` VRAM + `150.2` Engram / `311.1 GiB` |
+| **DeepSeek-V4.1-Flash-1214** *(MoE)* | `STQ 1.750bpw-v2 (Q6_K Engram)` | `Top-K LB* · ≤ 125 GiB` | `fast_core` *(`topk_api_k20`)* | **`0.08592*`** | **`91.77%`** | `120.9` VRAM + `150.2` Engram / `279.5 GiB` |
 
 **Real-world advantages beyond raw KL:**
-- **DeepSeek-V4.1-Flash (`#1 / 27` & `#1 / 11`):** `16–19 GiB` less VRAM and `23–49 GiB` smaller disk than `#2–#5` peers (`EXLR8`, `FITQ2`, `EXL3`), plus `0 GiB` host-RAM Direct-I/O `Q6_K` Engram — leaving real KV headroom on 192 GB / 2×96 GB servers.
-- **Qwen4-35B-A3B (`#1 / 52`):** `22–30%` lower KL than `#2–#5` peers while saving `7–8 GiB` total disk (`26.6 GiB` total via `10.73 GiB` `IQ4_NL` PLE) — fitting standard 32 GB RAM PCs with zero SSD thrashing + native Blackwell `PAIR1→MXFP8` prefill.
-- **Muse-Glimmer-1.5-30B (`#2 / 26` incl. DF2 · `#1` at `≤ 12 GiB` text):** Uses only `11.93 GiB` text weights (`1.40 GiB` smaller than `#1 FITQ 1.0 3.80bpw`'s `13.33 GiB` text-only) while bundling the `1.74 GiB` DFlash-2 speculative drafter (`up to 572 t/s` struct). At matched text VRAM (`~11.8–11.9 GiB`), `STQ 3.50bpw` (`0.01780 KL`) achieves **`2.25×` lower KL** than `FITQ 1.0 t3` (`0.04013 KL`) and **`2.30×` lower KL** than Meta's official QAT INT4 (`0.04087 KL`), and frees `+1.40 GiB` extra KV context when run with `--spec 0`.
+- **Muse-Glimmer-1.5-30B (`#2 / 26` primary-ranked exact full-vocab · `#1` at `≤ 12 GiB` text):** Uses only `11.93 GiB` text weights (`1.40 GiB` smaller than `#1 FITQ 1.0 3.80bpw`'s `13.33 GiB` text-only) while bundling the `1.74 GiB` DFlash-2 speculative drafter (`up to 572 t/s` struct). At matched text VRAM (`~11.8–11.9 GiB`), `STQ 3.50bpw` (`0.01780 KL`) achieves **`2.25×` lower KL** than `FITQ 1.0 t3` (`0.04013 KL`) and **`2.30×` lower KL** than Meta's official QAT INT4 (`0.04087 KL`), and frees `+1.40 GiB` extra KV context when run with `--spec 0`.
+- **Qwen4-35B-A3B (`Top-K LB* · ≤ 14.5 GiB`):** `0.05961*` Top-K LB KL (`22–30%` below leading exact `≤ 14.5 GiB` peers) while saving `7–8 GiB` total disk (`26.6 GiB` total via `10.73 GiB` `IQ4_NL` PLE) — fitting standard 32 GB RAM PCs with zero SSD thrashing + native Blackwell `PAIR1→MXFP8` prefill.
+- **DeepSeek-V4.1-Flash (`Top-K LB* · ≤ 160 / ≤ 125 GiB`):** `16–19 GiB` less VRAM and `23–49 GiB` smaller disk than `~170 GiB` exact peers (`EXLR8`, `FITQ2`, `EXL3`), plus `0 GiB` host-RAM Direct-I/O `Q6_K` Engram — leaving real KV headroom on 192 GB / 2×96 GB servers.
 
-> *Protocol transparency:* On Muse-Glimmer-1.5-30B, STQ and all peers use identical `exact_full_vocab` FP64 scoring (210 prompts / 228,112 tokens; bundled DFlash-2 `+1.74 GiB` is included in STQ's GPU VRAM per QuantMark convention, giving `#1` at `≤ 12 GiB` text-only). On DeepSeek-V4.1 and Qwen4, STQ uses QuantMark's `fast_core` (`topk_api_k20`, 98.2–98.8% top-20 mass coverage) protocol while most listed peers use `exact_full_vocab`.
+> *Protocol transparency (`*`):* On Muse-Glimmer-1.5-30B, STQ and all peers use identical `exact_full_vocab` FP64 scoring (210 prompts / 228,112 tokens) and compete directly in QuantMark's primary table. On DeepSeek-V4.1 and Qwen4, STQ currently uses QuantMark's `fast_core` (`topk_api_k20`, 98.2–98.8% top-20 mass coverage) conservative lower-bound protocol (`Top-K LB`), which QuantMark lists separately from `exact_full_vocab` arms (enable `Community top-20 approx` in the chart) until exact full-vocab evaluations are submitted.
 
 ### Next Open Steps
 1. **QuantMark `Verified` (`dequant_ref_only`) adapter:** Follow merged [`kindlingai/quantmark#46`](https://github.com/kindlingai/quantmark/pull/46) with a `BasaltPair1Adapter` PR using `skalith` so `.basalt` `PAIR1 v8` packs can be independently reproduced on QuantMark infrastructure.

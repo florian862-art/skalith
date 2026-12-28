@@ -179,6 +179,7 @@
           <div class="qm-rank-pack">${esc(c.pack_line)}</div>
           <p class="qm-rank-desc">${esc(c.summary)}</p>
           ${c.advantage ? `<div class="qm-advantage">${esc(c.advantage)}</div>` : ""}
+          ${c.board_url ? `<a class="qm-btn-sm" style="align-self:flex-start; margin-top:4px;" href="${esc(c.board_url)}" target="_blank" rel="noopener">View on QuantMark Chart ↗</a>` : ""}
         </div>`).join("");
 
       const peerChartsHtml = (qm.peer_charts || []).map((ch) => `
@@ -224,25 +225,25 @@
                 <tr><th>Model &amp; Live Pack</th><th>Live Segment Rank</th><th>Protocol</th><th>Macro KL</th><th>Fidelity</th><th>Top-1</th><th>VRAM / Disk</th></tr>
               </thead>
               <tbody>
-                ${qm.moe_fast_core.map((r) => `
-                  <tr>
-                    <td><strong>${esc(r.family)}</strong><br><span class="mono" style="color:var(--text-muted);">${esc(r.pack)}</span></td>
-                    <td><span class="badge badge-prod">${esc(r.rank_badge)}</span></td>
-                    <td class="mono">fast_core</td>
-                    <td class="mono"><strong>${r.macro_kl.toFixed(5)}</strong></td>
-                    <td class="mono">${r.fidelity_pct.toFixed(2)}%</td>
-                    <td class="mono">${r.top1_pct.toFixed(2)}%</td>
-                    <td class="mono">${r.vram_gib.toFixed(r.vram_gib >= 50 ? 1 : 2)} GiB / ${r.disk_gib.toFixed(1)} GiB</td>
-                  </tr>`).join("")}
                 ${qm.dense_full_standard.map((r) => `
                   <tr>
                     <td><strong>Muse-Glimmer-1.5-30B</strong><br><span class="mono" style="color:var(--text-muted);">${esc(r.pack)}</span></td>
                     <td><span class="badge ${r.rank_badge.startsWith("#") ? "badge-prod" : "badge-watch"}">${esc(r.rank_badge)}</span></td>
-                    <td class="mono">full_standard</td>
+                    <td class="mono">full_standard (exact)</td>
                     <td class="mono"><strong>${r.macro_kl.toFixed(5)}</strong></td>
                     <td class="mono">${r.fidelity_pct.toFixed(2)}%</td>
                     <td class="mono">${r.top1_pct.toFixed(2)}%</td>
                     <td class="mono">${r.text_gib.toFixed(2)} text (${r.vram_df2_gib.toFixed(2)} +DF2) / ${r.disk_gib.toFixed(2)} GiB</td>
+                  </tr>`).join("")}
+                ${qm.moe_fast_core.map((r) => `
+                  <tr>
+                    <td><strong>${esc(r.family)}</strong><br><span class="mono" style="color:var(--text-muted);">${esc(r.pack)}</span></td>
+                    <td><span class="badge badge-beta">${esc(r.rank_badge)}</span></td>
+                    <td class="mono">fast_core (Top-K LB*)</td>
+                    <td class="mono"><strong>${r.macro_kl.toFixed(5)}*</strong></td>
+                    <td class="mono">${r.fidelity_pct.toFixed(2)}%</td>
+                    <td class="mono">${r.top1_pct.toFixed(2)}%</td>
+                    <td class="mono">${r.vram_gib.toFixed(r.vram_gib >= 50 ? 1 : 2)} GiB / ${r.disk_gib.toFixed(1)} GiB</td>
                   </tr>`).join("")}
               </tbody>
             </table>

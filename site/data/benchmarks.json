@@ -244,86 +244,48 @@
     "snapshot_date": "2026-12-28",
     "total_board_arms": 467,
     "status": "Live on Official QuantMark Leaderboard (467 arms)",
-    "note": "All 7 live HuggingFace STQ packs are merged and published on the official QuantMark leaderboard (format: stq, FP16 KV cache, pinned live HF commits). Muse-Glimmer-1.5-30B uses exact full-vocabulary FP64 KL (full_standard, 210 prompts / 228,112 tokens); DeepSeek-V4.1 and Qwen4 use QuantMark's fast_core (topk_api_k20, 98.2–98.8% top-20 mass coverage) protocol.",
-    "methodology_note": "Transparency note: Peer rankings reflect the live QuantMark board snapshot on 2026-12-28 (467 arms total). On Muse-Glimmer-1.5-30B, STQ and all peers use identical exact_full_vocab scoring; on DeepSeek-V4.1 and Qwen4, STQ uses QuantMark's fast_core (topk_lower_bound, K=20 API) protocol while most listed peers use exact_full_vocab. On Muse-Glimmer, bundled DFlash-2 (+1.74 GiB) is included in STQ's GPU VRAM per QuantMark convention (Vision 1.61 GiB excluded).",
+    "note": "All 7 live HuggingFace STQ packs are merged and published on the official QuantMark leaderboard (format: stq, FP16 KV cache, pinned live HF commits). Muse-Glimmer-1.5-30B uses exact full-vocabulary FP64 KL (full_standard, ranked in the primary table); DeepSeek-V4.1 and Qwen4 currently use QuantMark's fast_core (topk_api_k20) lower-bound protocol (listed under Community top-20 approx on QuantMark while exact full-vocab runs are in preparation).",
+    "methodology_note": "Protocol honesty: On Muse-Glimmer-1.5-30B, STQ and all peers use identical exact_full_vocab FP64 scoring (210 prompts / 228,112 tokens) and compete directly in QuantMark's primary table (bundled DFlash-2 +1.74 GiB is counted inside STQ's GPU VRAM per QuantMark convention; Vision 1.61 GiB excluded). On DeepSeek-V4.1 and Qwen4, STQ currently uses QuantMark's fast_core (topk_lower_bound, K=20 API, 98.2–98.8% mass coverage), which is a conservative lower bound on full-vocab KL and is therefore shown separately from exact_full_vocab arms on QuantMark (tick 'Community top-20 approx' in the chart) until exact full-vocab evaluations are submitted.",
     "segment_ranks": [
       {
-        "model": "DeepSeek-V4.1-Flash-1214",
-        "subtitle": "763B MoE · 52 Live Board Arms",
-        "accent": "ember",
-        "badges": ["#1 / 27 (≤ 175 GiB)", "#1 / 11 (≤ 125 GiB)"],
-        "headline": "0.04844 KL · 95.3% Fid",
-        "pack_line": "STQ 2.250bpw (152.6 GiB VRAM) & 1.750bpw-v2 (120.9 GiB VRAM)",
-        "summary": "Leads both ≤ 175 GiB and ≤ 125 GiB segments — beating EXLR8 2.55bpw, FITQ2 2.60bpw, and EXL3 2.53bpw, with >2× lower KL than published ≤ 125 GiB peers.",
-        "advantage": "Practical edge: 16–19 GiB less VRAM & 23–49 GiB smaller disk than #2–#5 peers, plus 0 GiB host-RAM Direct-I/O Engram — leaving real KV headroom on 192 GB / 2×96 GB servers."
-      },
-      {
-        "model": "Qwen4-35B-A3B",
-        "subtitle": "MoE · 163 Live Board Arms",
-        "accent": "cyan",
-        "badges": ["#1 / 52 (≤ 14.5 GiB)", "26.6 GiB Disk (32 GB PC)"],
-        "headline": "0.05961 KL · 94.2% Fid",
-        "pack_line": "STQ 3.000bpw-16GB (14.15 GiB VRAM · 26.55 GiB Disk)",
-        "summary": "Ranks #1 among all 52 published ≤ 14.5 GiB arms — 22–30% lower KL than #2 EXLR8 v2 (0.07683), #3 FITQ2 (0.08095), #4 UTQ (0.08292), and #5 EXL3-KFC (0.08516).",
-        "advantage": "Practical edge: 7–8 GiB smaller total disk than EXLR8/FITQ2/EXL3 peers via 10.73 GiB IQ4_NL PLE — fits standard 32 GB RAM PCs cleanly with zero SSD thrashing + native Blackwell MXFP8 prefill."
-      },
-      {
         "model": "Muse-Glimmer-1.5-30B",
-        "subtitle": "30B Dense · 55 Live Arms (Exact Full-Vocab)",
+        "subtitle": "30B Dense · Exact Full-Vocab (Primary Ranked)",
         "accent": "green",
+        "board_url": "https://kindlingai.github.io/quantmark/#model=muse-glimmer-30b&scope=all&layout=flat&makers=florian862-art,bobmaster,Unsloth,EXLR8,Meta",
         "badges": ["#2 / 26 (≤ 14 GiB +DF2)", "#1 (≤ 12 GiB text)"],
         "headline": "0.01780 KL · 98.2% Fid",
         "pack_line": "STQ 3.50bpw (11.93 GiB text + 1.74 GiB DFlash-2 = 13.67 GiB)",
-        "summary": "Just 0.003 KL behind #1 FITQ 1.0 3.80bpw (0.01483 @ 13.33 GiB text-only, no drafter) — while beating Unsloth UD-Q3_K_XL (0.02013), EXLR8 k3 (0.03642), and Meta Official QAT INT4 (0.04087).",
+        "summary": "Primary-ranked exact full-vocab: just 0.003 KL behind #1 FITQ 1.0 3.80bpw (0.01483 @ 13.33 GiB text-only, no drafter) — beating Unsloth UD-Q3_K_XL (0.02013), EXLR8 k3 (0.03642), and Meta Official QAT INT4 (0.04087).",
         "advantage": "Practical edge: 1.40 GiB smaller text weights than #1 FITQ (2.25× lower KL vs. FITQ at matched ~11.8 GiB text: 0.01780 vs. 0.04013), bundled DFlash-2 speed (up to 572 t/s), and +1.40 GiB extra KV room at --spec 0."
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "subtitle": "MoE · fast_core Top-K LB (Exact Pending)",
+        "accent": "cyan",
+        "board_url": "https://kindlingai.github.io/quantmark/#model=qwen4&scope=all&approx=1&layout=flat&makers=florian862-art,EXLR8,wrldsuksgo2mars,swbiggart,spiritbuun,Unsloth",
+        "badges": ["Top-K LB · ≤ 14.5 GiB", "26.6 GiB Disk (32 GB PC)"],
+        "headline": "0.05961 KL* · 94.2% Fid",
+        "pack_line": "STQ 3.000bpw-16GB (14.15 GiB VRAM · 26.55 GiB Disk)",
+        "summary": "Top-K lower-bound KL (0.05961) sits 22–30% below leading ≤ 14.5 GiB exact peers (EXLR8 v2 0.07683, FITQ2 0.08095, UTQ 0.08292, EXL3-KFC 0.08516). Listed under Community top-20 approx pending exact full-vocab run.",
+        "advantage": "Practical edge: 7–8 GiB smaller total disk than EXLR8/FITQ2/EXL3 peers via 10.73 GiB IQ4_NL PLE — fits standard 32 GB RAM PCs cleanly with zero SSD thrashing + native Blackwell MXFP8 prefill."
+      },
+      {
+        "model": "DeepSeek-V4.1-Flash-1214",
+        "subtitle": "763B MoE · fast_core Top-K LB (Exact Pending)",
+        "accent": "ember",
+        "board_url": "https://kindlingai.github.io/quantmark/#model=ds41&scope=all&approx=1&layout=flat&makers=florian862-art,EXLR8,Morrowmake,Mia-AiLab,Unsloth,hstolte",
+        "badges": ["Top-K LB · ≤ 160 GiB", "Top-K LB · ≤ 125 GiB"],
+        "headline": "0.04844 KL* · 95.3% Fid",
+        "pack_line": "STQ 2.250bpw (152.6 GiB VRAM) & 1.750bpw-v2 (120.9 GiB VRAM)",
+        "summary": "Top-K lower-bound KL sits ~2× below exact peers in ≤ 160 GiB (Unsloth UD-IQ2_XXS 0.09659) and ≤ 125 GiB (HTR 0.18558, Unsloth UD-IQ1_S 0.20152), while tracking ~170 GiB exact arms in 16–19 GiB less VRAM.",
+        "advantage": "Practical edge: 16–19 GiB less VRAM & 23–49 GiB smaller disk than ~170 GiB peers, plus 0 GiB host-RAM Direct-I/O Engram — leaving real KV headroom on 192 GB / 2×96 GB servers."
       }
     ],
     "peer_charts": [
       {
-        "id": "ds41_175",
-        "title": "DeepSeek-V4.1-Flash · ≤ 175 GiB VRAM",
-        "subtitle": "Live QuantMark top peers across formats (27 arms · lower KL is better)",
-        "max_kl": 0.105,
-        "arms": [
-          { "rank": "#1", "name": "STQ 2.250bpw (Skalith)", "format": "stq", "vram_gib": 152.57, "kl": 0.04844, "fid": 95.27, "style": "ember", "note": "fast_core K=20 · 16–19 GiB less VRAM & 0 GiB RAM Direct-I/O Engram (311.1 GiB disk)" },
-          { "rank": "#2", "name": "EXLR8 2.55bpw", "format": "exlr8", "vram_gib": 169.84, "kl": 0.05017, "fid": 95.11, "style": "muted", "note": "358.8 GiB total disk (+17.3 GiB VRAM vs. STQ)" },
-          { "rank": "#4", "name": "FITQ2 2.60bpw (Morrowmake)", "format": "fitq2", "vram_gib": 168.56, "kl": 0.05213, "fid": 94.92, "style": "muted", "note": "334.2 GiB total disk (+16.0 GiB VRAM vs. STQ)" },
-          { "rank": "#5", "name": "EXL3 2.53bpw (Mia-AiLab)", "format": "exl3", "vram_gib": 171.28, "kl": 0.06545, "fid": 93.66, "style": "muted", "note": "360.1 GiB total disk (+18.7 GiB VRAM vs. STQ)" },
-          { "rank": "#8", "name": "GGUF Project Maya-M", "format": "gguf", "vram_gib": 160.15, "kl": 0.09171, "fid": 91.24, "style": "muted", "note": "310.4 GiB total disk" },
-          { "rank": "#9", "name": "GGUF Unsloth UD-IQ2_XXS", "format": "gguf", "vram_gib": 153.71, "kl": 0.09659, "fid": 90.79, "style": "muted", "note": "279.8 GiB total disk" }
-        ]
-      },
-      {
-        "id": "ds41_125",
-        "title": "DeepSeek-V4.1-Flash · ≤ 125 GiB VRAM",
-        "subtitle": "Sub-2-bit segment across formats (11 arms · lower KL is better)",
-        "max_kl": 0.25,
-        "arms": [
-          { "rank": "#1", "name": "STQ 1.750bpw-v2 (Skalith)", "format": "stq", "vram_gib": 120.93, "kl": 0.08592, "fid": 91.77, "style": "ember", "note": "fast_core K=20 · >2× lower KL than #2–#4; even edges out EXLR8 k2 (0.08617 @ 135.3 GiB)" },
-          { "rank": "#2", "name": "HTR-W1.1 1.65bpw", "format": "htr", "vram_gib": 110.91, "kl": 0.18558, "fid": 83.06, "style": "muted", "note": "" },
-          { "rank": "#3", "name": "GGUF Unsloth UD-IQ1_S", "format": "gguf", "vram_gib": 113.73, "kl": 0.20152, "fid": 81.75, "style": "muted", "note": "" },
-          { "rank": "#4", "name": "EXL3 SAGE REXL3 1.55bpw", "format": "exl3", "vram_gib": 109.42, "kl": 0.20235, "fid": 81.68, "style": "muted", "note": "" },
-          { "rank": "#6", "name": "GGUF GSQ-RCO IQ1_M", "format": "gguf", "vram_gib": 112.52, "kl": 0.23429, "fid": 79.11, "style": "muted", "note": "" }
-        ]
-      },
-      {
-        "id": "qwen4_145",
-        "title": "Qwen4-35B-A3B · ≤ 14.5 GiB VRAM",
-        "subtitle": "16 GB consumer segment across formats (52 arms · lower KL is better)",
-        "max_kl": 0.11,
-        "arms": [
-          { "rank": "#1", "name": "STQ 3.000bpw-16GB (Skalith)", "format": "stq", "vram_gib": 14.15, "kl": 0.05961, "fid": 94.21, "style": "ember", "note": "fast_core K=20 · 26.6 GiB total disk (10.73 GiB IQ4_NL PLE — fits 32 GB RAM PCs)" },
-          { "rank": "#2", "name": "EXLR8 v2 3.00bpw K4D", "format": "exlr8-v2", "vram_gib": 14.39, "kl": 0.07683, "fid": 92.60, "style": "muted", "note": "33.8 GiB total disk (+7.2 GiB heavier on 32 GB PCs)" },
-          { "rank": "#3", "name": "FITQ2 K3-cal-v5", "format": "fitq2", "vram_gib": 14.39, "kl": 0.08095, "fid": 92.22, "style": "muted", "note": "34.7 GiB total disk (+8.1 GiB heavier on 32 GB PCs)" },
-          { "rank": "#4", "name": "UTQ 3.0bpw-16G", "format": "utq", "vram_gib": 14.03, "kl": 0.08292, "fid": 92.04, "style": "muted", "note": "25.4 GiB total disk" },
-          { "rank": "#5", "name": "EXL3-KFC 3.00bpw", "format": "exl3", "vram_gib": 13.66, "kl": 0.08516, "fid": 91.84, "style": "muted", "note": "34.1 GiB total disk (+7.6 GiB heavier on 32 GB PCs)" },
-          { "rank": "#12", "name": "GGUF DMix-IQ2_M", "format": "gguf", "vram_gib": 14.25, "kl": 0.10032, "fid": 90.46, "style": "muted", "note": "25.0 GiB total disk" }
-        ]
-      },
-      {
         "id": "mg_140",
-        "title": "Muse-Glimmer-1.5-30B · ≤ 14 GiB VRAM",
-        "subtitle": "Exact full-vocab FP64 across all formats (26 arms · lower KL is better)",
+        "title": "Muse-Glimmer-1.5-30B · ≤ 14 GiB VRAM (Exact)",
+        "subtitle": "Exact full-vocab FP64 across all formats (26 arms · primary ranked · lower KL is better)",
         "max_kl": 0.045,
         "arms": [
           { "rank": "#1", "name": "FITQ 1.0 3.80bpw (bobmaster)", "format": "fitq", "vram_gib": 13.33, "kl": 0.01483, "fid": 98.53, "style": "muted", "note": "13.33 GiB text-only (no speculative drafter)" },
@@ -334,18 +296,59 @@
           { "rank": "#11", "name": "FITQ 1.0 t3 (matched text)", "format": "fitq", "vram_gib": 11.80, "kl": 0.04013, "fid": 96.07, "style": "muted", "note": "Apples-to-apples text VRAM vs. STQ 3.50 (11.93 GiB): STQ achieves 2.25× lower KL" },
           { "rank": "#12", "name": "Meta Official (QAT INT4)", "format": "int4", "vram_gib": 13.38, "kl": 0.04087, "fid": 96.00, "style": "muted", "note": "Official QAT 4-bit reference (STQ 3.50 achieves 2.30× lower KL)" }
         ]
+      },
+      {
+        "id": "qwen4_145",
+        "title": "Qwen4-35B-A3B · ≤ 14.5 GiB VRAM",
+        "subtitle": "STQ (Top-K LB*) vs. leading exact full-vocab peers (lower KL is better)",
+        "max_kl": 0.11,
+        "arms": [
+          { "rank": "Top-K LB*", "name": "STQ 3.000bpw-16GB (Skalith)", "format": "stq", "vram_gib": 14.15, "kl": 0.05961, "fid": 94.21, "style": "ember", "note": "fast_core K=20 lower bound (exact pending) · 26.6 GiB total disk (10.73 GiB IQ4_NL PLE)" },
+          { "rank": "Exact #1", "name": "EXLR8 v2 3.00bpw K4D", "format": "exlr8-v2", "vram_gib": 14.39, "kl": 0.07683, "fid": 92.60, "style": "muted", "note": "Exact full-vocab · 33.8 GiB total disk (+7.2 GiB heavier on 32 GB PCs)" },
+          { "rank": "Exact #2", "name": "FITQ2 K3-cal-v5", "format": "fitq2", "vram_gib": 14.39, "kl": 0.08095, "fid": 92.22, "style": "muted", "note": "Exact full-vocab · 34.7 GiB total disk (+8.1 GiB heavier on 32 GB PCs)" },
+          { "rank": "Exact #3", "name": "UTQ 3.0bpw-16G", "format": "utq", "vram_gib": 14.03, "kl": 0.08292, "fid": 92.04, "style": "muted", "note": "Exact full-vocab · 25.4 GiB total disk" },
+          { "rank": "Exact #4", "name": "EXL3-KFC 3.00bpw", "format": "exl3", "vram_gib": 13.66, "kl": 0.08516, "fid": 91.84, "style": "muted", "note": "Exact full-vocab · 34.1 GiB total disk (+7.6 GiB heavier on 32 GB PCs)" },
+          { "rank": "Exact", "name": "GGUF DMix-IQ2_M", "format": "gguf", "vram_gib": 14.25, "kl": 0.10032, "fid": 90.46, "style": "muted", "note": "Exact full-vocab · 25.0 GiB total disk" }
+        ]
+      },
+      {
+        "id": "ds41_175",
+        "title": "DeepSeek-V4.1-Flash · ≤ 175 GiB VRAM",
+        "subtitle": "STQ (Top-K LB* at 152.6 GiB) vs. leading exact full-vocab peers (lower KL is better)",
+        "max_kl": 0.105,
+        "arms": [
+          { "rank": "Top-K LB*", "name": "STQ 2.250bpw (Skalith)", "format": "stq", "vram_gib": 152.57, "kl": 0.04844, "fid": 95.27, "style": "ember", "note": "fast_core K=20 lower bound (exact pending) · 16–19 GiB less VRAM & 0 GiB RAM Engram" },
+          { "rank": "Exact #1", "name": "EXLR8 2.55bpw", "format": "exlr8", "vram_gib": 169.84, "kl": 0.05017, "fid": 95.11, "style": "muted", "note": "Exact full-vocab · 358.8 GiB disk (+17.3 GiB VRAM vs. STQ)" },
+          { "rank": "Exact #3", "name": "FITQ2 2.60bpw (Morrowmake)", "format": "fitq2", "vram_gib": 168.56, "kl": 0.05213, "fid": 94.92, "style": "muted", "note": "Exact full-vocab · 334.2 GiB disk (+16.0 GiB VRAM vs. STQ)" },
+          { "rank": "Exact #4", "name": "EXL3 2.53bpw (Mia-AiLab)", "format": "exl3", "vram_gib": 171.28, "kl": 0.06545, "fid": 93.66, "style": "muted", "note": "Exact full-vocab · 360.1 GiB disk (+18.7 GiB VRAM vs. STQ)" },
+          { "rank": "Exact", "name": "GGUF Project Maya-M", "format": "gguf", "vram_gib": 160.15, "kl": 0.09171, "fid": 91.24, "style": "muted", "note": "Exact full-vocab · 310.4 GiB disk" },
+          { "rank": "Exact", "name": "GGUF Unsloth UD-IQ2_XXS", "format": "gguf", "vram_gib": 153.71, "kl": 0.09659, "fid": 90.79, "style": "muted", "note": "Exact full-vocab · closest matched-VRAM exact peer (153.7 GiB)" }
+        ]
+      },
+      {
+        "id": "ds41_125",
+        "title": "DeepSeek-V4.1-Flash · ≤ 125 GiB VRAM",
+        "subtitle": "Sub-2-bit STQ (Top-K LB*) vs. leading exact full-vocab peers (lower KL is better)",
+        "max_kl": 0.25,
+        "arms": [
+          { "rank": "Top-K LB*", "name": "STQ 1.750bpw-v2 (Skalith)", "format": "stq", "vram_gib": 120.93, "kl": 0.08592, "fid": 91.77, "style": "ember", "note": "fast_core K=20 lower bound (exact pending) · >2× lower KL than exact ≤ 125 GiB peers" },
+          { "rank": "Exact #1", "name": "HTR-W1.1 1.65bpw", "format": "htr", "vram_gib": 110.91, "kl": 0.18558, "fid": 83.06, "style": "muted", "note": "Exact full-vocab" },
+          { "rank": "Exact #2", "name": "GGUF Unsloth UD-IQ1_S", "format": "gguf", "vram_gib": 113.73, "kl": 0.20152, "fid": 81.75, "style": "muted", "note": "Exact full-vocab" },
+          { "rank": "Exact #3", "name": "EXL3 SAGE REXL3 1.55bpw", "format": "exl3", "vram_gib": 109.42, "kl": 0.20235, "fid": 81.68, "style": "muted", "note": "Exact full-vocab" },
+          { "rank": "Exact #5", "name": "GGUF GSQ-RCO IQ1_M", "format": "gguf", "vram_gib": 112.52, "kl": 0.23429, "fid": 79.11, "style": "muted", "note": "Exact full-vocab" }
+        ]
       }
     ],
     "dense_full_standard": [
-      { "pack": "Muse-Glimmer 3.50bpw (Attn 4.00, DF2)", "rank_badge": "#2 / 26 (≤ 14 GiB +DF2)", "macro_kl": 0.01780, "fidelity_pct": 98.24, "top1_pct": 94.57, "text_gib": 11.93, "vram_df2_gib": 13.67, "disk_gib": 15.32, "digest": "f88800f4aa55" },
-      { "pack": "Muse-Glimmer 3.00bpw (Attn 3.50, DF2)", "rank_badge": "#7 / 26 (≤ 14 GiB +DF2)", "macro_kl": 0.03138, "fidelity_pct": 96.91, "top1_pct": 92.90, "text_gib": 10.47, "vram_df2_gib": 12.21, "disk_gib": 13.86, "digest": "ebb65b1c8ca6" },
-      { "pack": "Muse-Glimmer 2.50bpw (Attn 3.00, DF2)", "rank_badge": "12 GB Consumer Tier", "macro_kl": 0.06120, "fidelity_pct": 94.06, "top1_pct": 90.24, "text_gib": 9.00,  "vram_df2_gib": 10.75, "disk_gib": 12.39, "digest": "9746cf125e60" },
-      { "pack": "Muse-Glimmer 2.00bpw (Attn 2.50, DF2)", "rank_badge": "12 GB +DF2 Entry Tier", "macro_kl": 0.12673, "fidelity_pct": 88.10, "top1_pct": 86.12, "text_gib": 7.54,  "vram_df2_gib": 9.28,  "disk_gib": 10.93, "digest": "f636b9eb115b" }
+      { "pack": "Muse-Glimmer 3.50bpw (Attn 4.00, DF2)", "rank_badge": "#2 / 26 (Exact, ≤ 14 GiB +DF2)", "macro_kl": 0.01780, "fidelity_pct": 98.24, "top1_pct": 94.57, "text_gib": 11.93, "vram_df2_gib": 13.67, "disk_gib": 15.32, "digest": "f88800f4aa55" },
+      { "pack": "Muse-Glimmer 3.00bpw (Attn 3.50, DF2)", "rank_badge": "#7 / 26 (Exact, ≤ 14 GiB +DF2)", "macro_kl": 0.03138, "fidelity_pct": 96.91, "top1_pct": 92.90, "text_gib": 10.47, "vram_df2_gib": 12.21, "disk_gib": 13.86, "digest": "ebb65b1c8ca6" },
+      { "pack": "Muse-Glimmer 2.50bpw (Attn 3.00, DF2)", "rank_badge": "Exact · 12 GB Consumer", "macro_kl": 0.06120, "fidelity_pct": 94.06, "top1_pct": 90.24, "text_gib": 9.00,  "vram_df2_gib": 10.75, "disk_gib": 12.39, "digest": "9746cf125e60" },
+      { "pack": "Muse-Glimmer 2.00bpw (Attn 2.50, DF2)", "rank_badge": "Exact · 12 GB +DF2 Entry", "macro_kl": 0.12673, "fidelity_pct": 88.10, "top1_pct": 86.12, "text_gib": 7.54,  "vram_df2_gib": 9.28,  "disk_gib": 10.93, "digest": "f636b9eb115b" }
     ],
     "moe_fast_core": [
-      { "family": "DeepSeek-V4.1-Flash-1214", "pack": "STQ 2.250bpw (Q6_K Engram)", "rank_badge": "#1 / 27 (≤ 175 GiB)", "macro_kl": 0.04844, "fidelity_pct": 95.27, "top1_pct": 89.48, "vram_gib": 152.57, "offload_gib": 150.21, "disk_gib": 311.12, "highlight": "Beats EXLR8 2.55bpw (0.05017 @ 169.8 GiB) & FITQ2 2.60bpw (0.05213 @ 168.6 GiB)", "digest": "7bf25eb75c5c" },
-      { "family": "DeepSeek-V4.1-Flash-1214", "pack": "STQ 1.750bpw-v2 (Q6_K Engram)", "rank_badge": "#1 / 11 (≤ 125 GiB)", "macro_kl": 0.08592, "fidelity_pct": 91.77, "top1_pct": 85.99, "vram_gib": 120.93, "offload_gib": 150.21, "disk_gib": 279.48, "highlight": ">2× lower KL vs. #2 HTR 1.65bpw (0.18558) & #3 Unsloth UD-IQ1_S (0.20152)", "digest": "6631f44fea5c" },
-      { "family": "Qwen4-35B-A3B", "pack": "STQ 3.000bpw (16GB)", "rank_badge": "#1 / 52 (≤ 14.5 GiB)", "macro_kl": 0.05961, "fidelity_pct": 94.21, "top1_pct": 88.96, "vram_gib": 14.15, "offload_gib": 10.73, "disk_gib": 26.55, "highlight": "Leads EXLR8 v2 (0.07683), FITQ2 (0.08095), UTQ (0.08292) & EXL3-KFC (0.08516)", "digest": "e293c1bd88c0" }
+      { "family": "DeepSeek-V4.1-Flash-1214", "pack": "STQ 2.250bpw (Q6_K Engram)", "rank_badge": "Top-K LB · ≤ 160 GiB", "macro_kl": 0.04844, "fidelity_pct": 95.27, "top1_pct": 89.48, "vram_gib": 152.57, "offload_gib": 150.21, "disk_gib": 311.12, "highlight": "Top-K LB; ~2× below closest matched-VRAM exact peer (Unsloth 0.09659 @ 153.7 GiB)", "digest": "7bf25eb75c5c" },
+      { "family": "DeepSeek-V4.1-Flash-1214", "pack": "STQ 1.750bpw-v2 (Q6_K Engram)", "rank_badge": "Top-K LB · ≤ 125 GiB", "macro_kl": 0.08592, "fidelity_pct": 91.77, "top1_pct": 85.99, "vram_gib": 120.93, "offload_gib": 150.21, "disk_gib": 279.48, "highlight": "Top-K LB; >2× below exact ≤ 125 GiB peers (HTR 0.18558, Unsloth UD-IQ1_S 0.20152)", "digest": "6631f44fea5c" },
+      { "family": "Qwen4-35B-A3B", "pack": "STQ 3.000bpw (16GB)", "rank_badge": "Top-K LB · ≤ 14.5 GiB", "macro_kl": 0.05961, "fidelity_pct": 94.21, "top1_pct": 88.96, "vram_gib": 14.15, "offload_gib": 10.73, "disk_gib": 26.55, "highlight": "Top-K LB; 22–30% below exact ≤ 14.5 GiB peers (EXLR8 v2 0.07683, FITQ2 0.08095)", "digest": "e293c1bd88c0" }
     ]
   }
 }
