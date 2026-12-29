@@ -506,6 +506,35 @@ footer { padding: 34px 0 46px; color: var(--text-dim); font-size: 0.84rem; }
 }
 .accent-cyan .qm-advantage { border-left-color: var(--cyan); }
 .accent-green .qm-advantage { border-left-color: var(--green); }
+.qm-edge-box {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--bg-soft) 82%, transparent);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--green);
+  font-size: 0.8rem;
+  color: var(--text);
+  line-height: 1.48;
+}
+.qm-edge-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--green);
+  margin-bottom: 6px;
+}
+.qm-edge-list {
+  margin: 0;
+  padding-left: 16px;
+}
+.qm-edge-list li {
+  margin-bottom: 4px;
+}
+.qm-edge-list li:last-child {
+  margin-bottom: 0;
+}
 .qm-footnote {
   margin-top: 16px;
   padding: 11px 14px;

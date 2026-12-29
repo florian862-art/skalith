@@ -492,6 +492,17 @@ window.__SKALITH_BENCHMARKS__ = {
             "style": "muted",
             "note": "387.1 GiB total footprint"
           }
+        ],
+        "edge_title": "What STQ 3.250bpw Enables in 256 GB (2\u00d7 Spark)",
+        "edge_bullets": [
+          {
+            "label": "Official #1 (QM 85.2) + 1.0M context",
+            "text": "Outscores #2 EXLR8 k3 (QM 82.8) and #3 HTR 3.125bpw (QM 82.4) with 99.2% agentic, 99.1% reasoning, and 97.3% coding fidelity."
+          },
+          {
+            "label": "21.3 GiB smaller total footprint & 0 GiB RAM Engram",
+            "text": "366.1 GiB total vs. 387.4 GiB for #2 EXLR8 k3 \u2014 streaming Q6_K Engram directly from NVMe via Direct-I/O."
+          }
         ]
       },
       {
@@ -549,6 +560,17 @@ window.__SKALITH_BENCHMARKS__ = {
             "fid": 77.05,
             "style": "muted",
             "note": "Below QuantMark 80% fidelity floor (QM 0.0)"
+          }
+        ],
+        "edge_title": "What STQ 1.550bpw Enables on 1\u00d7 DGX Spark (128 GB)",
+        "edge_bullets": [
+          {
+            "label": ">2\u00d7 context headroom vs. #2",
+            "text": "730K BF16 KV context on a single 128 GB Spark vs. 336K for #2 SAGE REXL3 (using 1.15 GiB less VRAM and 39.8 GiB less total disk)."
+          },
+          {
+            "label": "Stays above the 80% fidelity floor",
+            "text": "94.9% reasoning, 94.7% agentic, and 90.2% coding fidelity while multiple GGUF/EXL3 Spark builds drop below 80% (QM 0.0)."
           }
         ]
       },
@@ -628,6 +650,17 @@ window.__SKALITH_BENCHMARKS__ = {
             "style": "muted",
             "note": "Matched VRAM (153.7 GiB): STQ 2.25 achieves \u221231% lower KL"
           }
+        ],
+        "edge_title": "What STQ 2.250bpw Enables vs. Heavier ~170 GiB Peers",
+        "edge_bullets": [
+          {
+            "label": "16\u201319 GiB less VRAM & >2\u00d7 free KV headroom",
+            "text": "Leaves 32.1 GiB free KV VRAM in a 192 GB tier (vs. 13.4\u201316.1 GiB on EXLR8/FITQ2/EXL3) \u2014 comfortably fits 192 GB RAM workstations with zero SSD spill."
+          },
+          {
+            "label": "23\u201349 GiB smaller disk & \u221231% KL vs. matched-VRAM GGUF",
+            "text": "Streams Q6_K Engram at 0 GiB host RAM via Direct-I/O and beats 153.7 GiB Unsloth UD-IQ2_XXS (0.06688 vs. 0.09659 KL) with 97.9% agentic & reasoning."
+          }
         ]
       },
       {
@@ -695,6 +728,17 @@ window.__SKALITH_BENCHMARKS__ = {
             "fid": 81.75,
             "style": "muted",
             "note": "+5.5 GiB more VRAM than STQ 1.550bpw Spark"
+          }
+        ],
+        "edge_title": "What STQ 1.750bpw-v2 Enables on 128 GB RAM + Single GPU Rigs",
+        "edge_bullets": [
+          {
+            "label": "Fits 128 GB host-RAM setups without heavy spill",
+            "text": "At 120.9 GiB active weights (+ 0 GiB RAM Direct-I/O Engram), it stays inside 128 GB RAM + 24 GB GPU rigs (community report: 105.5 tok/s on 1\u00d7 RTX 4090)."
+          },
+          {
+            "label": "Beats 130\u2013139 GiB GGUFs in smaller memory",
+            "text": "Lower KL than 139.1 GiB Project Maya-S (\u221218.1 GiB VRAM) and 130.0 GiB Unsloth UD-IQ1_M (\u221216% KL, \u22129.0 GiB VRAM)."
           }
         ]
       },
@@ -774,6 +818,17 @@ window.__SKALITH_BENCHMARKS__ = {
             "style": "muted",
             "note": "Official QAT 4-bit reference (STQ 3.50 achieves 2.30\u00d7 lower KL)"
           }
+        ],
+        "edge_title": "What Skalith Enables vs. FITQ 3.80bpw & Text-Only Peers",
+        "edge_bullets": [
+          {
+            "label": "Bundled DFlash-2 drafter on 16 GB GPUs (up to 572 t/s)",
+            "text": "STQ 3.50bpw uses only 11.93 GiB text weights (1.40 GiB smaller than FITQ 3.80's 13.33 GiB text-only); the 13.67 GiB figure already includes the 1.74 GiB DFlash-2 drafter that text-only FITQ/GGUF/EXLR8 builds lack."
+          },
+          {
+            "label": "Runs on 12 GB GPUs & 16 GB Windows with long context",
+            "text": "With --spec 0, 3.50bpw frees +1.40 GiB extra KV room on 16 GB (up to 256K\u2013320K on Linux), 3.00bpw fits 16 GB Windows with DFlash-2 (12.21 GiB), and 2.50bpw (9.00 GiB text) runs cleanly on 12 GB GPUs \u2014 while beating FITQ by 2.25\u00d7 KL at matched ~11.9 GiB text VRAM."
+          }
         ]
       },
       {
@@ -851,6 +906,17 @@ window.__SKALITH_BENCHMARKS__ = {
             "fid": 90.46,
             "style": "muted",
             "note": "25.0 GiB total disk"
+          }
+        ],
+        "edge_title": "What Skalith Enables vs. Lower-KL Peers on Qwen4",
+        "edge_bullets": [
+          {
+            "label": "True 32 GB RAM consumer PC fit (8.4\u20138.7 GiB less host RAM)",
+            "text": "EXLR8 v2 (33.8 GiB), FITQ2 (33.5\u201334.7 GiB), and EXL3-KFC (33.0\u201334.1 GiB) carry 19.1\u201319.4 GiB FP8 PLE tables that overflow typical 32 GB PCs; STQ's 10.73 GiB IQ4_NL PLE keeps total disk at 26.6 GiB (incl. Vision + MTP)."
+          },
+          {
+            "label": "Live native C++/CUDA engine \u2014 not offline PyTorch dequant",
+            "text": "All 4 lower-KL peers above were evaluated via offline PyTorch reference dequant (dequant_ref_only), whereas STQ was measured live in native jesdga95/basalt (13,564 t/s Blackwell MXFP8 prefill) \u2014 and scales down to 6\u201312 GB GPUs while beating all published 16 GB GGUFs."
           }
         ]
       }

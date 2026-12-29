@@ -195,6 +195,13 @@
               a.note
             )
           ).join("")}
+          ${ch.edge_bullets && ch.edge_bullets.length ? `
+            <div class="qm-edge-box">
+              <div class="qm-edge-title">${esc(ch.edge_title || "Real-World Capabilities vs. Peers")}</div>
+              <ul class="qm-edge-list">
+                ${ch.edge_bullets.map((b) => `<li><strong>${esc(b.label)}:</strong> ${esc(b.text)}</li>`).join("")}
+              </ul>
+            </div>` : ""}
         </div>`).join("");
 
       document.getElementById("tab-quantmark").innerHTML = `
