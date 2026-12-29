@@ -1,7 +1,7 @@
 // Auto-generated from site/data/benchmarks.json by scripts/render_charts.py (enables file:// offline preview)
 window.__SKALITH_BENCHMARKS__ = {
   "schema_version": "1.0",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "hardware_note": "Primary ABBA benchmarks measured on 1x RTX 5070 Ti 16 GB (Blackwell sm_120) unless noted otherwise.",
   "hero_kpis": [
     {
@@ -370,27 +370,27 @@ window.__SKALITH_BENCHMARKS__ = {
   ],
   "quantmark_submissions": {
     "leaderboard_url": "https://kindlingai.github.io/quantmark/",
-    "pr_url": "https://github.com/kindlingai/quantmark/pull/54",
-    "pr_label": "Merged PR #46 & #54",
-    "snapshot_date": "2026-12-28",
-    "total_board_arms": 483,
-    "status": "Live on Official QuantMark Leaderboard (100% Exact Full-Vocab \u00b7 483 arms)",
-    "note": "All 7 live HuggingFace STQ packs are merged and published on the official QuantMark leaderboard (format: stq, FP16 KV cache, pinned live HF commits) using 100% exact full-vocabulary FP64 KL (full_standard v1.1, 210 prompts / 208k\u2013228k scored tokens per pack) \u2014 directly apples-to-apples with every published exact peer.",
-    "methodology_note": "Apples-to-apples transparency: Every STQ value and every peer value below comes from QuantMark's identical exact_full_vocab FP64 full_standard protocol (210 prompts, live board snapshot 2026-12-28, 483 total arms). All STQ runs are measured through the live native jesdga95/basalt engine (not theoretical PyTorch dequant_ref_only). On Muse-Glimmer-1.5-30B, bundled DFlash-2 (+1.74 GiB) is included in STQ's GPU VRAM per QuantMark convention (Vision 1.61 GiB excluded).",
+    "pr_url": "https://github.com/kindlingai/quantmark/pull/60",
+    "pr_label": "Merged PR #46, #54 & #60",
+    "snapshot_date": "2026-12-29",
+    "total_board_arms": 526,
+    "status": "Live on Official QuantMark Leaderboard (100% Exact Full-Vocab \u00b7 526 arms)",
+    "note": "All 9 live HuggingFace STQ packs are merged and published on the official QuantMark leaderboard (format: stq, FP16 KV cache, pinned live HF commits) using 100% exact full-vocabulary FP64 KL (full_standard v1.1, 210 prompts / 208k\u2013228k scored tokens per pack) \u2014 holding 2\u00d7 Official #1 hardware brackets on DeepSeek-V4.1 (256 GB 2\u00d7 Spark & 128 GB 1\u00d7 Spark).",
+    "methodology_note": "Apples-to-apples transparency: Every STQ value and every peer value below comes from QuantMark's identical exact_full_vocab FP64 full_standard protocol (210 prompts, live board snapshot 2026-12-29, 526 total arms). All STQ runs are measured through the live native jesdga95/basalt engine (not theoretical PyTorch dequant_ref_only). Hardware bracket ranks (256 GB 2\u00d7 Spark: 220.90 GiB usable; 128 GB 1\u00d7 Spark: 110.45 GiB usable, \u2265128K BF16 KV context) match QuantMark's official live QM Score formula 1:1. On Muse-Glimmer-1.5-30B, bundled DFlash-2 (+1.74 GiB) is included in STQ's GPU VRAM per QuantMark convention (Vision 1.61 GiB excluded).",
     "segment_ranks": [
       {
         "model": "DeepSeek-V4.1-Flash-1214",
         "subtitle": "763B MoE \u00b7 Exact Full-Vocab (210 Prompts)",
         "accent": "ember",
-        "board_url": "https://kindlingai.github.io/quantmark/#model=ds41&scope=all&layout=flat&makers=florian862-art,EXLR8,Morrowmake,Mia-AiLab,Unsloth,peasantsmith",
+        "board_url": "https://kindlingai.github.io/quantmark/#model=ds41&scope=all&layout=flat&makers=florian862-art,EXLR8,hstolte,vcruz305,Morrowmake,Mia-AiLab,Unsloth,peasantsmith",
         "badges": [
-          "Best KL \u2264 165 GiB",
-          "Best KL \u2264 135 GiB"
+          "Official #1 \u00b7 256 GB (2\u00d7 Spark)",
+          "Official #1 \u00b7 128 GB (1\u00d7 Spark)"
         ],
-        "headline": "0.06688 KL \u00b7 93.5% Fid",
-        "pack_line": "STQ 2.250bpw (152.6 GiB VRAM) & 1.750bpw-v2 (120.9 GiB VRAM, 0.11941 KL)",
-        "summary": "Lowest published exact KL among all models \u2264 165 GiB VRAM (2.250bpw: 97.9% agentic, 97.9% reasoning; #4 in QuantMark's 192 GB tier with 32.1 GiB KV free) and \u2264 135 GiB VRAM (1.750bpw-v2 beats 130 GiB Unsloth UD-IQ1_M and 139 GiB Project Maya-S).",
-        "advantage": "Practical edge: 16\u201319 GiB less VRAM than ~170 GiB peers, beats 183\u2013200 GiB GGUFs at 152.6 GiB, and streams Q6_K Engram at 0 GiB host RAM via Direct-I/O."
+        "headline": "0.03011 KL \u00b7 97.0% Fid",
+        "pack_line": "STQ 3.250bpw (215.9 GiB \u00b7 QM 85.2) \u00b7 1.550bpw Spark (108.3 GiB \u00b7 QM 13.4) \u00b7 2.250bpw \u00b7 1.750bpw-v2",
+        "summary": "Official #1 in QuantMark's 256 GB (2\u00d7 Spark) bracket (3.250bpw: QM 85.2 vs. #2 EXLR8 k3 QM 82.8, 99.2% agentic / 99.1% reasoning / 97.3% code, 1.0M ctx) and Official #1 in 128 GB (1\u00d7 Spark) (1.550bpw: QM 13.4 vs. #2 SAGE REXL3 QM 8.4, 730K ctx, 94.9% reasoning) \u2014 plus best published exact KL \u2264 165 GiB (2.250bpw) & \u2264 135 GiB (1.750bpw-v2).",
+        "advantage": "Practical edge: All 4 tiers stream Q6_K Engram at 0 GiB host RAM via Direct-I/O, deliver 1.0M ctx on 2\u00d7 Spark and 730K ctx on 1\u00d7 Spark (>2\u00d7 #2's 336K), and beat heavier GGUFs with 16\u201328 GiB less VRAM."
       },
       {
         "model": "Muse-Glimmer-1.5-30B",
@@ -422,6 +422,132 @@ window.__SKALITH_BENCHMARKS__ = {
       }
     ],
     "peer_charts": [
+      {
+        "id": "ds41_256",
+        "title": "DeepSeek-V4.1-Flash \u00b7 256 GB (2\u00d7 Spark) Bracket",
+        "subtitle": "Official #1 in QuantMark's 256 GB (2\u00d7 Spark) hardware bracket (\u2264 220.9 GiB usable \u00b7 lower KL is better)",
+        "max_kl": 0.055,
+        "arms": [
+          {
+            "rank": "#1 \u00b7 STQ",
+            "name": "STQ 3.250bpw (Skalith)",
+            "format": "stq",
+            "vram_gib": 215.85,
+            "kl": 0.03011,
+            "fid": 97.03,
+            "style": "ember",
+            "note": "Official #1 (QM 85.2) \u00b7 1.0M ctx \u00b7 99.2% agentic / 99.1% reasoning / 97.3% code \u00b7 0 GiB RAM Engram"
+          },
+          {
+            "rank": "#2 \u00b7 EXLR8",
+            "name": "EXLR8 (k3)",
+            "format": "exlr8",
+            "vram_gib": 198.57,
+            "kl": 0.03488,
+            "fid": 96.57,
+            "style": "muted",
+            "note": "QM 82.8 \u00b7 1.0M ctx \u00b7 387.4 GiB total footprint (+21.3 GiB vs. STQ 3.25)"
+          },
+          {
+            "rank": "#3 \u00b7 HTR",
+            "name": "HTR-W1.1 3.125bpw",
+            "format": "htr",
+            "vram_gib": 204.56,
+            "kl": 0.03598,
+            "fid": 96.47,
+            "style": "muted",
+            "note": "QM 82.4 \u00b7 1.0M ctx"
+          },
+          {
+            "rank": "EXLR8",
+            "name": "EXLR8 2.93bpw",
+            "format": "exlr8",
+            "vram_gib": 193.84,
+            "kl": 0.03757,
+            "fid": 96.31,
+            "style": "muted",
+            "note": "382.7 GiB total footprint"
+          },
+          {
+            "rank": "EXL3",
+            "name": "SAGE REXL3 2.84bpw (2\u00d7 Spark)",
+            "format": "exl3",
+            "vram_gib": 194.23,
+            "kl": 0.04361,
+            "fid": 95.73,
+            "style": "muted",
+            "note": "383.1 GiB total footprint"
+          },
+          {
+            "rank": "EXL3",
+            "name": "Mia-AiLab EXL3 v3 (2.92bpw)",
+            "format": "exl3",
+            "vram_gib": 198.25,
+            "kl": 0.0471,
+            "fid": 95.4,
+            "style": "muted",
+            "note": "387.1 GiB total footprint"
+          }
+        ]
+      },
+      {
+        "id": "ds41_128",
+        "title": "DeepSeek-V4.1-Flash \u00b7 128 GB (1\u00d7 Spark) Bracket",
+        "subtitle": "Official #1 in QuantMark's 128 GB (1\u00d7 Spark) hardware bracket (\u2264 110.45 GiB usable \u00b7 lower KL is better)",
+        "max_kl": 0.28,
+        "arms": [
+          {
+            "rank": "#1 \u00b7 STQ",
+            "name": "STQ 1.550bpw (1\u00d7 Spark)",
+            "format": "stq",
+            "vram_gib": 108.27,
+            "kl": 0.19021,
+            "fid": 82.68,
+            "style": "ember",
+            "note": "Official #1 (QM 13.4) \u00b7 730K ctx (>2\u00d7 #2) \u00b7 94.9% reasoning / 94.7% agentic / 90.2% code"
+          },
+          {
+            "rank": "#2 \u00b7 EXL3",
+            "name": "SAGE REXL3 1.55bpw (1\u00d7 Spark)",
+            "format": "exl3",
+            "vram_gib": 109.42,
+            "kl": 0.20235,
+            "fid": 81.68,
+            "style": "muted",
+            "note": "QM 8.4 \u00b7 336K ctx \u00b7 +1.15 GiB VRAM & +39.8 GiB total footprint vs. STQ"
+          },
+          {
+            "rank": "#3 \u00b7 HTR",
+            "name": "HTR-W1.1 1.55bpw",
+            "format": "htr",
+            "vram_gib": 105.01,
+            "kl": 0.20439,
+            "fid": 81.51,
+            "style": "muted",
+            "note": "QM 7.6"
+          },
+          {
+            "rank": "GGUF",
+            "name": "Project Maya-XS",
+            "format": "gguf",
+            "vram_gib": 108.81,
+            "kl": 0.2424,
+            "fid": 78.47,
+            "style": "muted",
+            "note": "Below QuantMark 80% fidelity floor (QM 0.0)"
+          },
+          {
+            "rank": "EXL3",
+            "name": "Mia-AiLab EXL3 One-DGX-Spark",
+            "format": "exl3",
+            "vram_gib": 108.49,
+            "kl": 0.26068,
+            "fid": 77.05,
+            "style": "muted",
+            "note": "Below QuantMark 80% fidelity floor (QM 0.0)"
+          }
+        ]
+      },
       {
         "id": "ds41_175",
         "title": "DeepSeek-V4.1-Flash \u00b7 150\u2013175 GiB VRAM (Exact)",
@@ -547,6 +673,16 @@ window.__SKALITH_BENCHMARKS__ = {
             "note": ""
           },
           {
+            "rank": "STQ",
+            "name": "STQ 1.550bpw (1\u00d7 Spark)",
+            "format": "stq",
+            "vram_gib": 108.27,
+            "kl": 0.19021,
+            "fid": 82.68,
+            "style": "cyan",
+            "note": "Official #1 in 128 GB (1\u00d7 Spark) \u00b7 beats 113.7 GiB Unsloth UD-IQ1_S & 109.4 GiB SAGE REXL3"
+          },
+          {
             "rank": "GGUF",
             "name": "Unsloth UD-IQ1_S",
             "format": "gguf",
@@ -554,17 +690,7 @@ window.__SKALITH_BENCHMARKS__ = {
             "kl": 0.20152,
             "fid": 81.75,
             "style": "muted",
-            "note": "STQ 1.750bpw-v2 achieves \u221241% lower KL"
-          },
-          {
-            "rank": "EXL3",
-            "name": "SAGE REXL3 1.55bpw",
-            "format": "exl3",
-            "vram_gib": 109.42,
-            "kl": 0.20235,
-            "fid": 81.68,
-            "style": "muted",
-            "note": ""
+            "note": "+5.5 GiB more VRAM than STQ 1.550bpw Spark"
           }
         ]
       },
@@ -774,6 +900,19 @@ window.__SKALITH_BENCHMARKS__ = {
     "moe_fast_core": [
       {
         "family": "DeepSeek-V4.1-Flash-1214",
+        "pack": "STQ 3.250bpw (Q6_K Engram)",
+        "rank_badge": "Official #1 \u00b7 256 GB",
+        "macro_kl": 0.03011,
+        "fidelity_pct": 97.03,
+        "top1_pct": 93.17,
+        "vram_gib": 215.85,
+        "offload_gib": 150.21,
+        "disk_gib": 374.41,
+        "highlight": "Official #1 in 256 GB (2\u00d7 Spark), QM 85.2, 1.0M ctx, 99.2% agentic / 99.1% reasoning",
+        "digest": "8f61da65c68f"
+      },
+      {
+        "family": "DeepSeek-V4.1-Flash-1214",
         "pack": "STQ 2.250bpw (Q6_K Engram)",
         "rank_badge": "Best KL \u2264 165 GiB",
         "macro_kl": 0.06688,
@@ -797,6 +936,19 @@ window.__SKALITH_BENCHMARKS__ = {
         "disk_gib": 279.48,
         "highlight": "Beats 130 GiB Unsloth UD-IQ1_M (\u221216% KL) & 139 GiB Project Maya-S",
         "digest": "exact-v1.1"
+      },
+      {
+        "family": "DeepSeek-V4.1-Flash-1214",
+        "pack": "STQ 1.550bpw (1\u00d7 Spark, Q6_K Engram)",
+        "rank_badge": "Official #1 \u00b7 128 GB",
+        "macro_kl": 0.19021,
+        "fidelity_pct": 82.68,
+        "top1_pct": 81.83,
+        "vram_gib": 108.27,
+        "offload_gib": 150.21,
+        "disk_gib": 266.83,
+        "highlight": "Official #1 in 128 GB (1\u00d7 Spark), QM 13.4 vs. #2 8.4, 730K ctx, 94.9% reasoning",
+        "digest": "9e732d0e921a"
       },
       {
         "family": "Qwen4-35B-A3B",

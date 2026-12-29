@@ -217,8 +217,8 @@
         <div class="grid-2" style="margin-bottom:20px;">${peerChartsHtml}</div>
 
         <div class="card" style="margin-bottom:18px;">
-          <h3>All 7 Live STQ Submissions — 100% Exact Full-Vocab Metrics</h3>
-          <p>Exact live values published on <a href="${esc(qm.leaderboard_url)}" target="_blank" rel="noopener"><strong>kindlingai.github.io/quantmark</strong></a> (snapshot ${esc(qm.snapshot_date)}, merged PRs #46 &amp; #54). All 7 packs use QuantMark's <code>full_standard</code> (210 prompts, exact full-vocabulary FP64 KL) protocol.</p>
+          <h3>All ${(qm.moe_fast_core || []).length + (qm.dense_full_standard || []).length} Live STQ Submissions — 100% Exact Full-Vocab Metrics</h3>
+          <p>Exact live values published on <a href="${esc(qm.leaderboard_url)}" target="_blank" rel="noopener"><strong>kindlingai.github.io/quantmark</strong></a> (snapshot ${esc(qm.snapshot_date)}, ${esc(qm.pr_label)}). All ${(qm.moe_fast_core || []).length + (qm.dense_full_standard || []).length} packs use QuantMark's <code>full_standard</code> (210 prompts, exact full-vocabulary FP64 KL) protocol.</p>
           <div class="table-wrap" style="margin-top:10px;">
             <table>
               <thead>
