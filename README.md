@@ -136,9 +136,11 @@ KL-divergence (KLD) and speed numbers only mean something when the evaluation pr
 
 > **Interactive Explorer & OS VRAM Guide:** Open [`site/index.html`](site/index.html) locally in any browser (works directly via `file://` or `python3 -m http.server -d site`) or via [GitHub Pages](https://florian862-art.github.io/skalith/) once public. For technical decoder notes and Linux/Windows WDDM VRAM budgets, see [`docs/BASALT_DECODER_AND_SUPPORT.md`](docs/BASALT_DECODER_AND_SUPPORT.md).
 
-### Cross-Format QuantMark Leaderboard — Live ([`kindlingai.github.io/quantmark`](https://kindlingai.github.io/quantmark/) · Merged [`#46`](https://github.com/kindlingai/quantmark/pull/46), [`#54`](https://github.com/kindlingai/quantmark/pull/54) & [`#60`](https://github.com/kindlingai/quantmark/pull/60))
+### Cross-Format QuantMark Leaderboard — Live ([`kindlingai.github.io/quantmark`](https://kindlingai.github.io/quantmark/#model=ds41&scope=all) · Merged [`#46`](https://github.com/kindlingai/quantmark/pull/46), [`#54`](https://github.com/kindlingai/quantmark/pull/54) & [`#60`](https://github.com/kindlingai/quantmark/pull/60))
 
-All 9 live HuggingFace STQ packs are merged and published on the official **QuantMark** cross-format leaderboard (**100% `exact_full_vocab` FP64**, `full_standard` v1.1, 210 prompts, `format: stq`, FP16 KV cache) — holding **2× Official `#1` hardware brackets** on DeepSeek-V4.1 (`256 GB 2× Spark` & `128 GB 1× Spark`):
+All 9 live HuggingFace STQ packs are merged and published on the official **QuantMark** cross-format leaderboard (**100% `exact_full_vocab` FP64**, `full_standard` v1.1, 210 prompts, `format: stq`, FP16 KV cache) — holding **2× Official `#1` hardware brackets** on DeepSeek-V4.1 *(Filter on QuantMark: `DeepSeek-V4.1` · `All` · `By Hardware` → `256 GB (2× Spark)` & `128 GB (1× Spark)`)*.
+
+> **Built for real hardware, not leaderboard gaming:** We size our packs around practical GPU/RAM tiers, real OS headroom, and daily-driver usability — we do **not** build "benchmark-only" quants tuned to chase specific QuantMark buckets. When a real hardware tier lines up cleanly (such as `1×` and `2× DGX Spark`), our production packs still land right at the top (`#1`).
 
 | Model Family | Live Pack | Official Bracket / VRAM Highlight | Macro KL *(lower better)* | Fidelity | Top-1 | VRAM / Disk |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |

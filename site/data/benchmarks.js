@@ -376,13 +376,15 @@ window.__SKALITH_BENCHMARKS__ = {
     "total_board_arms": 526,
     "status": "Live on Official QuantMark Leaderboard (100% Exact Full-Vocab \u00b7 526 arms)",
     "note": "All 9 live HuggingFace STQ packs are merged and published on the official QuantMark leaderboard (format: stq, FP16 KV cache, pinned live HF commits) using 100% exact full-vocabulary FP64 KL (full_standard v1.1, 210 prompts / 208k\u2013228k scored tokens per pack) \u2014 holding 2\u00d7 Official #1 hardware brackets on DeepSeek-V4.1 (256 GB 2\u00d7 Spark & 128 GB 1\u00d7 Spark).",
+    "philosophy_note": "Built for real hardware, not leaderboard gaming: We size our packs around practical GPU/RAM tiers, real OS headroom, and daily-driver usability \u2014 we do not build \"benchmark quants\" tuned to chase specific QuantMark buckets. When a real hardware tier lines up cleanly (such as 1\u00d7 and 2\u00d7 DGX Spark), our production packs still land right at the top (#1).",
     "methodology_note": "Apples-to-apples transparency: Every STQ value and every peer value below comes from QuantMark's identical exact_full_vocab FP64 full_standard protocol (210 prompts, live board snapshot 2026-12-29, 526 total arms). All STQ runs are measured through the live native jesdga95/basalt engine (not theoretical PyTorch dequant_ref_only). Hardware bracket ranks (256 GB 2\u00d7 Spark: 220.90 GiB usable; 128 GB 1\u00d7 Spark: 110.45 GiB usable, \u2265128K BF16 KV context) match QuantMark's official live QM Score formula 1:1. On Muse-Glimmer-1.5-30B, bundled DFlash-2 (+1.74 GiB) is included in STQ's GPU VRAM per QuantMark convention (Vision 1.61 GiB excluded).",
     "segment_ranks": [
       {
         "model": "DeepSeek-V4.1-Flash-1214",
         "subtitle": "763B MoE \u00b7 Exact Full-Vocab (210 Prompts)",
         "accent": "ember",
-        "board_url": "https://kindlingai.github.io/quantmark/#model=ds41&scope=all&layout=flat&makers=florian862-art,EXLR8,hstolte,vcruz305,Morrowmake,Mia-AiLab,Unsloth,peasantsmith",
+        "board_url": "https://kindlingai.github.io/quantmark/#model=ds41&scope=all",
+        "filter_hint": "(Filter: DeepSeek-V4.1 \u00b7 All \u00b7 By Hardware \u2192 256 GB 2\u00d7 Spark / 128 GB 1\u00d7 Spark)",
         "badges": [
           "Official #1 \u00b7 256 GB (2\u00d7 Spark)",
           "Official #1 \u00b7 128 GB (1\u00d7 Spark)"
@@ -397,6 +399,7 @@ window.__SKALITH_BENCHMARKS__ = {
         "subtitle": "30B Dense \u00b7 Exact Full-Vocab (210 Prompts)",
         "accent": "green",
         "board_url": "https://kindlingai.github.io/quantmark/#model=muse-glimmer-30b&scope=all&layout=flat&makers=florian862-art,bobmaster,Unsloth,EXLR8,Meta",
+        "filter_hint": "(Filter: Muse-Glimmer-30B \u00b7 All \u00b7 All Quants \u00b7 \u2264 14 GiB)",
         "badges": [
           "Best KL \u2264 12 GiB Text",
           "98.2% Fid + Bundled DF2"
@@ -411,6 +414,7 @@ window.__SKALITH_BENCHMARKS__ = {
         "subtitle": "MoE \u00b7 Exact Full-Vocab (210 Prompts)",
         "accent": "cyan",
         "board_url": "https://kindlingai.github.io/quantmark/#model=qwen4&scope=all&layout=flat&makers=florian862-art,EXLR8,wrldsuksgo2mars,swbiggart,spiritbuun,Unsloth",
+        "filter_hint": "(Filter: Qwen4-35B-A3B \u00b7 All \u00b7 All Quants \u00b7 \u2264 14.5 GiB)",
         "badges": [
           "Beats All 16 GB GGUFs",
           "26.6 GiB Disk (32 GB PC)"

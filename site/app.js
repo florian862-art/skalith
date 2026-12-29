@@ -179,7 +179,7 @@
           <div class="qm-rank-pack">${esc(c.pack_line)}</div>
           <p class="qm-rank-desc">${esc(c.summary)}</p>
           ${c.advantage ? `<div class="qm-advantage">${esc(c.advantage)}</div>` : ""}
-          ${c.board_url ? `<a class="qm-btn-sm" style="align-self:flex-start; margin-top:4px;" href="${esc(c.board_url)}" target="_blank" rel="noopener">View on QuantMark Chart ↗</a>` : ""}
+          ${c.board_url ? `<div style="display:flex; flex-direction:column; align-items:flex-start; gap:4px; margin-top:4px;"><a class="qm-btn-sm" href="${esc(c.board_url)}" target="_blank" rel="noopener">View on QuantMark ↗</a>${c.filter_hint ? `<span style="font-size:0.74rem; color:var(--text-dim);">${esc(c.filter_hint)}</span>` : ""}</div>` : ""}
         </div>`).join("");
 
       const peerChartsHtml = (qm.peer_charts || []).map((ch) => `
@@ -210,6 +210,7 @@
             </div>
           </div>
           <p style="margin:0;">${esc(qm.note)}</p>
+          ${qm.philosophy_note ? `<div class="qm-advantage" style="margin-top:10px;">${esc(qm.philosophy_note)}</div>` : ""}
         </div>
 
         <div class="qm-rank-grid">${rankCardsHtml}</div>
