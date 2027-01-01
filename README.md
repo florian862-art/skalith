@@ -8,6 +8,7 @@
   <a href="FORMAT.md"><img src="https://img.shields.io/badge/PAIR1%20v8-36%20Types%20(W16%20%2B%20W18)-ff7a2f?style=flat-square" alt="PAIR1 v8 36 Types"></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.10%2B%20(CPU--only)-3776ab?style=flat-square" alt="Python 3.10+"></a>
   <a href="tests/"><img src="https://img.shields.io/badge/tests-24%20CPU%20conformance-22c55e?style=flat-square" alt="24 CPU Conformance Tests"></a>
+  <a href="https://huggingface.co/florian862-art"><img src="https://img.shields.io/badge/HF%20downloads-5.4M%2B%20%2F%2030d-6366f1?style=flat-square" alt="5.4M+ 30-day HuggingFace Downloads"></a>
 </p>
 
 <p align="center">
@@ -46,6 +47,8 @@
 ---
 
 ## Release Quality Standards
+
+**Why format alone is never the full story:** Asking *"which sub-4-bit format is best?"* cannot be answered in isolation. Real-world pack quality depends on **two pillars**: (1) the underlying **format & runtime technology**, and (2) at least as much on the **quantizer, calibration, and verification engineering** behind the pack — two packs using the exact same file format can behave very differently in real coding, tool calling, and long-context work. Our ambition is to push **both** pillars together, which is why we continuously ship upgraded pack generations (such as **`Qwen4 v4`** and iterative **`DeepSeek-1214`** updates) whenever a measurable lever opens up.
 
 **Why sub-4-bit verification matters:** At 1.5–3.5 bits per weight — especially on 256–384-expert MoE models — quantization is far more sensitive than standard 4-bit or 8-bit formats. **The core risk is that weak sub-4-bit packs look completely normal during initial setup and short smoke tests**, while silent regressions only appear later in real workloads:
 - **Long-context `<think>` loops:** Short replies look fine, but reasoning spirals into endless repetition or fails to close cleanly past 8k–16k tokens.
@@ -89,7 +92,7 @@ This repository ships a zero-build, CPU-only Python toolkit (no GPU quantizer in
 
 ## Available Model Packs
 
-Published `PAIR1 v8` (`STQ` `.basalt`) packs on **[`huggingface.co/florian862-art`](https://huggingface.co/florian862-art)**, grouped by hardware scaling segment *(official releases are published exclusively on Hugging Face and GitHub; third-party mirrors are community-maintained)*:
+Published `PAIR1 v8` (`STQ` `.basalt`) packs on **[`huggingface.co/florian862-art`](https://huggingface.co/florian862-art)** (**`5.4M+` 30-day Hugging Face downloads** across active flagship lines — `2.5M+` DeepSeek-V4.1, `1.5M+` Qwen4-35B-A3B, `520K+` Muse-Glimmer-1.5-30B with `320+` likes, `300K+` Hy4.1-flash; snapshot `2027-01-01`), grouped by hardware scaling segment *(official releases are published exclusively on Hugging Face and GitHub; third-party mirrors are community-maintained)*:
 
 | Model | Base License | Target Segment | Available Variants / Tiers | Primary Engine | HuggingFace |
 | :--- | :---: | :--- | :--- | :---: | :--- |
@@ -136,9 +139,9 @@ KL-divergence (KLD) and speed numbers only mean something when the evaluation pr
 
 > **Interactive Explorer & OS VRAM Guide:** Open [`site/index.html`](site/index.html) locally in any browser (works directly via `file://` or `python3 -m http.server -d site`) or live via [GitHub Pages](https://florian862-art.github.io/skalith/). For technical decoder notes and Linux/Windows WDDM VRAM budgets, see [`docs/BASALT_DECODER_AND_SUPPORT.md`](docs/BASALT_DECODER_AND_SUPPORT.md).
 
-### Cross-Format QuantMark Leaderboard — Live ([`kindlingai.github.io/quantmark`](https://kindlingai.github.io/quantmark/#model=ds41&scope=all) · Merged [`#46`](https://github.com/kindlingai/quantmark/pull/46), [`#54`](https://github.com/kindlingai/quantmark/pull/54), [`#60`](https://github.com/kindlingai/quantmark/pull/60), [`#154`](https://github.com/kindlingai/quantmark/pull/154) + `STQAdapter` [`#153`](https://github.com/kindlingai/quantmark/pull/153)/[`#157`](https://github.com/kindlingai/quantmark/pull/157))
+### Cross-Format QuantMark Leaderboard — Live ([`kindlingai.github.io/quantmark`](https://kindlingai.github.io/quantmark/#model=ds41&scope=all&layout=flat&rank=kl&comm_frontier=1&makers=florian862-art,EXLR8,vcruz305) · Merged [`#46`](https://github.com/kindlingai/quantmark/pull/46), [`#54`](https://github.com/kindlingai/quantmark/pull/54), [`#60`](https://github.com/kindlingai/quantmark/pull/60), [`#154`](https://github.com/kindlingai/quantmark/pull/154) + `STQAdapter` [`#153`](https://github.com/kindlingai/quantmark/pull/153)/[`#157`](https://github.com/kindlingai/quantmark/pull/157))
 
-All **14** live HuggingFace STQ packs (`6× Qwen4` incl. `5× v4`, `4× DeepSeek-V4.1`, `4× Muse-Glimmer`) are merged and published on **QuantMark** (**100% `exact_full_vocab` FP64**, `full_standard` v1.1, 210 prompts, `format: stq`, FP16 KV cache). Currently, all 14 arms appear in QuantMark's **`Community` tier** *(sorted below `Verified` rows in tables/`By Hardware` views; toggle **"Include Community in frontier"** on the Pareto chart)* while posting the highest exact `QM Score` in both DeepSeek DGX Spark brackets (`256 GB` & `128 GB`) — our Apache-2.0 `STQAdapter` (`#153` & `#157`) was merged upstream on `2027-01-01` to enable **`Verified` (`444`-row vault)** promotion.
+All **14** live HuggingFace STQ packs (`6× Qwen4` incl. `5× v4`, `4× DeepSeek-V4.1`, `4× Muse-Glimmer`) are merged and published on **QuantMark** (**100% `exact_full_vocab` FP64**, `full_standard` v1.1, 210 prompts, `format: stq`, FP16 KV cache). *Note on QuantMark's table order:* QuantMark currently sorts all **`Community` tier** submissions below `Verified` rows regardless of KL — compare `Macro KL` / `Fidelity` directly or use our pre-filtered flat KL links ([DeepSeek-V4.1](https://kindlingai.github.io/quantmark/#model=ds41&scope=all&layout=flat&rank=kl&comm_frontier=1&makers=florian862-art,EXLR8,vcruz305) · [Qwen4](https://kindlingai.github.io/quantmark/#model=qwen4&scope=all&layout=flat&rank=kl&comm_frontier=1&makers=florian862-art,wrldsuksgo2mars,BobClawblaw,EXLR8,swbiggart,spiritbuun) · [Muse-Glimmer](https://kindlingai.github.io/quantmark/#model=muse-glimmer-30b&scope=all&layout=flat&rank=kl&comm_frontier=1&makers=florian862-art,bobmaster,netprojects,Unsloth,EXLR8,Meta)) with **"Include Community in frontier"** enabled. Our Apache-2.0 `STQAdapter` (`#153` & `#157`) was merged upstream on `2027-01-01` to enable **`Verified` (`444`-row vault)** promotion.
 
 > **Built for real hardware, not leaderboard gaming:** We size our packs around practical GPU/RAM tiers, real OS headroom, and daily-driver usability — we do **not** build "benchmark-only" quants tuned to chase specific QuantMark buckets. When a real hardware tier lines up cleanly (such as `1×` and `2× DGX Spark`), our production packs still achieve the top exact scores in those brackets.
 

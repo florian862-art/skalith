@@ -369,13 +369,13 @@ window.__SKALITH_BENCHMARKS__ = {
     }
   ],
   "quantmark_submissions": {
-    "leaderboard_url": "https://kindlingai.github.io/quantmark/",
+    "leaderboard_url": "https://kindlingai.github.io/quantmark/#model=ds41&scope=all&layout=flat&rank=kl&comm_frontier=1&makers=florian862-art,EXLR8,vcruz305",
     "pr_url": "https://github.com/kindlingai/quantmark/pull/154",
     "pr_label": "Merged PR #46, #54, #60, #154 + STQAdapter #153/#157",
     "snapshot_date": "2027-01-01",
     "total_board_arms": 784,
-    "status": "Live on Official QuantMark Leaderboard (100% Exact Full-Vocab \u00b7 784 arms)",
-    "note": "All 14 live HuggingFace STQ packs (6\u00d7 Qwen4 incl. 5\u00d7 v4, 4\u00d7 DeepSeek-V4.1, 4\u00d7 Muse-Glimmer) are merged and published on QuantMark (format: stq, FP16 KV cache, pinned live HF commits) using 100% exact full-vocabulary FP64 KL (full_standard v1.1, 210 prompts / 208k\u2013228k scored tokens per pack). All 14 arms currently sit in QuantMark's Community tier (sorted below Verified rows until private-vault reproduction) while posting the highest exact QM Scores in both DGX Spark brackets (256 GB & 128 GB); our clean-room Apache-2.0 STQAdapter (#153 & #157) was merged upstream on 2027-01-01 to enable Verified (444-row vault) promotion.",
+    "status": "Live on QuantMark (100% Exact Full-Vocab \u00b7 784 arms)",
+    "note": "All 14 live HuggingFace STQ packs (6\u00d7 Qwen4 incl. 5\u00d7 v4, 4\u00d7 DeepSeek-V4.1, 4\u00d7 Muse-Glimmer) are merged and published on QuantMark (format: stq, FP16 KV cache, pinned live HF commits) using 100% exact full-vocabulary FP64 KL (full_standard v1.1, 210 prompts / 208k\u2013228k scored tokens per pack). All 14 arms currently sit in QuantMark's Community tier (sorted below Verified rows regardless of KL \u2014 compare Macro KL / Fidelity directly or view the Pareto frontier with Community enabled); our clean-room Apache-2.0 STQAdapter (#153 & #157) was merged upstream on 2027-01-01 to enable Verified (444-row vault) promotion.",
     "philosophy_note": "Built for real hardware, not leaderboard gaming: We size our packs around practical GPU/RAM tiers, real OS headroom, and daily-driver usability \u2014 we do not build \"benchmark quants\" tuned to chase specific QuantMark buckets. When a real hardware tier lines up cleanly (such as 1\u00d7 and 2\u00d7 DGX Spark), our production packs still achieve the top exact scores in those brackets.",
     "methodology_note": "Apples-to-apples transparency & visibility note: Every STQ value and every peer value below comes from QuantMark's identical exact_full_vocab FP64 protocol (live board snapshot 2027-01-01, 784 total arms). All 14 STQ runs are measured through the live native jesdga95/basalt engine on the 210-prompt public split and currently appear in QuantMark's Community tier (is_primary_ranked: false \u2014 sorted below Verified rows in tables/By Hardware views; enable \"Include Community in frontier\" on QuantMark's Pareto chart to display them on the frontier). Our Apache-2.0 STQAdapter (#153 & #157) is now merged upstream to enable independent Verified (444-row vault) scoring. Hardware-bracket QM Scores (256 GB 2\u00d7 Spark: 220.90 GiB usable; 128 GB 1\u00d7 Spark: 110.45 GiB usable, \u2265128K BF16 KV context) match QuantMark's live formula 1:1. On Muse-Glimmer-1.5-30B, bundled DFlash-2 (+1.74 GiB) is included in STQ's GPU VRAM per QuantMark convention (Vision 1.61 GiB excluded).",
     "segment_ranks": [
@@ -383,8 +383,8 @@ window.__SKALITH_BENCHMARKS__ = {
         "model": "DeepSeek-V4.1-Flash-1214",
         "subtitle": "763B MoE \u00b7 Exact Full-Vocab (210 Prompts \u00b7 Community Tier)",
         "accent": "ember",
-        "board_url": "https://kindlingai.github.io/quantmark/#model=ds41&scope=all",
-        "filter_hint": "(QuantMark: DeepSeek-V4.1 \u00b7 All \u00b7 Community section below Verified \u00b7 toggle 'Include Community in frontier')",
+        "board_url": "https://kindlingai.github.io/quantmark/#model=ds41&scope=all&layout=flat&rank=kl&comm_frontier=1&makers=florian862-art,EXLR8,vcruz305",
+        "filter_hint": "(Pre-filtered flat KL view + Community frontier enabled; Community rows sort below Verified \u2014 compare Macro KL directly)",
         "badges": [
           "Top Exact Score \u00b7 256 GB (2\u00d7 Spark)",
           "Top Exact Score \u00b7 128 GB (1\u00d7 Spark)"
@@ -398,8 +398,8 @@ window.__SKALITH_BENCHMARKS__ = {
         "model": "Muse-Glimmer-1.5-30B",
         "subtitle": "30B Dense \u00b7 Exact Full-Vocab (210 Prompts \u00b7 Community Tier)",
         "accent": "green",
-        "board_url": "https://kindlingai.github.io/quantmark/#model=muse-glimmer-30b&scope=all&layout=flat&makers=florian862-art,bobmaster,netprojects,Unsloth,EXLR8,Meta",
-        "filter_hint": "(QuantMark: Muse-Glimmer-30B \u00b7 All \u00b7 Community section \u00b7 toggle 'Include Community in frontier')",
+        "board_url": "https://kindlingai.github.io/quantmark/#model=muse-glimmer-30b&scope=all&layout=flat&rank=kl&comm_frontier=1&makers=florian862-art,bobmaster,netprojects,Unsloth,EXLR8,Meta",
+        "filter_hint": "(Pre-filtered flat KL view + Community frontier enabled; Community rows sort below Verified \u2014 compare Macro KL directly)",
         "badges": [
           "Lowest Exact KL \u2264 12 GiB Text",
           "98.2% Fid + Bundled DF2"
@@ -413,8 +413,8 @@ window.__SKALITH_BENCHMARKS__ = {
         "model": "Qwen4-35B-A3B",
         "subtitle": "MoE \u00b7 5\u00d7 v4 Live \u00b7 Exact Full-Vocab (210 Prompts \u00b7 Community Tier)",
         "accent": "cyan",
-        "board_url": "https://kindlingai.github.io/quantmark/#model=qwen4&scope=all&layout=flat&makers=florian862-art,EXLR8,wrldsuksgo2mars,swbiggart,spiritbuun,Unsloth",
-        "filter_hint": "(QuantMark: Qwen4-35B-A3B \u00b7 All \u00b7 Community section \u00b7 toggle 'Include Community in frontier')",
+        "board_url": "https://kindlingai.github.io/quantmark/#model=qwen4&scope=all&layout=flat&rank=kl&comm_frontier=1&makers=florian862-art,wrldsuksgo2mars,BobClawblaw,EXLR8,swbiggart,spiritbuun",
+        "filter_hint": "(Pre-filtered flat KL view + Community frontier enabled; Community rows sort below Verified \u2014 compare Macro KL directly)",
         "badges": [
           "Lowest 32 GB PC KL \u2264 14.5 GiB",
           "0.07743 KL \u00b7 92.6% Fid"

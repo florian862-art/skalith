@@ -78,7 +78,7 @@
             </div>
             <div class="qm-actions">
               <a class="qm-btn-sm" href="#benchmarks">Compare Charts ↓</a>
-              <a class="qm-btn-sm qm-btn-live" href="https://kindlingai.github.io/quantmark/#model=ds41&scope=all" target="_blank" rel="noopener">QuantMark Board ↗</a>
+              <a class="qm-btn-sm qm-btn-live" href="https://kindlingai.github.io/quantmark/#model=ds41&scope=all&layout=flat&rank=kl&comm_frontier=1&makers=florian862-art,EXLR8,vcruz305" target="_blank" rel="noopener">QuantMark Board ↗</a>
             </div>
           </div>
           <ul class="hero-qm-bullets">
@@ -87,7 +87,7 @@
             <li><span class="hero-qm-rank rank-green">Lowest Exact KL ≤ 12 GiB Text</span> <strong>Muse-Glimmer 30B</strong> — 0.0178 KL in 11.93 GiB text (+ bundled DFlash-2, up to 572 t/s; opt-in compact <code>*-STQDrafter.basalt</code> live on Basalt main)</li>
           </ul>
           <p style="margin:8px 0 0; font-size:0.8rem; color:var(--text-muted);">
-            <strong>Transparency note:</strong> All 14 STQ arms are live on QuantMark (100% <code>exact_full_vocab</code> FP64, 210 public rows) and currently appear in QuantMark's <code>Community</code> section (sorted below <code>Verified</code> rows; enable <em>"Include Community in frontier"</em> on the Pareto chart). Our Apache-2.0 <code>STQAdapter</code> (<a href="https://github.com/kindlingai/quantmark/pull/153" target="_blank" rel="noopener">#153</a>/<a href="https://github.com/kindlingai/quantmark/pull/157" target="_blank" rel="noopener">#157</a>) was merged upstream on <code>2027-01-01</code> to enable promotion to QuantMark's <code>Verified</code> (444-row vault) tier.
+            <strong>Note on QuantMark table order:</strong> QuantMark currently sorts all <code>Community</code> submissions below <code>Verified</code> rows regardless of KL — compare the <code>Macro KL</code> / <code>Fidelity</code> values directly or use our pre-filtered links with <em>"Include Community in frontier"</em> enabled. Our Apache-2.0 <code>STQAdapter</code> (<a href="https://github.com/kindlingai/quantmark/pull/153" target="_blank" rel="noopener">#153</a>/<a href="https://github.com/kindlingai/quantmark/pull/157" target="_blank" rel="noopener">#157</a>) was merged upstream on <code>2027-01-01</code> to enable <code>Verified</code> (444-row vault) scoring.
           </p>
         </div>
       </div>
@@ -98,10 +98,12 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-eyebrow">Why Sub-4-Bit Verification Matters</div>
-          <h2>Silent Risks &amp; Release Quality Standards</h2>
+          <h2>Format Technology × Quantizer Engineering &amp; Release Quality Standards</h2>
           <p>
-            At 1.5–3.5 bits per weight — especially on 256–384-expert MoE models — quantization is far more sensitive than standard 4-bit or 8-bit formats.
-            <strong>Weak sub-4-bit packs look completely normal during initial setup and short smoke tests</strong>, while silent defects only surface in real work.
+            <strong>Real-world sub-4-bit quality is never decided by the file format alone.</strong> It depends on two pillars:
+            (1) the underlying format &amp; runtime technology, and (2) at least as much on the <strong>quantizer, calibration, and verification engineering</strong> behind each pack —
+            two packs in the exact same format can behave worlds apart in real coding, tool calling, and long reasoning.
+            Our ambition is to push <strong>both</strong> pillars together, which is why we continuously ship upgraded pack generations (such as <code>Qwen4 v4</code> and iterative <code>DeepSeek-1214</code> updates) whenever a measurable lever opens up — and why every release passes strict gates against the silent defects below.
           </p>
         </div>
 
@@ -201,11 +203,13 @@
     <section id="packs">
       <div class="wrap">
         <div class="sec-head">
-          <div class="sec-eyebrow">Published Releases</div>
+          <div class="sec-eyebrow">Published Releases · 5.4M+ 30-Day HF Downloads (Snapshot 2027-01-01)</div>
           <h2>Available <code>PAIR1 v8</code> Model Packs by Hardware Segment</h2>
           <p>
             Published exclusively on <a href="https://huggingface.co/florian862-art" target="_blank" rel="noopener"><strong>huggingface.co/florian862-art</strong></a>
-            and <a href="https://github.com/florian862-art/skalith" target="_blank" rel="noopener"><strong>GitHub</strong></a> (third-party mirrors are community-maintained), built and tested for upstream <a href="https://github.com/jesdga95/basalt#readme" target="_blank" rel="noopener"><code>jesdga95/basalt</code></a>
+            and <a href="https://github.com/florian862-art/skalith" target="_blank" rel="noopener"><strong>GitHub</strong></a> (third-party mirrors are community-maintained) —
+            currently over <strong>5.4M 30-day downloads</strong> across active flagship lines (<code>2.5M+</code> DeepSeek-V4.1, <code>1.5M+</code> Qwen4-35B-A3B, <code>520K+</code> Muse-Glimmer-1.5-30B with <code>320+</code> likes, <code>300K+</code> Hy4.1-flash; snapshot <code>2027-01-01</code>) —
+            built and tested for upstream <a href="https://github.com/jesdga95/basalt#readme" target="_blank" rel="noopener"><code>jesdga95/basalt</code></a>
             (full 36-type native GPU/CPU/DGX Spark decoders).
             <em>Note:</em> Downstream forks such as <a href="https://github.com/KurrynDev13/Basalt-Ada" target="_blank" rel="noopener"><code>Basalt-Ada</code></a> (RTX 40-series) inherit upstream Basalt's <code>PAIR1 W16</code> decoders, though primary testing targets upstream <code>jesdga95/basalt</code>.
           </p>
