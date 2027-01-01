@@ -246,7 +246,7 @@
                 ${qm.dense_full_standard.map((r) => `
                   <tr>
                     <td><strong>Muse-Glimmer-1.5-30B</strong><br><span class="mono" style="color:var(--text-muted);">${esc(r.pack)}</span></td>
-                    <td><span class="badge ${r.rank_badge.startsWith("Best") ? "badge-prod" : "badge-watch"}">${esc(r.rank_badge)}</span></td>
+                    <td><span class="badge ${r.rank_badge.startsWith("Best") || r.rank_badge.startsWith("Lowest") ? "badge-prod" : "badge-watch"}">${esc(r.rank_badge)}</span></td>
                     <td class="mono">full_standard (exact)</td>
                     <td class="mono"><strong>${r.macro_kl.toFixed(5)}</strong></td>
                     <td class="mono">${r.fidelity_pct.toFixed(2)}%</td>

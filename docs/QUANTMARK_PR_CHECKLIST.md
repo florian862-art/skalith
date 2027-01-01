@@ -1,6 +1,8 @@
 # QuantMark Integration Checklist (`dequant_ref_only` & `Verified`)
 
-This checklist documents how to wire `skalith` (`BasaltPair1Adapter`) into [`kindlingai/quantmark`](https://github.com/kindlingai/quantmark) so `.basalt` `PAIR1 v8` packs (dense and MoE) can be independently reproduced under QuantMark's **`dequant_ref_only`** backend and audited for **`Verified` (`benchmax: OK`)** badges.
+> **Status (`2027-01-01`):** **✅ Upstream Merged!** The clean-room Apache-2.0 **`STQAdapter`** (`quant/kl_eval/loaders/stq_adapter.py`, `quantmark eval --format stq` & `verify-fast --backend stq`) is merged upstream in `kindlingai/quantmark` via [**PR `#153`**](https://github.com/kindlingai/quantmark/pull/153) (`.basalt` v2/v3 & `PAIR1 v8`) and [**PR `#157`**](https://github.com/kindlingai/quantmark/pull/157) (`deepseek41` support).
+
+This checklist documents how `PAIR1 v8` (`.basalt`) packs integrate with [`kindlingai/quantmark`](https://github.com/kindlingai/quantmark) under QuantMark's **`dequant_ref_only`** backend for independent **`Verified` (`444`-row vault)** verification.
 
 ---
 
@@ -54,4 +56,4 @@ This checklist documents how to wire `skalith` (`BasaltPair1Adapter`) into [`kin
   ```bash
   python3 -m quant.kl_eval validate --check-hf submissions/<model>/<provider>/<quant>.json
   ```
-- [ ] **Benchmax & Clean-Base policy:** Confirm unmodified clean-base teacher SHA, exact pinned HuggingFace commit SHA, zero abliterated/fine-tuned weights, and reproducible receipt digest (`run_digest_sha256`).
+- [ ] **Benchmax & Clean-Base policy:** Confirm unmodified clean-base teacher SHA, exact pinned HuggingFace commit SHA, zero behavior-modified or fine-tuned weights, and reproducible receipt digest (`run_digest_sha256`).

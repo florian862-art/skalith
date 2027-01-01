@@ -70,24 +70,24 @@
         </div>
         <div id="hero-kpis" class="kpi-grid" aria-live="polite"></div>
 
-        <div class="hero-qm-strip" aria-label="Official QuantMark Leaderboard Highlights">
+        <div class="hero-qm-strip" aria-label="QuantMark Leaderboard Highlights">
           <div class="hero-qm-head">
             <div class="hero-qm-title">
-              <span class="badge badge-prod">Live on QuantMark · 100% Exact Full-Vocab</span>
-              <strong>2× Official QuantMark #1 Brackets — Built for Real Hardware, Not Leaderboard Gaming</strong>
+              <span class="badge badge-prod">Live on QuantMark · 14 Exact Arms · Community Tier (STQAdapter Merged)</span>
+              <strong>Top Exact Scores Across Spark &amp; Consumer Hardware — Built for Real Hardware, Not Leaderboard Gaming</strong>
             </div>
             <div class="qm-actions">
               <a class="qm-btn-sm" href="#benchmarks">Compare Charts ↓</a>
-              <a class="qm-btn-sm qm-btn-live" href="https://kindlingai.github.io/quantmark/#model=ds41&scope=all" target="_blank" rel="noopener">Official Board ↗</a>
+              <a class="qm-btn-sm qm-btn-live" href="https://kindlingai.github.io/quantmark/#model=ds41&scope=all" target="_blank" rel="noopener">QuantMark Board ↗</a>
             </div>
           </div>
           <ul class="hero-qm-bullets">
-            <li><span class="hero-qm-rank rank-ember">2× Official #1 (256 GB &amp; 128 GB)</span> <strong>DeepSeek-V4.1</strong> <em>(Filter: DeepSeek-V4.1 · All · By Hardware → 256 GB 2× Spark / 128 GB 1× Spark)</em> — 3.250bpw (0.0301 KL, 97.0% Fid) &amp; 1.550bpw Spark (QM 13.4, 730K ctx) + best KL ≤ 165 &amp; ≤ 135 GiB (0 GiB RAM Engram)</li>
-            <li><span class="hero-qm-rank rank-green">Best KL ≤ 12 GiB Text</span> <strong>Muse-Glimmer 30B</strong> <em>(Filter: Muse-Glimmer-30B · All · All Quants)</em> — 0.0178 KL in 11.93 GiB text (+ bundled DFlash-2, up to 572 t/s)</li>
-            <li><span class="hero-qm-rank rank-cyan">Beats All 16 GB GGUFs</span> <strong>Qwen4-35B-A3B</strong> <em>(Filter: Qwen4-35B-A3B · All · All Quants)</em> — 0.0865 KL in 26.6 GiB total disk (7–8 GiB smaller · 32 GB PC fit)</li>
+            <li><span class="hero-qm-rank rank-ember">Top Exact Score · 256 GB &amp; 128 GB</span> <strong>DeepSeek-V4.1</strong> <em>(Community tier, pending vault verification)</em> — 3.250bpw (0.0301 KL, QM 85.2 vs. Verified #1 82.8) &amp; 1.550bpw Spark (QM 13.4 vs. Verified #1 8.4, 730K ctx) + lowest exact KL ≤ 165 &amp; ≤ 135 GiB</li>
+            <li><span class="hero-qm-rank rank-cyan">Lowest 32 GB PC KL ≤ 14.5 GiB</span> <strong>Qwen4-35B-A3B v4 (5× Live)</strong> — 3.200bpw-16GB hits 0.0774 KL (92.6% Fid, 25.2 GiB active — beats FITQ 2.0, UTQ, EXL3-KFC &amp; all ≤ 15.5 GiB GGUFs); 4.000bpw-24GB hits 0.0501 KL (95.1% Fid)</li>
+            <li><span class="hero-qm-rank rank-green">Lowest Exact KL ≤ 12 GiB Text</span> <strong>Muse-Glimmer 30B</strong> — 0.0178 KL in 11.93 GiB text (+ bundled DFlash-2, up to 572 t/s; opt-in compact <code>*-STQDrafter.basalt</code> live on Basalt main)</li>
           </ul>
           <p style="margin:8px 0 0; font-size:0.8rem; color:var(--text-muted);">
-            <strong>No benchmark-only quants:</strong> We size packs around real GPU/RAM tiers, OS headroom, and daily-driver usability rather than chasing leaderboard buckets — and when a real hardware tier lines up (like <code>1×</code> &amp; <code>2× DGX Spark</code>), our production packs still land right at <code>#1</code>.
+            <strong>Transparency note:</strong> All 14 STQ arms are live on QuantMark (100% <code>exact_full_vocab</code> FP64, 210 public rows) and currently appear in QuantMark's <code>Community</code> section (sorted below <code>Verified</code> rows; enable <em>"Include Community in frontier"</em> on the Pareto chart). Our Apache-2.0 <code>STQAdapter</code> (<a href="https://github.com/kindlingai/quantmark/pull/153" target="_blank" rel="noopener">#153</a>/<a href="https://github.com/kindlingai/quantmark/pull/157" target="_blank" rel="noopener">#157</a>) was merged upstream on <code>2027-01-01</code> to enable promotion to QuantMark's <code>Verified</code> (444-row vault) tier.
           </p>
         </div>
       </div>
@@ -122,8 +122,8 @@
 
         <div class="grid-2">
           <div class="card">
-            <h3>1. Strictly Full-Precision, Unmodified Base Weights</h3>
-            <p>Every pack is quantized directly from unmodified full-precision (<strong>BF16 / FP16</strong>) master weights — <strong>never</strong> downquanted from FP8/NVFP4, and <strong>never</strong> abliterated or reasoning-modified. If clean full-precision weights are unavailable, we do not release a pack. For custom behavior, engines often support loading <strong>LoRA adapters</strong> cleanly at runtime.</p>
+            <h3>1. Strictly Full-Precision, Unmodified Base Weights + Native Runtime LoRA</h3>
+            <p>Every pack is quantized directly from unmodified full-precision (<strong>BF16 / FP16</strong>) master weights — <strong>never</strong> downquanted from FP8/NVFP4, and <strong>never</strong> behavior-modified. If clean full-precision weights are unavailable, we do not release a pack. For custom behavior or domain adaptation, <code>jesdga95/basalt</code> (<code>main</code>) natively supports loading <strong>runtime LoRA adapters (<code>--adapter</code>)</strong> directly on STQ packs (<code>Qwen4</code>, <code>Hy4.1</code>, <code>DeepSeek-V4.1</code>, and <code>Muse-Glimmer</code>) without degrading the base weights.</p>
           </div>
           <div class="card">
             <h3>2. Workload-Matched Calibration</h3>
@@ -184,7 +184,7 @@
                   <li>Start strictly from clean <strong>BF16/FP16</strong> weights — never downquant from FP8, NVFP4, or 4-bit checkpoints.</li>
                   <li>Do not trust WikiText or short smoke tests alone — test coding, JSON, multi-turn tool calls, and <code>8k–16k</code> greedy (<code>T=0</code>, loop-breaker off) stability runs.</li>
                   <li>Size for real OS VRAM overhead (especially Windows WDDM's <code>~1.5–2.0 GiB</code>) via the matrix below.</li>
-                  <li>Use runtime <strong>LoRA adapters</strong> for behavior changes instead of abliterated or reasoning-patched checkpoints.</li>
+                  <li>Use Basalt's native runtime <strong>LoRA adapters (<code>--adapter</code>)</strong> for customization while keeping base weights unmodified.</li>
                 </ol>
               </li>
             </ul>
@@ -204,8 +204,8 @@
           <div class="sec-eyebrow">Published Releases</div>
           <h2>Available <code>PAIR1 v8</code> Model Packs by Hardware Segment</h2>
           <p>
-            Published on <a href="https://huggingface.co/florian862-art" target="_blank" rel="noopener"><strong>huggingface.co/florian862-art</strong></a>
-            and built/tested for upstream <a href="https://github.com/jesdga95/basalt#readme" target="_blank" rel="noopener"><code>jesdga95/basalt</code></a>
+            Published exclusively on <a href="https://huggingface.co/florian862-art" target="_blank" rel="noopener"><strong>huggingface.co/florian862-art</strong></a>
+            and <a href="https://github.com/florian862-art/skalith" target="_blank" rel="noopener"><strong>GitHub</strong></a> (third-party mirrors are community-maintained), built and tested for upstream <a href="https://github.com/jesdga95/basalt#readme" target="_blank" rel="noopener"><code>jesdga95/basalt</code></a>
             (full 36-type native GPU/CPU/DGX Spark decoders).
             <em>Note:</em> Downstream forks such as <a href="https://github.com/KurrynDev13/Basalt-Ada" target="_blank" rel="noopener"><code>Basalt-Ada</code></a> (RTX 40-series) inherit upstream Basalt's <code>PAIR1 W16</code> decoders, though primary testing targets upstream <code>jesdga95/basalt</code>.
           </p>
@@ -235,7 +235,7 @@
         <div class="grid-2">
           <div class="card">
             <h3>1. Unmodified Official Base Models</h3>
-            <p>Quantized directly from unmodified official <strong>BF16</strong> checkpoints — no fine-tuning, no abliteration, no hidden behavioral edits, and full upstream model licenses preserved verbatim.</p>
+            <p>Quantized directly from unmodified official <strong>BF16</strong> checkpoints — no fine-tuning, no hidden behavioral edits, and full upstream model licenses preserved verbatim (customize cleanly via Basalt runtime <code>--adapter</code> LoRAs).</p>
           </div>
           <div class="card">
             <h3>2. Multi-Domain BF16 Reference Suites</h3>
@@ -247,7 +247,7 @@
           </div>
           <div class="card">
             <h3>4. Independent Audit &amp; Cross-Format Reference</h3>
-            <p>Every pack can be audited locally on CPU with <code>skalith-verify</code> (structure, finite <code>suh</code>/<code>svh</code> scales, SHA-256, metadata). Community reports are listed separately, and all 9 signed flagship dense &amp; MoE packs are <strong>live on the official <a href="https://kindlingai.github.io/quantmark/" target="_blank" rel="noopener">QuantMark Leaderboard</a></strong> using 100% <strong>exact full-vocabulary FP64</strong> scoring (merged <a href="https://github.com/kindlingai/quantmark/pull/46" target="_blank" rel="noopener"><code>#46</code></a>, <a href="https://github.com/kindlingai/quantmark/pull/54" target="_blank" rel="noopener"><code>#54</code></a> &amp; <a href="https://github.com/kindlingai/quantmark/pull/60" target="_blank" rel="noopener"><code>#60</code></a>).</p>
+            <p>Every pack can be audited locally on CPU with <code>skalith-verify</code> (structure, finite <code>suh</code>/<code>svh</code> scales, SHA-256, metadata). Community reports are listed separately, all <strong>14</strong> signed flagship dense &amp; MoE packs are <strong>live on the official <a href="https://kindlingai.github.io/quantmark/" target="_blank" rel="noopener">QuantMark Leaderboard</a></strong> using 100% <strong>exact full-vocabulary FP64</strong> scoring (merged <a href="https://github.com/kindlingai/quantmark/pull/46" target="_blank" rel="noopener"><code>#46</code></a>, <a href="https://github.com/kindlingai/quantmark/pull/54" target="_blank" rel="noopener"><code>#54</code></a>, <a href="https://github.com/kindlingai/quantmark/pull/60" target="_blank" rel="noopener"><code>#60</code></a> &amp; <a href="https://github.com/kindlingai/quantmark/pull/154" target="_blank" rel="noopener"><code>#154</code></a>), and our clean-room Apache-2.0 <strong><code>STQAdapter</code></strong> (<a href="https://github.com/kindlingai/quantmark/pull/153" target="_blank" rel="noopener"><code>#153</code></a> &amp; <a href="https://github.com/kindlingai/quantmark/pull/157" target="_blank" rel="noopener"><code>#157</code></a>) is <strong>merged upstream</strong>.</p>
           </div>
         </div>
       </div>
@@ -406,8 +406,8 @@
             <p><code>10.73 GiB IQ4_NL</code> PLE on Qwen4 (vs. 38.15 GB uncompressed) and <strong>0 GiB RAM</strong> Direct-I/O <code>Q6_K</code> Engram on 763B DeepSeek keep flagship MoEs practical on consumer workstations.</p>
           </div>
           <div class="card">
-            <h3>Native Speculative Decoding</h3>
-            <p>First-class <strong>DFlash-2</strong> (<code>--spec 16</code>, up to <code>572.6 t/s</code> on Muse-Glimmer) and <strong>DSpark / MTP</strong> support bundled cleanly inside a single <code>.basalt</code> container.</p>
+            <h3>Native Speculative Decoding &amp; Runtime LoRA</h3>
+            <p>First-class <strong>DFlash-2</strong> (<code>--spec 16</code>, up to <code>572.6 t/s</code> + opt-in compact <code>STQ_PAIR1</code> drafter on <code>main</code>), <strong>DSpark / MTP</strong>, and native <strong>runtime LoRA (<code>--adapter</code>)</strong> directly on <code>Qwen4</code>, <code>Hy4.1</code>, <code>DeepSeek-V4.1</code>, and <code>Muse-Glimmer</code> STQ packs.</p>
           </div>
         </div>
 

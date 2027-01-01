@@ -120,7 +120,7 @@ def render_kpi_overview(data: dict) -> str:
     <text x="365" y="28" text-anchor="middle" font-family="{FONT_MONO}" font-size="12" font-weight="700" fill="#FF8A47">10.73 GiB PLE</text>
     <text x="18" y="47" font-family="{FONT_SANS}" font-size="10.5" font-weight="500" fill="#7B879B">Total Disk = Weights + PLE Table (lower is better)</text>
 
-    <text x="18" y="80" font-family="{FONT_SANS}" font-size="11.5" font-weight="600" fill="#C8D3E3">Basalt PAIR1 3.00bpw (IQ4_NL PLE)</text>
+    <text x="18" y="80" font-family="{FONT_SANS}" font-size="11.5" font-weight="600" fill="#C8D3E3">Basalt PAIR1 v4 3.20bpw (IQ4_NL PLE)</text>
     <rect x="18" y="88" width="{w_p3_a:.1f}" height="20" rx="5" fill="url(#accent)"/>
     <text x="{26 + w_p3_a:.1f}" y="102" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="#F3F6FA">{disk_basalt:.2f} GiB ({ple_basalt:.2f} PLE)</text>
 
@@ -147,7 +147,7 @@ def render_kpi_overview(data: dict) -> str:
   </g>
 
   <!-- Footer -->
-  <text x="28" y="484" font-family="{FONT_SANS}" font-size="10.5" font-weight="500" fill="#7B879B">Source: site/data/benchmarks.json (2026-12-24) · Dense 3.00-v2: 572.6 tok/s (--spec 16) &amp; 639.2 tok/s Batch-64 · DeepSeek Engram: 0 GiB RAM Direct-I/O</text>
+  <text x="28" y="484" font-family="{FONT_SANS}" font-size="10.5" font-weight="500" fill="#7B879B">Source: site/data/benchmarks.json ({data["updated"]}) · Dense 3.00-v2: 572.6 tok/s (--spec 16) &amp; 639.2 tok/s Batch-64 · DeepSeek Engram: 0 GiB RAM Direct-I/O</text>
 </svg>
 """
 

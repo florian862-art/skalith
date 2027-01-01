@@ -17,8 +17,12 @@ All 36 normative `PAIR1 v8` types are natively decoded in **[`jesdga95/basalt`](
 4. **Bit-Exact Multi-ISA CPU Decoders (`AVX2`, `AVX2-VNNI`, `AVX-512 VNNI`, `Arm64 NEON`):**
    - All CPU ISAs compute identical 4-quarter `int32` dot reductions (`|w * 4096| <= 15,464`, `|qi| <= 16,384`, strictly overflow-free) before `fma(s, d[b] / 4096, acc)` — producing bit-exact outputs across scalar, x86, and Arm64 for hybrid RAM/VRAM offloading.
 5. **Compressed Host Tables & Direct-I/O:**
-   - **Qwen4 PLE:** `10.73 GiB IQ4_NL` (`26.55 GiB` total disk for `3.000bpw-16GB`) instead of `38.15 GB` uncompressed PLE (`50.94 GB` disk), fitting comfortably on 32 GB PCs.
+   - **Qwen4 PLE:** `10.73 GiB IQ4_NL` (`26.88 GiB` total disk / `25.20 GiB` active for `v4 3.200bpw-16GB`) instead of `38.15 GB` uncompressed PLE (`50.94 GB` disk), fitting comfortably on 32 GB PCs.
    - **DeepSeek-V4.1 Engram:** `150.2 GiB Q6_K` streams via `--ple-io direct` at **`0 GiB RAM`**.
+6. **Dense STQ Trunk, Opt-In Compact DFlash-2 Drafter & Native Runtime LoRA (`main`):**
+   - **Dense STQ Trunk Projections (`PR #5023`):** Enables `meta.dense_stq` dense trunk projections for `Qwen4-35B-A3B v4` packs.
+   - **Opt-In `STQ_PAIR1` DFlash-2 Drafter (`PR #5181`):** Reduces the Muse-Glimmer DFlash-2 drafter footprint from `1.74 GiB` down to `~0.87 GiB` (`*-STQDrafter.basalt`).
+   - **Native Runtime LoRA (`--adapter`, `PR #5681` / `#5682` / `#5683`):** Supports runtime LoRA adapters directly on `Qwen4-35B-A3B`, `Hy4.1-flash`, `DeepSeek-V4.1`, and `Muse-Glimmer-1.5-30B` STQ packs while keeping base weights unmodified.
 
 ---
 
@@ -28,8 +32,8 @@ Published `PAIR1 v8` (`STQ` `.basalt`) packs built and tested for upstream **[`j
 
 | Model | Base License | Target Segment | Available Variants / Tiers | Primary Engine |
 | :--- | :---: | :--- | :--- | :---: |
-| **Qwen4-35B-A3B** *(MoE)* | `Apache-2.0` | Consumer PC *(6–16 GB GPU, consumer RAM)* → 24 GB Prosumer | `2.000bpw-6GB-8GB` · `2.500bpw-8GB` · `2.750bpw-12GB` · `3.000bpw-16GB` · `4.000bpw-24GB` | `Basalt` |
-| **Muse-Glimmer-1.5-30B** *(Dense)* | `Apache-2.0` *(+ Usage Policy)* | Consumer PC *(12–16 GB GPU)* → 24 GB+ Dev / Workstation | `2.00bpw-Attn2.50` · `2.50bpw-Attn3.00` · `3.00bpw-Attn3.50` · `3.50bpw-Attn4.00` | `Basalt` |
+| **Qwen4-35B-A3B** *(MoE)* | `Apache-2.0` | Consumer PC *(6–16 GB GPU, consumer RAM)* → 24 GB Prosumer | `v4`: `2.000bpw-6GB-8GB` · `2.500bpw-8GB` · `3.000bpw-16GB` · `3.200bpw-16GB` · `4.000bpw-24GB` | `Basalt` *(`main`)* |
+| **Muse-Glimmer-1.5-30B** *(Dense)* | `Apache-2.0` *(+ Usage Policy)* | Consumer PC *(12–16 GB GPU)* → 24 GB+ Dev / Workstation | `2.00bpw-Attn2.50` · `2.50bpw-Attn3.00` · `3.00bpw-Attn3.50` · `3.50bpw-Attn4.00` *(+ `*-STQDrafter.basalt`)* | `Basalt` |
 | **Hy4.1-flash** *(MoE, Vision + DFly2.1)* | `Tencent Hy v1.0` | Workstation / Team Server *(64–96 GB RAM or 96 GB GPU)* | `3.000bpw` · `3.500bpw` · `4.000bpw` *(60.9–78.2 GiB active)* | `Basalt` *(`main`)* |
 | **DeepSeek-V4.1-Flash-1214 · DGX Spark** | `MIT` | Compact AI Dev Appliance *(DGX Spark `128 GB` UMA & `96–128 GB` RAM PCs)* | `1.550bpw Core` *(109.4 GiB active, English & Coding specialty)* | `Basalt` *(`main`)* |
 | **DeepSeek-V4.1-Flash-1214** *(763B MoE)* | `MIT` | SOHO & Small/Medium Team AI Servers *(e.g. RTX PRO / Multi-GPU)* | `1.750bpw-v2` · `2.250bpw` · `2.750bpw` · `3.250bpw` | `Basalt` |
